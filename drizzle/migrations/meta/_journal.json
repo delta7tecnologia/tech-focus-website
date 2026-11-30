@@ -29,6 +29,13 @@
       "when": 1796003610637,
       "tag": "0003_restrict_server_catalog_read",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796003718205,
+      "tag": "0004_drop_email_assets_listing",
+      "breakpoints": true
     }
   ]
 }
