@@ -57,6 +57,13 @@
       "when": 1796437909981,
       "tag": "0007_patrimonios_lixeira_orcamento_publico",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1796438196504,
+      "tag": "0008_proposta_config_rpc_publica",
+      "breakpoints": true
     }
   ]
 }

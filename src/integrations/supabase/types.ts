@@ -1932,6 +1932,7 @@ export type Database = {
       }
       is_valid_http_url: { Args: { url: string }; Returns: boolean }
       pode_usar_propostas: { Args: { _uid: string }; Returns: boolean }
+      precos_publicos: { Args: { p_tipo: string }; Returns: Json }
       sign_it_support_proposal_signature_link: {
         Args: { p_name: string; p_signature: string; p_token: string }
         Returns: Json

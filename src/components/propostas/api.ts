@@ -32,9 +32,9 @@ export function useCfg<T extends Tipo>(tipo: T) {
   return useQuery({
     queryKey: ['proposta-config', tipo],
     queryFn: async () => {
-      const { data, error } = await db.from('proposta_config').select('data').eq('tipo', tipo).maybeSingle();
+      const { data, error } = await db.rpc('precos_publicos', { p_tipo: tipo });
       if (error) console.warn('proposta_config', error.message);
-      return mesclarCfg(CFG_PADRAO[tipo] as any, data?.data) as (typeof CFG_PADRAO)[T];
+      return mesclarCfg(CFG_PADRAO[tipo] as any, data ?? undefined) as (typeof CFG_PADRAO)[T];
     },
     staleTime: 60_000,
   });
