@@ -276,6 +276,8 @@ export function CampoEditor({ campo, valor, onChange }: { campo: Campo; valor: a
       return <Input value={valor} onChange={(e) => onChange(e.target.value)} />;
     case 'paragrafo':
       return <Textarea rows={3} value={valor} onChange={(e) => onChange(e.target.value)} />;
+    case 'sim':
+      return <div><Switch checked={!!valor} onCheckedChange={onChange} /></div>;
     case 'documento':
       return <Textarea rows={22} className="font-mono text-sm" value={valor} onChange={(e) => onChange(e.target.value)} />;
     case 'lista':

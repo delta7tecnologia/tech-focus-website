@@ -175,3 +175,23 @@ All colors MUST be HSL.
   background: #fff;
   color-scheme: light;
 }
+
+/* Clima de Natal: neve leve (src/conteudo/Natal.tsx) */
+.d7-neve i {
+  position: absolute;
+  top: -12px;
+  border-radius: 9999px;
+  background: #fff;
+  filter: blur(0.5px);
+  animation-name: d7-neve-cai;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+@keyframes d7-neve-cai {
+  from { transform: translate3d(0, -12px, 0); }
+  50% { transform: translate3d(18px, 50vh, 0); }
+  to { transform: translate3d(-6px, 100vh, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .d7-neve { display: none; }
+}

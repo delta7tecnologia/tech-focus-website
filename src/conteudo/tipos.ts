@@ -16,6 +16,7 @@ export type Campo =
   | { tipo: 'link'; rotulo: string; padrao: string; dica?: string }
   | { tipo: 'imagem'; rotulo: string; padrao: string; dica?: string }
   | { tipo: 'lista'; rotulo: string; padrao: string[]; dica?: string }
+  | { tipo: 'sim'; rotulo: string; padrao: boolean; dica?: string }
   | { tipo: 'documento'; rotulo: string; padrao: string; dica?: string }
   | { tipo: 'fotos'; rotulo: string; padrao: { url: string; alt: string }[]; dica?: string }
   | { tipo: 'itens'; rotulo: string; padrao: Record<string, any>[]; sub: SubCampo[]; dica?: string; novo?: Record<string, any>; resumo?: string };

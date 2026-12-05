@@ -238,6 +238,18 @@ export const PAGINAS: PaginaConteudo[] = [
         },
       },
       {
+        id: 'geral.natal',
+        titulo: 'Clima de Natal',
+        dica: 'Faixa de boas festas e neve leve no topo das páginas. Liga e desliga sozinho nas datas abaixo, todo ano.',
+        campos: {
+          ligado: { tipo: 'sim', rotulo: 'Usar o clima de Natal', padrao: true, dica: 'Desligue para não aparecer em nenhuma data.' },
+          inicio: T('Começa em (dia/mês)', '01/12'),
+          fim: T('Termina em (dia/mês)', '06/01'),
+          neve: { tipo: 'sim', rotulo: 'Neve caindo no topo da página', padrao: true },
+          faixa: T('Mensagem da faixa', '🎄 Boas festas! A Delta7 deseja um Natal iluminado e um {ano} cheio de conquistas.', 'Deixe em branco para não mostrar a faixa. {ano} vira o próximo ano.'),
+        },
+      },
+      {
         id: 'geral.whatsapp',
         titulo: 'Botão flutuante do WhatsApp',
         campos: { msg: T(MSG, 'Olá! Vim pelo site da Delta7 e gostaria de mais informações.') },

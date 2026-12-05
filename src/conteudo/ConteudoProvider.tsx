@@ -34,6 +34,8 @@ export function valorValido(c: Campo, v: unknown): boolean {
   switch (c.tipo) {
     case 'texto': case 'paragrafo': case 'link': case 'imagem': case 'documento':
       return typeof v === 'string';
+    case 'sim':
+      return typeof v === 'boolean';
     case 'lista':
       return Array.isArray(v) && v.every((x) => typeof x === 'string');
     case 'fotos':

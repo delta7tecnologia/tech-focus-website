@@ -12,6 +12,7 @@ import Breadcrumbs from '@/components/Breadcrumbs';
 import { CONTATO, wa } from './constants';
 import { useBloco, useConteudoPronto } from '@/conteudo/ConteudoProvider';
 import { rico } from '@/conteudo/Rico';
+import { FaixaNatal, Neve } from '@/conteudo/Natal';
 
 export const Container = ({ className, children }: { className?: string; children: React.ReactNode }) => (
   <div className={cn('mx-auto w-full max-w-[1180px] px-4 sm:px-6', className)}>{children}</div>
@@ -24,11 +25,13 @@ export const PublicPage = ({ children }: { children: React.ReactNode }) => {
   if (!pronto) return <div className="min-h-screen bg-d7-bg" aria-busy="true" />;
   return (
     <PageTransition>
-      <div className="min-h-screen bg-d7-bg font-inter text-white antialiased">
+      <div className="relative min-h-screen bg-d7-bg font-inter text-white antialiased">
+        <Neve />
         <Navigation />
         <main id="conteudo">{children}</main>
         <Footer />
         <WhatsAppButton />
+        <FaixaNatal />
       </div>
     </PageTransition>
   );
