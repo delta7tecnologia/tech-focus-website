@@ -53,7 +53,7 @@ const About = () => {
             {fotos.map((f, i) => (
               <img
                 key={i}
-                src={f.url}
+                src={imagemSegura(f.url)!}
                 alt={f.alt || ''}
                 loading="lazy"
                 width={720}
