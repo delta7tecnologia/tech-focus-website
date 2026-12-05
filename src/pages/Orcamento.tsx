@@ -263,6 +263,9 @@ function Simulador({ rota }: { rota: Rota }) {
                 <h2 className="text-lg font-bold">{g.form_titulo}</h2>
                 <p className="mb-5 text-sm text-d7-soft">{g.form_texto}</p>
                 <div className="grid gap-4 sm:grid-cols-2">
+                  <Entrada id="cnpj" rotulo="CNPJ (preenche os dados da empresa)" className="sm:col-span-2">
+                    <div className="dark text-foreground"><CnpjInput onEmpresa={(c) => setDados((d) => ({ ...d, empresa: c.empresa, cidade: c.cidade || d.cidade, email: c.email || d.email, whatsapp: c.telefone || d.whatsapp }))} id="o-cnpj" className={campo} value={dados.cnpj} onChange={mudar('cnpj')} inputMode="numeric" placeholder="00.000.000/0000-00" maxLength={30} /></div>
+                  </Entrada>
                   <Entrada id="nome" rotulo="Seu nome *" erro={erros.nome}>
                     <input id="o-nome" className={campo} value={dados.nome} onChange={mudar('nome')} autoComplete="name" maxLength={120} aria-invalid={!!erros.nome} />
                   </Entrada>
@@ -274,9 +277,6 @@ function Simulador({ rota }: { rota: Rota }) {
                   </Entrada>
                   <Entrada id="email" rotulo="E-mail" erro={erros.email}>
                     <input id="o-email" className={campo} value={dados.email} onChange={mudar('email')} type="email" autoComplete="email" maxLength={160} aria-invalid={!!erros.email} />
-                  </Entrada>
-                  <Entrada id="cnpj" rotulo="CNPJ">
-                    <div className="dark text-foreground"><CnpjInput onEmpresa={(c) => setDados((d) => ({ ...d, empresa: c.empresa, cidade: c.cidade || d.cidade, email: c.email || d.email, whatsapp: c.telefone || d.whatsapp }))} id="o-cnpj" className={campo} value={dados.cnpj} onChange={mudar('cnpj')} inputMode="numeric" placeholder="00.000.000/0000-00" maxLength={30} /></div>
                   </Entrada>
                   <Entrada id="cidade" rotulo="Cidade">
                     <input id="o-cidade" className={campo} value={dados.cidade} onChange={mudar('cidade')} autoComplete="address-level2" placeholder="Paragominas-PA" maxLength={120} />

@@ -3,8 +3,15 @@
 // substitui estes valores pelo aplicarContato() (chamado pelo ConteudoProvider).
 export let WA_NUMBER = '5591982370332';
 let MSG_PADRAO = 'Olá! Vim pelo site da Delta7.';
-export const wa = (msg?: string) =>
-  `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg || MSG_PADRAO)}`;
+const ehCelular = () =>
+  typeof navigator !== 'undefined' && /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+// No computador abre o WhatsApp Web direto (wa.me redireciona para api.whatsapp.com, que bloqueadores recusam).
+export const wa = (msg?: string) => {
+  const t = encodeURIComponent(msg || MSG_PADRAO);
+  return ehCelular()
+    ? `https://wa.me/${WA_NUMBER}?text=${t}`
+    : `https://web.whatsapp.com/send?phone=${WA_NUMBER}&text=${t}`;
+};
 
 export const CONTATO = {
   whatsapp: '(91) 98237-0332',

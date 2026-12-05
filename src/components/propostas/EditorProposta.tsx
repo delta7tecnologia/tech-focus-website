@@ -153,7 +153,7 @@ export default function EditorProposta({ tipo, proposta, pedido, onVoltar }: Pro
   };
 
   const whats = calculo
-    ? `https://wa.me/${foneWa(cliente.whatsapp)}?text=${encodeURIComponent(
+    ? `${/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) ? 'https://wa.me/' + foneWa(cliente.whatsapp) + '?' : 'https://web.whatsapp.com/send?phone=' + foneWa(cliente.whatsapp) + '&'}text=${encodeURIComponent(
         `Olá${cliente.nome ? ', ' + cliente.nome.split(' ')[0] : ''}! Segue a proposta${numero ? ' ' + numero : ''} da Delta7 Tecnologia.\n\n` +
           `${calculo.whats}.\nTotal: ${brl(calculo.mensal)}/mês + implantação de ${brl(calculo.setup)}.\n\nVou te enviar o PDF com todos os detalhes.`,
       )}`
