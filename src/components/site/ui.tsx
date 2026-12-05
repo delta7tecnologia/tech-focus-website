@@ -1,0 +1,240 @@
+// Peças visuais das páginas públicas — identidade do Catálogo Delta7 (navy + laranja).
+import React from 'react';
+import { Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
+import { CheckCircle2, MapPin, MessageCircle } from 'lucide-react';
+import { cn } from '@/lib/utils';
+import Navigation from '@/components/Navigation';
+import Footer from '@/components/Footer';
+import WhatsAppButton from '@/components/WhatsAppButton';
+import PageTransition from '@/components/PageTransition';
+import Breadcrumbs from '@/components/Breadcrumbs';
+import { CONTATO, wa } from './constants';
+
+export const Container = ({ className, children }: { className?: string; children: React.ReactNode }) => (
+  <div className={cn('mx-auto w-full max-w-[1180px] px-4 sm:px-6', className)}>{children}</div>
+);
+
+/** Moldura de toda página pública: topo, conteúdo, rodapé e botão do WhatsApp. */
+export const PublicPage = ({ children }: { children: React.ReactNode }) => (
+  <PageTransition>
+    <div className="min-h-screen bg-d7-bg font-inter text-white antialiased">
+      <Navigation />
+      <main id="conteudo">{children}</main>
+      <Footer />
+      <WhatsAppButton />
+    </div>
+  </PageTransition>
+);
+
+export const Reveal = ({ children, className, delay = 0 }: { children: React.ReactNode; className?: string; delay?: number }) => (
+  <motion.div
+    className={className}
+    initial={{ opacity: 0, y: 18 }}
+    whileInView={{ opacity: 1, y: 0 }}
+    viewport={{ once: true, margin: '-60px' }}
+    transition={{ duration: 0.45, delay }}
+  >
+    {children}
+  </motion.div>
+);
+
+export const Section = ({
+  id, alt, className, children,
+}: { id?: string; alt?: boolean; className?: string; children: React.ReactNode }) => (
+  <section id={id} className={cn('scroll-mt-20 py-14 sm:py-20', alt ? 'bg-d7-bg2' : 'bg-d7-bg', className)}>
+    <Container>{children}</Container>
+  </section>
+);
+
+export const Eyebrow = ({ children, className }: { children: React.ReactNode; className?: string }) => (
+  <span className={cn('mb-2.5 block text-sm font-semibold uppercase tracking-[0.08em] text-d7-orange-t', className)}>{children}</span>
+);
+
+export const SectionHead = ({
+  eyebrow, title, sub, align = 'center', className,
+}: { eyebrow?: string; title: React.ReactNode; sub?: React.ReactNode; align?: 'center' | 'left'; className?: string }) => (
+  <Reveal className={cn('mb-10', align === 'center' && 'mx-auto max-w-3xl text-center', className)}>
+    {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
+    <h2 className="mb-3 text-[28px] font-extrabold leading-tight tracking-tight sm:text-4xl lg:text-[40px]">{title}</h2>
+    {sub && <p className="text-[17px] text-d7-soft">{sub}</p>}
+  </Reveal>
+);
+
+type BtnVariant = 'orange' | 'line' | 'sky' | 'wa' | 'white' | 'muted';
+const btnVariants: Record<BtnVariant, string> = {
+  orange: 'bg-d7-orange text-white hover:bg-d7-orange-d',
+  sky: 'bg-d7-sky text-white hover:bg-d7-sky-d',
+  wa: 'bg-d7-wa text-white hover:bg-green-700',
+  line: 'border border-d7-line2 bg-transparent text-white hover:bg-d7-card',
+  white: 'bg-white text-d7-orange-d hover:bg-orange-50',
+  muted: 'bg-[#2b364c] text-white hover:bg-[#36435c]',
+};
+
+export const Btn = ({
+  href, to, variant = 'orange', size = 'md', className, children, external,
+}: {
+  href?: string; to?: string; variant?: BtnVariant; size?: 'sm' | 'md';
+  className?: string; children: React.ReactNode; external?: boolean;
+}) => {
+  const cls = cn(
+    'inline-flex items-center justify-center gap-2.5 rounded-[10px] text-center font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-d7-orange-t focus-visible:ring-offset-2 focus-visible:ring-offset-d7-bg [&_svg]:h-[18px] [&_svg]:w-[18px] [&_svg]:shrink-0',
+    size === 'sm' ? 'px-4 py-2.5 text-sm' : 'px-[22px] py-[13px] text-[15px]',
+    btnVariants[variant],
+    className,
+  );
+  if (to) return <Link to={to} className={cls}>{children}</Link>;
+  const isExternal = external ?? (href?.startsWith('http') ?? false);
+  return (
+    <a href={href} className={cls} {...(isExternal ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+      {children}
+    </a>
+  );
+};
+
+export const CheckList = ({
+  items, cols = 1, className, tone = 'check',
+}: { items: string[]; cols?: 1 | 2; className?: string; tone?: 'check' | 'orange' }) => (
+  <ul className={cn('grid gap-x-5 gap-y-3', cols === 2 && 'sm:grid-cols-2', className)}>
+    {items.map((it) => (
+      <li key={it} className="flex items-start gap-2.5 text-[15px]">
+        <CheckCircle2 className={cn('mt-0.5 h-[18px] w-[18px] shrink-0', tone === 'check' ? 'text-d7-check' : 'text-d7-orange-t')} />
+        <span>{it}</span>
+      </li>
+    ))}
+  </ul>
+);
+
+export const IconBox = ({
+  icon, tone = 'ember', size = 'md', className,
+}: { icon: React.ReactNode; tone?: 'ember' | 'orange' | 'sky'; size?: 'md' | 'lg'; className?: string }) => (
+  <div
+    className={cn(
+      'grid shrink-0 place-items-center',
+      size === 'lg' ? 'h-14 w-14 rounded-xl [&_svg]:h-7 [&_svg]:w-7' : 'h-[46px] w-[46px] rounded-[11px] [&_svg]:h-[23px] [&_svg]:w-[23px]',
+      tone === 'ember' && 'bg-d7-ember text-d7-orange-t',
+      tone === 'orange' && 'bg-d7-orange text-white',
+      tone === 'sky' && 'bg-d7-sky text-white',
+      className,
+    )}
+  >
+    {icon}
+  </div>
+);
+
+export const Tag = ({ children, tone = 'orange' }: { children: React.ReactNode; tone?: 'orange' | 'sky' | 'blue' | 'green' }) => (
+  <span
+    className={cn(
+      'inline-block whitespace-nowrap rounded-full px-2.5 py-0.5 text-[13px] font-semibold',
+      tone === 'orange' && 'bg-d7-orange/15 text-orange-300',
+      tone === 'sky' && 'bg-d7-sky/15 text-d7-sky-t',
+      tone === 'blue' && 'bg-blue-500/15 text-blue-300',
+      tone === 'green' && 'bg-d7-check/15 text-d7-check',
+    )}
+  >
+    {children}
+  </span>
+);
+
+export const cardCls = 'rounded-2xl border border-d7-line bg-d7-card';
+
+/** Formato "A" laranja do logo, usado no canto dos heros. */
+export const AShape = ({ className }: { className?: string }) => (
+  <div
+    aria-hidden="true"
+    className={cn('pointer-events-none absolute bg-d7-orange', className)}
+    style={{ clipPath: 'polygon(50% 0,100% 82%,100% 100%,80% 100%,50% 48%,20% 100%,0 100%,0 82%)' }}
+  />
+);
+
+export const LocPill = ({ children = 'Paragominas-PA e região' }: { children?: React.ReactNode }) => (
+  <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-d7-orange/35 bg-d7-orange/[0.08] px-4 py-1.5 text-[15px] text-orange-300">
+    <MapPin className="h-4 w-4" />
+    {children}
+  </div>
+);
+
+/** Topo das páginas internas. */
+export const PageHero = ({
+  eyebrow, title, lead, actions, children, compact, crumbs,
+}: {
+  eyebrow?: React.ReactNode; title: React.ReactNode; lead?: React.ReactNode;
+  actions?: React.ReactNode; children?: React.ReactNode; compact?: boolean;
+  crumbs?: { label: string; href?: string }[];
+}) => (
+  <section className={cn('relative overflow-hidden bg-d7-bg pt-[104px]', compact ? 'pb-12' : 'pb-16 sm:pb-20')}>
+    <AShape className="-bottom-10 -right-16 h-[260px] w-[220px] opacity-25 sm:h-[380px] sm:w-[330px] sm:opacity-90" />
+    <Container className="relative z-[1]">
+      {crumbs && <Breadcrumbs items={crumbs} />}
+      {eyebrow && <LocPill>{eyebrow}</LocPill>}
+      <h1 className="mb-5 max-w-[860px] text-[34px] font-extrabold leading-[1.08] tracking-[-0.02em] sm:text-5xl lg:text-[56px] [&_em]:not-italic [&_em]:text-d7-orange">
+        {title}
+      </h1>
+      {lead && <p className="mb-7 max-w-[720px] text-[17px] text-d7-soft sm:text-xl [&_b]:text-white">{lead}</p>}
+      {actions && <div className="flex flex-wrap gap-3">{actions}</div>}
+      {children}
+    </Container>
+  </section>
+);
+
+export const Stats = ({ items, className }: { items: { v: string; l: string }[]; className?: string }) => (
+  <div className={cn('mt-12 grid max-w-[880px] grid-cols-2 gap-4 md:grid-cols-4', className)}>
+    {items.map((s) => (
+      <div key={s.l} className="rounded-xl border border-d7-line bg-d7-card px-5 py-4">
+        <b className="block text-[26px] leading-tight text-d7-orange-t">{s.v}</b>
+        <span className="text-sm text-d7-soft">{s.l}</span>
+      </div>
+    ))}
+  </div>
+);
+
+/** Bloco laranja "Diagnóstico de TI gratuito" (catálogo, pág. 12). */
+export const DiagnosticoCta = () => (
+  <section className="bg-gradient-to-br from-d7-orange to-d7-orange-d py-16 sm:py-[72px]">
+    <Container className="grid items-center gap-9 lg:grid-cols-2">
+      <Reveal>
+        <span className="mb-2.5 block text-sm font-semibold uppercase tracking-[0.08em] text-orange-100">
+          Oferta para empresas de Paragominas
+        </span>
+        <h2 className="mb-3.5 text-[30px] font-extrabold leading-[1.12] sm:text-[44px]">Diagnóstico de TI gratuito</h2>
+        <p className="mb-5 text-lg text-orange-50">
+          Um técnico da Delta7 avalia seus computadores, rede, backup e segurança e entrega um relatório com os
+          riscos e o que precisa ser feito. Sem compromisso.
+        </p>
+        <ul className="grid gap-2.5 font-medium">
+          {['Visita técnica na sua empresa', 'Relatório de riscos e prioridades', 'Proposta com o plano ideal'].map((t) => (
+            <li key={t} className="flex items-center gap-2.5">
+              <CheckCircle2 className="h-5 w-5" />
+              {t}
+            </li>
+          ))}
+        </ul>
+      </Reveal>
+      <Reveal delay={0.1} className="rounded-[18px] bg-white p-7 text-slate-900 shadow-[0_20px_50px_rgba(124,45,18,0.35)]">
+        <h3 className="text-xl font-bold">Agende pelo WhatsApp</h3>
+        <a
+          href={wa('Olá! Quero agendar o diagnóstico de TI gratuito para minha empresa.')}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="my-1 block text-[28px] font-extrabold text-d7-wa sm:text-[34px]"
+        >
+          {CONTATO.whatsapp}
+        </a>
+        <p className="text-[15px] text-slate-600">
+          <a href={`mailto:${CONTATO.email}`} className="font-bold text-d7-orange-d">{CONTATO.email}</a>
+        </p>
+        <p className="text-[15px] text-slate-600">
+          Instagram{' '}
+          <a href={CONTATO.instagramUrl} target="_blank" rel="noopener noreferrer" className="font-bold text-d7-orange-d">
+            {CONTATO.instagram}
+          </a>
+        </p>
+        <p className="text-[15px] text-slate-600">{CONTATO.rua}, {CONTATO.bairro}</p>
+        <Btn variant="wa" className="mt-5 w-full" href={wa('Olá! Quero agendar o diagnóstico de TI gratuito para minha empresa.')}>
+          <MessageCircle />
+          Clique para chamar no WhatsApp
+        </Btn>
+      </Reveal>
+    </Container>
+  </section>
+);

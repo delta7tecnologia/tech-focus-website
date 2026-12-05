@@ -112,3 +112,12 @@ All colors MUST be HSL.
     @apply bg-background text-foreground;
   }
 }
+/* Textos legais das páginas públicas (visual Delta7) */
+@layer components {
+  .d7-legal { @apply text-[16px] leading-relaxed text-d7-soft; }
+  .d7-legal h2 { @apply mb-3 mt-9 text-xl font-bold text-white first:mt-0; }
+  .d7-legal p { @apply mb-4; }
+  .d7-legal ul { @apply mb-4 list-disc space-y-1.5 pl-6 marker:text-d7-orange-t; }
+  .d7-legal a { @apply font-semibold text-d7-orange-t underline-offset-2 hover:underline; }
+  .d7-legal strong { @apply text-white; }
+}

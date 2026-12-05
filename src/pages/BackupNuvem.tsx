@@ -1,171 +1,138 @@
 import React from 'react';
-import { motion } from 'framer-motion';
-import { Link } from 'react-router-dom';
 import {
-  ArrowRight, Cloud, ShieldCheck, Lock, RefreshCw, Server, HardDrive,
-  CheckCircle, Database, Bell, Globe, Clock, ExternalLink, Phone, FileCheck
+  Calculator, ExternalLink, MessageCircle, RefreshCw, Lock, Database, Cloud, BellRing, FileCheck2,
+  HardDrive, Flame, Bug, ShieldAlert, Settings2, Activity, LifeBuoy,
 } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
-import Navigation from '@/components/Navigation';
-import Footer from '@/components/Footer';
 import SEOHead from '@/components/SEOHead';
-import Breadcrumbs from '@/components/Breadcrumbs';
-import PageTransition from '@/components/PageTransition';
+import { Btn, CheckList, DiagnosticoCta, PageHero, PublicPage, Reveal, Section, SectionHead, Stats } from '@/components/site/ui';
+import { FeatureGrid } from '@/components/site/cards';
+import { LINKS, wa } from '@/components/site/constants';
 
-const SYSTEM_URL = 'https://backup.delta7tecnologia.com.br/';
-const WHATSAPP = 'https://wa.me/5591982370332?text=Ol%C3%A1!%20Tenho%20interesse%20no%20Backup%20em%20Nuvem%20Delta7.';
+const WHATS = wa('Olá! Tenho interesse no Backup em Nuvem da Delta7.');
 
-const BackupNuvem = () => {
-  const features = [
-    { icon: <RefreshCw className="w-6 h-6" />, title: 'Backup automatizado', desc: 'Agendamentos diários, incrementais e completos sem intervenção manual.' },
-    { icon: <Lock className="w-6 h-6" />, title: 'Criptografia ponta a ponta', desc: 'Seus dados são cifrados antes do envio e mantidos seguros em repouso.' },
-    { icon: <Database className="w-6 h-6" />, title: 'Servidores, VMs e arquivos', desc: 'Compatível com Windows, Linux, Hyper-V, VMware, bancos SQL e arquivos.' },
-    { icon: <Cloud className="w-6 h-6" />, title: 'Armazenamento em nuvem', desc: 'Infraestrutura redundante em datacenters nacionais com alta disponibilidade.' },
-    { icon: <Bell className="w-6 h-6" />, title: 'Monitoramento 24x7', desc: 'Equipe Delta7 acompanha cada job e age proativamente em caso de falha.' },
-    { icon: <FileCheck className="w-6 h-6" />, title: 'Testes de restauração', desc: 'Validamos periodicamente a integridade dos seus backups e do plano de DR.' },
-  ];
+const BackupNuvem = () => (
+  <PublicPage>
+    <SEOHead
+      title="Backup em Nuvem para Empresas | Delta7 Tecnologia"
+      description="Backup em nuvem gerenciado pela Delta7: automático, diário, criptografado, em servidores no Brasil (LGPD) e monitorado 24/7. Simule seu plano online."
+    />
+    <PageHero
+      crumbs={[{ label: 'Soluções', href: '/solucoes' }, { label: 'Backup em Nuvem' }]}
+      eyebrow="Backup em Nuvem Delta7"
+      title={<>Seus dados <em>protegidos</em>, mesmo no pior dia da sua empresa.</>}
+      lead={<>Se o servidor queimar, for roubado ou pegar <b>ransomware</b>, sua empresa volta a funcionar. Backup profissional, automático, criptografado e monitorado 24/7 pela equipe Delta7.</>}
+      actions={
+        <>
+          <Btn href={LINKS.orcamentoBackup} external={false}><Calculator /> Simular meu plano</Btn>
+          <Btn variant="line" href={LINKS.backup}><ExternalLink /> Acessar Sistema</Btn>
+        </>
+      }
+    >
+      <Stats items={[{ v: 'Diário', l: 'backup automático' }, { v: '24/7', l: 'monitoramento' }, { v: 'LGPD', l: 'servidores no Brasil' }, { v: '4,9 ★', l: '52 avaliações no Google' }]} />
+    </PageHero>
 
-  const benefits = [
-    'Proteção contra ransomware e exclusão acidental',
-    'Retenção configurável (diária, semanal, mensal)',
-    'Conformidade com LGPD',
-    'Disaster Recovery e RTO/RPO definidos',
-    'Suporte técnico especializado Delta7',
-    'Painel web para acompanhamento em tempo real',
-  ];
-
-  return (
-    <PageTransition>
-      <div className="min-h-screen bg-white">
-        <SEOHead
-          title="Backup em Nuvem Corporativo | Delta7 Tecnologia"
-          description="Backup em nuvem gerenciado para empresas: automatizado, criptografado e com disaster recovery. Proteja servidores, VMs e arquivos com a Delta7."
-        />
-        <Navigation />
-
-        {/* Hero */}
-        <section className="pt-24 pb-16 bg-gradient-to-br from-slate-900 via-cyan-900 to-slate-900 relative overflow-hidden">
-          <div className="absolute inset-0 opacity-10" style={{
-            backgroundImage: `linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px)`,
-            backgroundSize: '50px 50px'
-          }} />
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <motion.div className="text-center text-white" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-              <Badge className="bg-cyan-500/20 text-cyan-300 border-cyan-400/30 mb-6">Proteção de Dados</Badge>
-              <h1 className="text-4xl lg:text-5xl font-bold mb-6">
-                Backup em Nuvem{' '}
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-teal-400">Gerenciado</span>
-              </h1>
-              <p className="text-xl text-gray-300 max-w-3xl mx-auto mb-8">
-                Continuidade do negócio garantida. Seus dados protegidos contra ransomware, falhas de hardware
-                e desastres, com monitoramento e restauração assistida pela Delta7.
-              </p>
-              <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <Button size="lg" className="bg-cyan-600 hover:bg-cyan-700" asChild>
-                  <a href={WHATSAPP} target="_blank" rel="noopener noreferrer">
-                    Solicitar Proposta <ArrowRight className="ml-2 h-5 w-5" />
-                  </a>
-                </Button>
-                <Button size="lg" variant="outline" className="border-2 border-white bg-white/10 text-white hover:bg-white hover:text-cyan-700 backdrop-blur-sm" asChild>
-                  <a href={SYSTEM_URL} target="_blank" rel="noopener noreferrer">
-                    <ExternalLink className="mr-2 h-5 w-5" /> Acessar Sistema
-                  </a>
-                </Button>
-              </div>
-            </motion.div>
+    <Section alt>
+      <SectionHead eyebrow="O risco é real" title="Perder os dados é perder a empresa" />
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {[
+          { icon: <Bug />, t: 'Vírus e ransomware sequestrando os arquivos' },
+          { icon: <HardDrive />, t: 'HD externo que ninguém lembra de trocar' },
+          { icon: <Flame />, t: 'Servidor na empresa sujeito a roubo, queda de energia e incêndio' },
+          { icon: <ShieldAlert />, t: 'Nunca ter testado se o backup restaura' },
+        ].map((d) => (
+          <div key={d.t} className="flex h-full items-start gap-3.5 rounded-xl border border-d7-line bg-d7-card p-5 text-d7-soft [&_svg]:mt-0.5 [&_svg]:h-[22px] [&_svg]:w-[22px] [&_svg]:shrink-0 [&_svg]:text-d7-orange">
+            {d.icon}<span>{d.t}</span>
           </div>
-        </section>
-
-        <Breadcrumbs items={[{ label: 'Soluções', href: '/solucoes' }, { label: 'Backup em Nuvem' }]} />
-
-        {/* Features */}
-        <section className="py-20 bg-gray-50">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center mb-16">
-              <Badge className="bg-cyan-100 text-cyan-700 mb-4">Recursos</Badge>
-              <h2 className="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">Backup profissional, sem dor de cabeça</h2>
-              <p className="text-xl text-gray-600 max-w-3xl mx-auto">Plataforma robusta com gestão e suporte feitos pela equipe Delta7.</p>
-            </div>
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {features.map((f, i) => (
-                <motion.div key={i} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.05 }}>
-                  <Card className="h-full hover:shadow-lg transition-all border-0 shadow-md">
-                    <CardHeader>
-                      <div className="w-12 h-12 bg-cyan-100 rounded-xl flex items-center justify-center text-cyan-600 mb-3">{f.icon}</div>
-                      <CardTitle className="text-lg">{f.title}</CardTitle>
-                      <CardDescription>{f.desc}</CardDescription>
-                    </CardHeader>
-                  </Card>
-                </motion.div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Benefits */}
-        <section className="py-20 bg-white">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-12 items-center">
-            <div className="grid grid-cols-2 gap-4 order-2 lg:order-1">
-              {[
-                { icon: <ShieldCheck className="w-7 h-7" />, label: 'LGPD' },
-                { icon: <Server className="w-7 h-7" />, label: 'Servidores' },
-                { icon: <HardDrive className="w-7 h-7" />, label: 'VMs & Bancos' },
-                { icon: <Globe className="w-7 h-7" />, label: 'Datacenter BR' },
-              ].map((c, i) => (
-                <Card key={i} className="p-6 text-center border-cyan-100 bg-cyan-50/40">
-                  <div className="w-14 h-14 bg-white rounded-xl flex items-center justify-center text-cyan-600 mx-auto mb-3 shadow-sm">{c.icon}</div>
-                  <p className="font-semibold text-gray-800">{c.label}</p>
-                </Card>
-              ))}
-            </div>
-            <div className="order-1 lg:order-2">
-              <Badge className="bg-green-100 text-green-700 mb-4">Por que Delta7</Badge>
-              <h2 className="text-3xl lg:text-4xl font-bold text-gray-900 mb-6">Continuidade do negócio com plano de recuperação</h2>
-              <p className="text-lg text-gray-600 mb-6">
-                Não basta copiar dados — é preciso garantir que estarão íntegros e recuperáveis quando você mais precisar.
-                Nossa equipe cuida do ciclo completo do backup à restauração.
-              </p>
-              <ul className="space-y-3">
-                {benefits.map((b, i) => (
-                  <li key={i} className="flex items-start gap-3">
-                    <CheckCircle className="w-5 h-5 text-green-500 mt-0.5 flex-shrink-0" />
-                    <span className="text-gray-700">{b}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </section>
-
-        {/* CTA */}
-        <section className="py-20 bg-gradient-to-br from-cyan-600 to-teal-700 text-white">
-          <div className="max-w-4xl mx-auto px-4 text-center">
-            <h2 className="text-3xl lg:text-4xl font-bold mb-4">Proteja agora os dados da sua empresa</h2>
-            <p className="text-xl text-cyan-100 mb-8">Receba um diagnóstico gratuito e uma proposta sob medida da Delta7.</p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button size="lg" className="bg-white text-cyan-700 hover:bg-cyan-50" asChild>
-                <a href={WHATSAPP} target="_blank" rel="noopener noreferrer">
-                  <Phone className="mr-2 h-5 w-5" /> Falar com Especialista
-                </a>
-              </Button>
-              <Button size="lg" variant="outline" className="border-2 border-white bg-white/10 text-white hover:bg-white hover:text-cyan-700 backdrop-blur-sm" asChild>
-                <a href={SYSTEM_URL} target="_blank" rel="noopener noreferrer">
-                  <ExternalLink className="mr-2 h-5 w-5" /> Acessar Sistema
-                </a>
-              </Button>
-            </div>
-            <p className="text-cyan-100 text-sm mt-6">
-              <Link to="/solucoes" className="underline hover:text-white">Conheça outras soluções Delta7</Link>
-            </p>
-          </div>
-        </section>
-
-        <Footer />
+        ))}
       </div>
-    </PageTransition>
-  );
-};
+    </Section>
+
+    <Section>
+      <SectionHead eyebrow="Recursos" title="Backup profissional, sem dor de cabeça" sub="Plataforma gerenciada de ponta a ponta pela equipe Delta7." />
+      <FeatureGrid
+        items={[
+          { icon: <RefreshCw />, t: 'Backup automático', d: 'Agendamentos diários, incrementais e completos, sem ninguém precisar lembrar.' },
+          { icon: <Lock />, t: 'Criptografia de ponta a ponta', d: 'Os dados são cifrados antes do envio e continuam protegidos no armazenamento.' },
+          { icon: <Database />, t: 'Servidores, VMs e bancos', d: 'Servidores físicos, máquinas virtuais, bancos de dados e pastas de arquivos.' },
+          { icon: <Cloud />, t: 'Servidores no Brasil', d: 'Armazenamento redundante em território nacional, adequado à LGPD.' },
+          { icon: <BellRing />, t: 'Monitoramento 24/7', d: 'A Delta7 acompanha cada backup e age na hora se algum falhar.' },
+          { icon: <FileCheck2 />, t: 'Testes de restauração', d: 'Validamos periodicamente que os dados voltam íntegros quando você precisar.' },
+        ]}
+      />
+    </Section>
+
+    <Section alt>
+      <div className="grid items-center gap-10 lg:grid-cols-2">
+        <Reveal>
+          <SectionHead align="left" className="mb-6" eyebrow="Portal do cliente" title="Acompanhe tudo pelo celular ou computador" />
+          <CheckList
+            className="mb-7"
+            items={[
+              'Status de cada backup em tempo real',
+              'Histórico dos últimos 30 dias',
+              'Espaço usado e disponível',
+              'Resumo semanal por e-mail',
+              'Restauração assistida pela equipe Delta7',
+              'Retenção diária, semanal e mensal',
+            ]}
+            cols={2}
+          />
+          <div className="flex flex-wrap gap-3">
+            <Btn href={LINKS.backup}><ExternalLink /> Acessar Sistema</Btn>
+            <Btn variant="line" href={WHATS}><MessageCircle /> Falar com especialista</Btn>
+          </div>
+        </Reveal>
+        <Reveal delay={0.08}>
+          <div className="rounded-2xl border border-d7-line bg-d7-card p-5 shadow-[0_20px_60px_rgba(0,0,0,0.35)]" aria-hidden="true">
+            <div className="mb-4 flex items-center justify-between text-sm text-d7-muted">
+              <b className="text-base text-white">backup.delta7tecnologia.com.br</b>
+              <span className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-d7-check"><span className="h-2 w-2 rounded-full bg-d7-check" />Protegido</span>
+            </div>
+            <div className="mb-4 grid grid-cols-3 gap-2.5">
+              {[{ l: 'Servidores', v: '3' }, { l: 'Último backup', v: '02:14' }, { l: 'Sucesso', v: '30/30' }].map((c) => (
+                <div key={c.l} className="rounded-[10px] border border-d7-line bg-d7-card2 p-3">
+                  <span className="block text-xs text-d7-muted">{c.l}</span>
+                  <b className="text-lg sm:text-xl">{c.v}</b>
+                </div>
+              ))}
+            </div>
+            <div className="mb-2 grid grid-cols-[repeat(15,1fr)] gap-1 sm:grid-cols-[repeat(30,1fr)]">
+              {Array.from({ length: 30 }).map((_, i) => <i key={i} className="aspect-square rounded-[3px] bg-d7-check/85" />)}
+            </div>
+            <small className="text-xs text-d7-muted">Últimos 30 dias</small>
+            <div className="mt-4 h-2 overflow-hidden rounded-full bg-d7-card2"><i className="block h-full w-[62%] bg-gradient-to-r from-d7-orange to-d7-orange-t" /></div>
+            <small className="text-xs text-d7-muted">620 GB de 1 TB usados</small>
+          </div>
+        </Reveal>
+      </div>
+    </Section>
+
+    <Section>
+      <SectionHead eyebrow="Como funciona" title="Protegido em 4 passos" />
+      <ol className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {[
+          { icon: <Calculator />, t: 'Simule o plano', d: 'Escolha o espaço e o que proteger e veja o valor na hora.' },
+          { icon: <Settings2 />, t: 'A Delta7 configura', d: 'Instalamos, configuramos e fazemos o primeiro backup completo.' },
+          { icon: <Activity />, t: 'Monitoramos 24/7', d: 'Cada backup é acompanhado e você recebe o resumo semanal.' },
+          { icon: <LifeBuoy />, t: 'Restauração rápida', d: 'Se algo acontecer, a equipe Delta7 restaura com você.' },
+        ].map((p, i) => (
+          <li key={p.t} className="list-none text-center">
+            <div className="relative mx-auto mb-3.5 grid h-[72px] w-[72px] place-items-center rounded-2xl bg-d7-ember text-d7-orange-t [&_svg]:h-7 [&_svg]:w-7">
+              {p.icon}
+              <b className="absolute -right-2 -top-2 grid h-[26px] w-[26px] place-items-center rounded-full bg-d7-orange text-[13px] text-white">{i + 1}</b>
+            </div>
+            <h3 className="mb-1.5 font-bold">{p.t}</h3>
+            <p className="text-[15px] text-d7-soft">{p.d}</p>
+          </li>
+        ))}
+      </ol>
+      <div className="mt-10 flex justify-center">
+        <Btn href={LINKS.orcamentoBackup} external={false}><Calculator /> Simular meu plano agora</Btn>
+      </div>
+    </Section>
+
+    <DiagnosticoCta />
+  </PublicPage>
+);
 
 export default BackupNuvem;
