@@ -6,6 +6,7 @@ import {
 } from 'lucide-react';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
+import { QK_CONTEUDO, buscarConteudo, valorDe } from '@/conteudo/ConteudoProvider';
 
 type Tabela =
   | 'technical_reports' | 'assets' | 'profiles' | 'commercial_proposals' | 'it_support_proposals'
@@ -60,7 +61,8 @@ const AdminDashboard = () => {
   const pVm = useContagem('vm_proposals');
   const pServ = useContagem('server_proposals');
   const avaliacoes = useContagem('testimonials');
-  const servicos = useContagem('services');
+  const conteudo = useQuery({ queryKey: QK_CONTEUDO, queryFn: buscarConteudo });
+  const servicos = conteudo.data ? (valorDe(conteudo.data, 'servicos.catalogo.lista') as { ativo?: boolean }[]).filter((x) => x.ativo !== false).length : undefined;
   const clientes = useContagem('clients');
   const links = useContagem('useful_links');
   const faqs = useContagem('faqs');
@@ -113,7 +115,7 @@ const AdminDashboard = () => {
         titulo="Conteúdo do site"
         itens={[
           { nome: 'Avaliações', valor: avaliacoes, icon: Star, path: '/admin/avaliacoes' },
-          { nome: 'Serviços', valor: servicos, icon: Settings, path: '/admin/servicos' },
+          { nome: 'Serviços', valor: servicos, icon: Settings, path: '/admin/conteudo?p=servicos' },
           { nome: 'Clientes', valor: clientes, icon: Building2, path: '/admin/clientes' },
           { nome: 'Links úteis', valor: links, icon: LinkIcon, path: '/admin/links' },
           { nome: 'Perguntas do FAQ', valor: faqs, icon: HelpCircle, path: '/admin/faq' },

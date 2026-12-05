@@ -1,28 +1,23 @@
 import React from 'react';
 import { Play } from 'lucide-react';
 import SEOHead from '@/components/SEOHead';
+import SeoBloco from '@/conteudo/SeoBloco';
+import { useBloco } from '@/conteudo/ConteudoProvider';
+import { imagemSegura, linkSeguro, rico } from '@/conteudo/Rico';
 import { Btn, CheckList, DiagnosticoCta, PageHero, PublicPage, Reveal, Section } from '@/components/site/ui';
 import { LINKS } from '@/components/site/constants';
 
-const CARDS = [
-  { t: 'Missão', texto: 'Fornecer soluções tecnológicas e suporte técnico de excelência, contribuindo para o crescimento e o sucesso dos nossos clientes.' },
-  { t: 'Visão', texto: 'Ser reconhecida como a principal referência em soluções de TI da região, pela qualidade, confiabilidade e inovação.' },
-  { t: 'Valores', itens: ['Excelência no atendimento', 'Confidencialidade e segurança', 'Inovação constante', 'Relacionamento duradouro'] },
-  { t: 'Diferenciais', itens: ['Suporte técnico especializado', 'Atendimento personalizado', 'Soluções sob medida', 'Equipe qualificada'] },
-];
-
-const VideoInstitucional = () => (
+const VideoInstitucional = () => {
+  const c = useBloco('video.conteudo');
+  return (
   <PublicPage>
-    <SEOHead
-      title="Conheça a Delta7 Tecnologia | Vídeo Institucional"
-      description="Assista ao vídeo institucional da Delta7 Tecnologia e conheça nossa história, missão, valores e diferenciais em soluções de TI."
-    />
+    <SeoBloco secao="video.seo" />
     <PageHero
       compact
       crumbs={[{ label: 'Vídeo Institucional' }]}
-      eyebrow="Vídeo institucional"
-      title={<>Conheça a <em>Delta7</em>.</>}
-      lead="Nossa trajetória, nossa equipe e como cuidamos da TI das empresas de Paragominas e região."
+      eyebrow={c.eyebrow}
+      title={rico(c.titulo)}
+      lead={rico(c.texto)}
     />
     <Section alt>
       <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,360px)_1fr]">
@@ -39,21 +34,20 @@ const VideoInstitucional = () => (
           </div>
         </Reveal>
         <div>
-          <h2 className="mb-3 text-[28px] font-extrabold leading-tight sm:text-4xl">Mais de 10 anos cuidando da TI de empresas</h2>
-          <p className="mb-6 text-[17px] text-d7-soft">
-            Conheça nossa trajetória, missão e valores, e veja como a experiência da Delta7 pode transformar os processos da sua empresa.
-          </p>
-          <Btn variant="line" href={LINKS.video}><Play /> Assistir no YouTube</Btn>
+          <h2 className="mb-3 text-[28px] font-extrabold leading-tight sm:text-4xl [&_em]:not-italic [&_em]:text-d7-orange">{rico(c.titulo2)}</h2>
+          <p className="mb-6 text-[17px] text-d7-soft">{rico(c.texto2)}</p>
+          {linkSeguro(LINKS.video) && <Btn variant="line" href={linkSeguro(LINKS.video)!}><Play /> {c.botao}</Btn>}
         </div>
       </div>
     </Section>
     <Section>
       <div className="grid gap-5 sm:grid-cols-2">
-        {CARDS.map((c, i) => (
-          <Reveal key={c.t} delay={(i % 2) * 0.05} className="h-full">
+        {(c.cards as { t: string; texto?: string; itens?: string[] }[]).map((k, i) => (
+          <Reveal key={i} delay={(i % 2) * 0.05} className="h-full">
             <div className="h-full rounded-2xl border border-d7-line bg-d7-card p-7">
-              <h3 className="mb-3 text-xl font-bold text-d7-orange-t">{c.t}</h3>
-              {c.texto ? <p className="text-d7-soft">{c.texto}</p> : <CheckList items={c.itens!} tone="orange" />}
+              <h3 className="mb-3 text-xl font-bold text-d7-orange-t">{k.t}</h3>
+              {k.texto?.trim() && <p className="text-d7-soft">{rico(k.texto)}</p>}
+              {!!k.itens?.length && <CheckList items={k.itens} tone="orange" className={k.texto?.trim() ? 'mt-4' : ''} />}
             </div>
           </Reveal>
         ))}
@@ -61,6 +55,7 @@ const VideoInstitucional = () => (
     </Section>
     <DiagnosticoCta />
   </PublicPage>
-);
+  );
+};
 
 export default VideoInstitucional;

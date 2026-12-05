@@ -2,13 +2,6 @@
 // O "padrao" de cada campo é o texto que o site mostra enquanto ninguém editar.
 // Formatação nos textos: *laranja*, **negrito**, [texto do link](https://...) e quebra de linha.
 import type { Campo, PaginaConteudo, Secao, SubCampo } from './tipos';
-import logoPadrao from '@/assets/site/logo-delta7-dell.png';
-import dellPadrao from '@/assets/dell-expert-network.png';
-import mapaPadrao from '@/assets/site/mapa.webp';
-import foto1 from '@/assets/site/estrutura-1.webp';
-import foto2 from '@/assets/site/estrutura-2.webp';
-import foto3 from '@/assets/site/estrutura-3.webp';
-import foto4 from '@/assets/site/estrutura-4.webp';
 
 const T = (rotulo: string, padrao: string, dica?: string): Campo => ({ tipo: 'texto', rotulo, padrao, dica });
 const P = (rotulo: string, padrao: string, dica?: string): Campo => ({ tipo: 'paragrafo', rotulo, padrao, dica });
@@ -180,9 +173,9 @@ export const PAGINAS: PaginaConteudo[] = [
         id: 'geral.marca',
         titulo: 'Logo e selos',
         campos: {
-          logo: I('Logo (topo e rodapé)', logoPadrao, 'PNG com fundo transparente, de preferência.'),
+          logo: I('Logo (topo e rodapé)', 'padrao:logo', 'PNG com fundo transparente, de preferência.'),
           logo_alt: T('Descrição do logo (acessibilidade)', 'Delta7 Soluções em Tecnologia'),
-          selo_dell: I('Selo Dell Expert', dellPadrao),
+          selo_dell: I('Selo Dell Expert', 'padrao:dell'),
         },
       },
       {
@@ -376,7 +369,7 @@ export const PAGINAS: PaginaConteudo[] = [
       {
         id: 'servicos.catalogo',
         titulo: 'Lista de serviços',
-        dica: 'Aparecem em Soluções; os marcados com "Mostrar na página inicial" também aparecem no Início. Arraste para mudar a ordem.',
+        dica: 'Aparecem em Soluções; os marcados com "Mostrar na página inicial" também aparecem no Início. Use as setas para mudar a ordem.',
         campos: {
           lista: IT('Serviços', S_SERVICO, SERVICOS_PADRAO, {
             resumo: 'titulo',
@@ -455,10 +448,10 @@ export const PAGINAS: PaginaConteudo[] = [
           fotos: {
             tipo: 'fotos', rotulo: 'Fotos da empresa', dica: 'Quatro fotos ficam melhores (uma linha no computador). Fotos na horizontal.',
             padrao: [
-              { url: foto1, alt: 'Recepção da Delta7 com o logo na parede' },
-              { url: foto2, alt: 'Recepção e estante da Delta7' },
-              { url: foto3, alt: 'Sala técnica da Delta7 com bancadas de trabalho' },
-              { url: foto4, alt: 'Bancada técnica da Delta7' },
+              { url: 'padrao:estrutura-1', alt: 'Recepção da Delta7 com o logo na parede' },
+              { url: 'padrao:estrutura-2', alt: 'Recepção e estante da Delta7' },
+              { url: 'padrao:estrutura-3', alt: 'Sala técnica da Delta7 com bancadas de trabalho' },
+              { url: 'padrao:estrutura-4', alt: 'Bancada técnica da Delta7' },
             ],
           },
         },
@@ -504,7 +497,7 @@ export const PAGINAS: PaginaConteudo[] = [
           eyebrow: T('Texto pequeno acima do título', 'Onde estamos'),
           titulo: T('Título', 'Venha conhecer a Delta7'),
           botao_rota: T('Botão do mapa', 'Como chegar'),
-          mapa: I('Imagem do mapa', mapaPadrao),
+          mapa: I('Imagem do mapa', 'padrao:mapa'),
           mapa_selo: T('Texto sobre o mapa', 'Toque para abrir no Google Maps'),
           form_titulo: T('Formulário · título', 'Solicite um orçamento'),
           form_texto: T('Formulário · texto', 'Preencha e a conversa abre no WhatsApp com tudo escrito.'),
@@ -974,7 +967,30 @@ WhatsApp: (91) 98237-0332`),
         dica: 'Use "## " no começo da linha para títulos e "- " para itens de lista.',
         campos: {
           titulo: T('Título', 'Termos de Uso'),
-          texto: D('Texto', '__TERMOS__'),
+          texto: D('Texto', `## 1. Aceitação
+Ao acessar o site da **Delta7 Tecnologia** (delta7tecnologia.com.br) você concorda com estes Termos de Uso. Caso não concorde, por favor não utilize o site.
+
+## 2. Uso do site
+O conteúdo deste site é meramente informativo. As informações sobre serviços, valores e prazos podem ser atualizadas sem aviso prévio. Propostas formais são emitidas em documento próprio.
+
+## 3. Propriedade intelectual
+Todos os textos, marcas, logotipos, imagens e elementos visuais aqui presentes são de titularidade da Delta7 Tecnologia ou de seus respectivos proprietários, sendo proibida a reprodução sem autorização.
+
+## 4. Limitação de responsabilidade
+A Delta7 envida esforços para manter o site disponível e seguro, mas não garante ausência de falhas, interrupções ou erros. Não nos responsabilizamos por danos decorrentes do uso ou impossibilidade de uso do site.
+
+## 5. Links externos
+O site pode conter links para sites de terceiros. Não somos responsáveis pelo conteúdo, políticas ou práticas de tais sites.
+
+## 6. Alterações
+Podemos atualizar estes Termos a qualquer momento. A versão vigente será sempre a publicada nesta página.
+
+## 7. Foro
+Fica eleito o foro da comarca de Paragominas-PA para dirimir quaisquer controvérsias relacionadas a estes Termos.
+
+## 8. Contato
+E-mail: [contato@delta7tecnologia.com.br](mailto:contato@delta7tecnologia.com.br)
+WhatsApp: (91) 98237-0332`),
           seo_descricao: P('Google · descrição', 'Termos e condições de uso do site e dos serviços da Delta7 Tecnologia.', SEO_D),
         },
       },

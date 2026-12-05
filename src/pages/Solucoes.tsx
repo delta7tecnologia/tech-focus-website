@@ -1,11 +1,13 @@
 import React, { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
-import SEOHead from '@/components/SEOHead';
+import SeoBloco from '@/conteudo/SeoBloco';
+import { useBloco } from '@/conteudo/ConteudoProvider';
+import { rico, troca } from '@/conteudo/Rico';
 import { Btn, DiagnosticoCta, PageHero, PublicPage, Reveal, Section, SectionHead } from '@/components/site/ui';
 import { ServiceCard } from '@/components/site/cards';
 import { ComoFunciona, PlanosSuporte } from '@/components/site/sections';
-import { CATALOGO, CATEGORIAS, type Categoria } from '@/components/site/catalogo';
+import { useCategorias, useServicos, type Categoria } from '@/components/site/catalogo';
 import { cn } from '@/lib/utils';
 import { wa } from '@/components/site/constants';
 
@@ -14,6 +16,9 @@ type Filtro = 'todos' | Categoria;
 const Solucoes = () => {
   const location = useLocation();
   const [filtro, setFiltro] = useState<Filtro>('todos');
+  const CATALOGO = useServicos();
+  const CATEGORIAS = useCategorias(CATALOGO);
+  const h = useBloco('solucoes.hero');
 
   // /solucoes#suporte, #nuvem, #seguranca... abre o catálogo já filtrado
   useEffect(() => {
@@ -22,15 +27,15 @@ const Solucoes = () => {
       setFiltro(h);
       requestAnimationFrame(() => document.getElementById('catalogo')?.scrollIntoView({ behavior: 'smooth' }));
     }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [location.hash]);
 
   const lista = filtro === 'todos' ? CATALOGO : CATALOGO.filter((s) => s.cat === filtro);
 
   return (
     <PublicPage>
-      <SEOHead
-        title="Soluções de TI para Empresas | Delta7 Tecnologia"
-        description="Catálogo completo da Delta7: backup em nuvem, servidores VPS e Dell, suporte de TI mensal, monitoramento 24/7, segurança, LGPD, redes, ponto eletrônico, sistemas e atendimento com IA."
+      <SeoBloco
+        secao="solucoes.seo"
         jsonLd={{
           '@context': 'https://schema.org',
           '@type': 'Service',
@@ -50,19 +55,19 @@ const Solucoes = () => {
       />
       <PageHero
         crumbs={[{ label: 'Soluções' }]}
-        eyebrow="Catálogo Delta7"
-        title={<>Tudo o que a TI da sua empresa precisa, <em>em um só lugar</em>.</>}
-        lead={<>Nuvem, servidores, suporte, segurança, sistemas e gestão de pessoas. Escolha o que sua empresa precisa e <b>peça o orçamento direto no WhatsApp</b>.</>}
+        eyebrow={h.eyebrow}
+        title={rico(h.titulo)}
+        lead={rico(h.texto)}
         actions={
           <>
-            <Btn href={wa('Olá! Quero agendar o diagnóstico de TI gratuito para minha empresa.')}>Quero um diagnóstico gratuito <ArrowRight /></Btn>
-            <Btn variant="line" href="#catalogo" external={false}>Ver catálogo</Btn>
+            <Btn href={wa(h.botao1_msg)}>{h.botao1} <ArrowRight /></Btn>
+            <Btn variant="line" href="#catalogo" external={false}>{h.botao2}</Btn>
           </>
         }
       />
 
       <Section id="catalogo" alt>
-        <SectionHead eyebrow="Produtos e serviços" title={`${CATALOGO.length} soluções para sua empresa`} />
+        <SectionHead eyebrow={h.eyebrow_lista} title={rico(troca(h.titulo_lista, { n: CATALOGO.length }))} />
         <div role="group" aria-label="Filtrar soluções" className="-mt-2 mb-8 flex flex-wrap justify-center gap-2">
           {CATEGORIAS.map((c) => (
             <button
@@ -81,7 +86,7 @@ const Solucoes = () => {
         </div>
         <div className="grid gap-[18px] sm:grid-cols-2 lg:grid-cols-3">
           {lista.map((s, i) => (
-            <Reveal key={s.id} delay={(i % 3) * 0.04} className="h-full">
+            <Reveal key={s.id + i} delay={(i % 3) * 0.04} className="h-full">
               <ServiceCard s={s} />
             </Reveal>
           ))}

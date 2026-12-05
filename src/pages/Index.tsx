@@ -1,5 +1,5 @@
 import React from 'react';
-import SEOHead from '@/components/SEOHead';
+import SeoBloco from '@/conteudo/SeoBloco';
 import HeroSection from '@/components/HeroSection';
 import ServicesSection from '@/components/ServicesSection';
 import Differentials from '@/components/Differentials';
@@ -12,10 +12,7 @@ import { DiagnosticoCta, PublicPage } from '@/components/site/ui';
 
 const Index = () => (
   <PublicPage>
-    <SEOHead
-      title="Delta7 Tecnologia em Paragominas-PA | Suporte de TI, Backup e Servidores"
-      description="Backup em nuvem, servidores VPS, servidores Dell para locação ou compra, suporte de TI mensal, segurança e sistemas. A única Dell Expert Elite de Paragominas. Diagnóstico de TI gratuito."
-    />
+    <SeoBloco secao="inicio.seo" />
     <HeroSection />
     <ServicesSection />
     <Differentials />

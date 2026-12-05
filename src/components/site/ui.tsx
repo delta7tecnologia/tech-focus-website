@@ -10,22 +10,29 @@ import WhatsAppButton from '@/components/WhatsAppButton';
 import PageTransition from '@/components/PageTransition';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import { CONTATO, wa } from './constants';
+import { useBloco, useConteudoPronto } from '@/conteudo/ConteudoProvider';
+import { rico } from '@/conteudo/Rico';
 
 export const Container = ({ className, children }: { className?: string; children: React.ReactNode }) => (
   <div className={cn('mx-auto w-full max-w-[1180px] px-4 sm:px-6', className)}>{children}</div>
 );
 
 /** Moldura de toda página pública: topo, conteúdo, rodapé e botão do WhatsApp. */
-export const PublicPage = ({ children }: { children: React.ReactNode }) => (
-  <PageTransition>
-    <div className="min-h-screen bg-d7-bg font-inter text-white antialiased">
-      <Navigation />
-      <main id="conteudo">{children}</main>
-      <Footer />
-      <WhatsAppButton />
-    </div>
-  </PageTransition>
-);
+export const PublicPage = ({ children }: { children: React.ReactNode }) => {
+  // Espera o conteúdo do painel (no máximo ~1,5 s) para não piscar o texto antigo.
+  const pronto = useConteudoPronto();
+  if (!pronto) return <div className="min-h-screen bg-d7-bg" aria-busy="true" />;
+  return (
+    <PageTransition>
+      <div className="min-h-screen bg-d7-bg font-inter text-white antialiased">
+        <Navigation />
+        <main id="conteudo">{children}</main>
+        <Footer />
+        <WhatsAppButton />
+      </div>
+    </PageTransition>
+  );
+};
 
 export const Reveal = ({ children, className, delay = 0 }: { children: React.ReactNode; className?: string; delay?: number }) => (
   <motion.div
@@ -96,8 +103,8 @@ export const CheckList = ({
   items, cols = 1, className, tone = 'check',
 }: { items: string[]; cols?: 1 | 2; className?: string; tone?: 'check' | 'orange' }) => (
   <ul className={cn('grid gap-x-5 gap-y-3', cols === 2 && 'sm:grid-cols-2', className)}>
-    {items.map((it) => (
-      <li key={it} className="flex items-start gap-2.5 text-[15px]">
+    {items.map((it, i) => (
+      <li key={i} className="flex items-start gap-2.5 text-[15px]">
         <CheckCircle2 className={cn('mt-0.5 h-[18px] w-[18px] shrink-0', tone === 'check' ? 'text-d7-check' : 'text-d7-orange-t')} />
         <span>{it}</span>
       </li>
@@ -147,7 +154,7 @@ export const AShape = ({ className }: { className?: string }) => (
   />
 );
 
-export const LocPill = ({ children = 'Paragominas-PA e região' }: { children?: React.ReactNode }) => (
+export const LocPill = ({ children = CONTATO.local }: { children?: React.ReactNode }) => (
   <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-d7-orange/35 bg-d7-orange/[0.08] px-4 py-1.5 text-[15px] text-orange-300">
     <MapPin className="h-4 w-4" />
     {children}
@@ -179,9 +186,9 @@ export const PageHero = ({
 
 export const Stats = ({ items, className }: { items: { v: string; l: string }[]; className?: string }) => (
   <div className={cn('mt-12 grid max-w-[880px] grid-cols-2 gap-4 md:grid-cols-4', className)}>
-    {items.map((s) => (
-      <div key={s.l} className="rounded-xl border border-d7-line bg-d7-card px-5 py-4">
-        <b className="block text-[26px] leading-tight text-d7-orange-t">{s.v}</b>
+    {items.map((s, i) => (
+      <div key={i} className="rounded-xl border border-d7-line bg-d7-card px-5 py-4">
+        <b className="block text-[26px] leading-tight text-d7-orange-t">{rico(s.v)}</b>
         <span className="text-sm text-d7-soft">{s.l}</span>
       </div>
     ))}
@@ -189,52 +196,47 @@ export const Stats = ({ items, className }: { items: { v: string; l: string }[];
 );
 
 /** Bloco laranja "Diagnóstico de TI gratuito" (catálogo, pág. 12). */
-export const DiagnosticoCta = () => (
-  <section className="bg-gradient-to-br from-d7-orange to-d7-orange-d py-16 sm:py-[72px]">
-    <Container className="grid items-center gap-9 lg:grid-cols-2">
-      <Reveal>
-        <span className="mb-2.5 block text-sm font-semibold uppercase tracking-[0.08em] text-orange-100">
-          Oferta para empresas de Paragominas
-        </span>
-        <h2 className="mb-3.5 text-[30px] font-extrabold leading-[1.12] sm:text-[44px]">Diagnóstico de TI gratuito</h2>
-        <p className="mb-5 text-lg text-orange-50">
-          Um técnico da Delta7 avalia seus computadores, rede, backup e segurança e entrega um relatório com os
-          riscos e o que precisa ser feito. Sem compromisso.
-        </p>
-        <ul className="grid gap-2.5 font-medium">
-          {['Visita técnica na sua empresa', 'Relatório de riscos e prioridades', 'Proposta com o plano ideal'].map((t) => (
-            <li key={t} className="flex items-center gap-2.5">
-              <CheckCircle2 className="h-5 w-5" />
-              {t}
-            </li>
-          ))}
-        </ul>
-      </Reveal>
-      <Reveal delay={0.1} className="rounded-[18px] bg-white p-7 text-slate-900 shadow-[0_20px_50px_rgba(124,45,18,0.35)]">
-        <h3 className="text-xl font-bold">Agende pelo WhatsApp</h3>
-        <a
-          href={wa('Olá! Quero agendar o diagnóstico de TI gratuito para minha empresa.')}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="my-1 block text-[28px] font-extrabold text-d7-wa sm:text-[34px]"
-        >
-          {CONTATO.whatsapp}
-        </a>
-        <p className="text-[15px] text-slate-600">
-          <a href={`mailto:${CONTATO.email}`} className="font-bold text-d7-orange-d">{CONTATO.email}</a>
-        </p>
-        <p className="text-[15px] text-slate-600">
-          Instagram{' '}
-          <a href={CONTATO.instagramUrl} target="_blank" rel="noopener noreferrer" className="font-bold text-d7-orange-d">
-            {CONTATO.instagram}
+export const DiagnosticoCta = () => {
+  const c = useBloco('blocos.diagnostico');
+  return (
+    <section className="bg-gradient-to-br from-d7-orange to-d7-orange-d py-16 sm:py-[72px]">
+      <Container className="grid items-center gap-9 lg:grid-cols-2">
+        <Reveal>
+          {c.selo && <span className="mb-2.5 block text-sm font-semibold uppercase tracking-[0.08em] text-orange-100">{c.selo}</span>}
+          <h2 className="mb-3.5 text-[30px] font-extrabold leading-[1.12] sm:text-[44px]">{rico(c.titulo)}</h2>
+          <p className="mb-5 text-lg text-orange-50 [&_a]:text-white [&_b]:text-white">{rico(c.texto)}</p>
+          <ul className="grid gap-2.5 font-medium">
+            {c.itens.map((t: string, i: number) => (
+              <li key={i} className="flex items-center gap-2.5">
+                <CheckCircle2 className="h-5 w-5" />
+                {t}
+              </li>
+            ))}
+          </ul>
+        </Reveal>
+        <Reveal delay={0.1} className="rounded-[18px] bg-white p-7 text-slate-900 shadow-[0_20px_50px_rgba(124,45,18,0.35)]">
+          <h3 className="text-xl font-bold">{c.card_titulo}</h3>
+          <a href={wa(c.msg)} target="_blank" rel="noopener noreferrer" className="my-1 block text-[28px] font-extrabold text-d7-wa sm:text-[34px]">
+            {CONTATO.whatsapp}
           </a>
-        </p>
-        <p className="text-[15px] text-slate-600">{CONTATO.rua}, {CONTATO.bairro}</p>
-        <Btn variant="wa" className="mt-5 w-full" href={wa('Olá! Quero agendar o diagnóstico de TI gratuito para minha empresa.')}>
-          <MessageCircle />
-          Clique para chamar no WhatsApp
-        </Btn>
-      </Reveal>
-    </Container>
-  </section>
-);
+          <p className="text-[15px] text-slate-600">
+            <a href={`mailto:${CONTATO.email}`} className="font-bold text-d7-orange-d">{CONTATO.email}</a>
+          </p>
+          {CONTATO.instagram && (
+            <p className="text-[15px] text-slate-600">
+              Instagram{' '}
+              <a href={CONTATO.instagramUrl} target="_blank" rel="noopener noreferrer" className="font-bold text-d7-orange-d">
+                {CONTATO.instagram}
+              </a>
+            </p>
+          )}
+          <p className="text-[15px] text-slate-600">{CONTATO.rua}, {CONTATO.bairro}</p>
+          <Btn variant="wa" className="mt-5 w-full" href={wa(c.msg)}>
+            <MessageCircle />
+            {c.botao}
+          </Btn>
+        </Reveal>
+      </Container>
+    </section>
+  );
+};

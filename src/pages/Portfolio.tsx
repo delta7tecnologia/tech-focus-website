@@ -1,24 +1,21 @@
 import React from 'react';
 import { Download, MessageCircle } from 'lucide-react';
 import SEOHead from '@/components/SEOHead';
+import SeoBloco from '@/conteudo/SeoBloco';
+import { useBloco } from '@/conteudo/ConteudoProvider';
+import { imagemSegura, linkSeguro, rico } from '@/conteudo/Rico';
 import ClientsSection from '@/components/ClientsSection';
 import { Btn, DiagnosticoCta, PageHero, PublicPage, Reveal, Section, SectionHead, Tag } from '@/components/site/ui';
-import { wa } from '@/components/site/constants';
+import { LINKS, wa } from '@/components/site/constants';
 
-const PROJETOS = [
-  { titulo: 'Modernização de Infraestrutura', cliente: 'Construnorte', area: 'Infraestrutura', desc: 'Atualização completa da infraestrutura de TI com servidores, rede e backup.' },
-  { titulo: 'Sistema de Videoconferência', cliente: 'Escritório Jurídico', area: 'Comunicação', desc: 'Implantação de sistema para audiências online e reuniões virtuais.' },
-  { titulo: 'Adequação à LGPD', cliente: 'Dinâmica Center', area: 'Segurança', desc: 'Consultoria e implantação de medidas para adequação à LGPD.' },
-  { titulo: 'Backup e Segurança', cliente: 'Agrotec', area: 'Backup', desc: 'Implantação de backup seguro e proteção dos dados da empresa.' },
-  { titulo: 'Automação de Processos', cliente: 'Evolução Contabilidade', area: 'Sistemas', desc: 'Automação de rotinas contábeis e financeiras.' },
-  { titulo: 'Suporte Técnico 24h', cliente: 'Grupo Empresarial', area: 'Suporte', desc: 'Contrato de suporte técnico com atendimento 24 horas.' },
-];
-
-const Portfolio = () => (
+const Portfolio = () => {
+  const h = useBloco('portfolio.hero');
+  const pj = useBloco('portfolio.projetos');
+  const pdf = linkSeguro(LINKS.catalogoPdf);
+  return (
   <PublicPage>
-    <SEOHead
-      title="Portfólio e Cases de Sucesso | Delta7 Tecnologia"
-      description="Conheça os projetos e clientes da Delta7 Tecnologia: modernização de infraestrutura, adequação à LGPD, backup, automação e suporte de TI."
+    <SeoBloco
+      secao="portfolio.seo"
       jsonLd={{
         '@context': 'https://schema.org',
         '@type': 'CollectionPage',
@@ -31,26 +28,29 @@ const Portfolio = () => (
     <PageHero
       compact
       crumbs={[{ label: 'Portfólio' }]}
-      eyebrow="Portfólio"
-      title={<>Projetos que deixaram a TI dos clientes <em>funcionando</em>.</>}
-      lead="Empresas do varejo, agronegócio, saúde, construção e serviços que contam com a Delta7."
+      eyebrow={h.eyebrow}
+      title={rico(h.titulo)}
+      lead={rico(h.texto)}
       actions={
         <>
-          <Btn href="/catalogo.pdf" external={false}><Download /> Baixar catálogo em PDF</Btn>
-          <Btn variant="line" href={wa('Olá! Vi o portfólio da Delta7 e quero conversar sobre um projeto.')}><MessageCircle /> Conversar sobre um projeto</Btn>
+          {pdf && <Btn href={pdf} external={/^https?:/.test(pdf)}><Download /> {h.botao1}</Btn>}
+          <Btn variant="line" href={wa(h.msg)}><MessageCircle /> {h.botao2}</Btn>
         </>
       }
     />
     <Section alt>
-      <SectionHead eyebrow="Projetos em destaque" title="Alguns dos nossos trabalhos" />
+      <SectionHead eyebrow={pj.eyebrow} title={rico(pj.titulo)} />
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {PROJETOS.map((p, i) => (
-          <Reveal key={p.titulo} delay={(i % 3) * 0.05} className="h-full">
-            <article className="h-full rounded-2xl border border-d7-line bg-d7-card p-6">
-              <Tag>{p.area}</Tag>
+        {(pj.itens as Record<string, string>[]).map((p, i) => (
+          <Reveal key={i} delay={(i % 3) * 0.05} className="h-full">
+            <article className="h-full overflow-hidden rounded-2xl border border-d7-line bg-d7-card">
+              {imagemSegura(p.foto) && <img src={imagemSegura(p.foto)!} alt={p.titulo} loading="lazy" className="aspect-[16/9] w-full object-cover" />}
+              <div className="p-6">
+              {p.area && <Tag>{p.area}</Tag>}
               <h3 className="mb-1 mt-3 text-xl font-bold">{p.titulo}</h3>
               <p className="mb-3 font-semibold text-d7-orange-t">{p.cliente}</p>
-              <p className="text-d7-soft">{p.desc}</p>
+              <p className="text-d7-soft">{rico(p.desc)}</p>
+              </div>
             </article>
           </Reveal>
         ))}
@@ -59,6 +59,7 @@ const Portfolio = () => (
     <ClientsSection />
     <DiagnosticoCta />
   </PublicPage>
-);
+  );
+};
 
 export default Portfolio;

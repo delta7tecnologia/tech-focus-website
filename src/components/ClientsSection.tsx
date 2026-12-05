@@ -2,6 +2,8 @@ import React from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { Reveal, Section, SectionHead } from '@/components/site/ui';
+import { useBloco } from '@/conteudo/ConteudoProvider';
+import { rico } from '@/conteudo/Rico';
 
 interface Client {
   id: string;
@@ -17,6 +19,7 @@ const iniciais = (nome: string) => {
 
 /** Clientes cadastrados no painel (Admin > Clientes). */
 const ClientsSection = ({ alt = false }: { alt?: boolean }) => {
+  const t = useBloco('inicio.clientes');
   const { data: clients } = useQuery({
     queryKey: ['clients'],
     queryFn: async () => {
@@ -31,9 +34,9 @@ const ClientsSection = ({ alt = false }: { alt?: boolean }) => {
   return (
     <Section id="clientes" alt={alt}>
       <SectionHead
-        eyebrow="Clientes"
-        title="Clientes que já contam com a Delta7"
-        sub="Varejo, agronegócio, saúde, construção e serviços. Não importa o segmento, nós vamos te ajudar."
+        eyebrow={t.eyebrow}
+        title={rico(t.titulo)}
+        sub={rico(t.sub)}
       />
       <ul className="grid grid-cols-1 gap-3 min-[420px]:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
         {clients.map((c, i) => {

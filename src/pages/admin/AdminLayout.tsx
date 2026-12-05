@@ -22,6 +22,7 @@ import {
   Server,
   Database,
   TrendingUp,
+  PencilLine,
 } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
@@ -34,14 +35,14 @@ const sections: MenuSection[] = [
     label: 'Geral',
     items: [
       { name: 'Dashboard', icon: LayoutDashboard, path: '/admin' },
-      { name: 'Avaliações', icon: Star, path: '/admin/avaliacoes' },
-      { name: 'FAQ', icon: HelpCircle, path: '/admin/faq' },
     ],
   },
   {
-    label: 'Conteúdo',
+    label: 'Site',
     items: [
-      { name: 'Serviços', icon: Settings, path: '/admin/servicos' },
+      { name: 'Conteúdo do site', icon: PencilLine, path: '/admin/conteudo' },
+      { name: 'Avaliações', icon: Star, path: '/admin/avaliacoes' },
+      { name: 'FAQ', icon: HelpCircle, path: '/admin/faq' },
       { name: 'Clientes', icon: Building2, path: '/admin/clientes' },
       { name: 'Links Úteis', icon: LinkIcon, path: '/admin/links' },
     ],

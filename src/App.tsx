@@ -32,7 +32,7 @@ import AdminSettings from "./pages/admin/AdminSettings";
 import AdminLayout from "./pages/admin/AdminLayout";
 import AdminDashboard from "./pages/admin/AdminDashboard";
 import AdminTestimonials from "./pages/admin/AdminTestimonials";
-import AdminServices from "./pages/admin/AdminServices";
+import AdminConteudo from "./pages/admin/AdminConteudo";
 import AdminClients from "./pages/admin/AdminClients";
 import AdminLinks from "./pages/admin/AdminLinks";
 import AdminTechnicians from "./pages/admin/AdminTechnicians";
@@ -48,12 +48,14 @@ import ValidateProposal from "./pages/ValidateProposal";
 import SignItSupportProposal from "./pages/SignItSupportProposal";
 import ValidateItSupportProposal from "./pages/ValidateItSupportProposal";
 import RestrictedTheme from "./components/restrito/RestrictedTheme";
+import { ConteudoProvider } from "./conteudo/ConteudoProvider";
 
 const queryClient = new QueryClient();
 
 const App = () => (
   <QueryClientProvider client={queryClient}>
     <AuthProvider>
+      <ConteudoProvider>
       <TooltipProvider>
         <Toaster />
         <Sonner />
@@ -93,7 +95,8 @@ const App = () => (
             <Route path="/admin" element={<AdminLayout />}>
               <Route index element={<AdminDashboard />} />
               <Route path="avaliacoes" element={<AdminTestimonials />} />
-              <Route path="servicos" element={<AdminServices />} />
+              <Route path="servicos" element={<Navigate to="/admin/conteudo?p=servicos" replace />} />
+              <Route path="conteudo" element={<AdminConteudo />} />
               <Route path="clientes" element={<AdminClients />} />
               <Route path="links" element={<AdminLinks />} />
               <Route path="tecnicos" element={<AdminTechnicians />} />
@@ -114,6 +117,7 @@ const App = () => (
           </Routes>
         </BrowserRouter>
       </TooltipProvider>
+      </ConteudoProvider>
     </AuthProvider>
   </QueryClientProvider>
 );

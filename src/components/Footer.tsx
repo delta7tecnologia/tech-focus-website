@@ -1,51 +1,65 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Facebook, Instagram, Linkedin, MessageCircle, ArrowUp, Settings, ArrowUpRight } from 'lucide-react';
-import logo from '@/assets/site/logo-delta7-dell.png';
-import { CONTATO, LINKS, wa } from '@/components/site/constants';
+import { CONTATO, wa } from '@/components/site/constants';
+import { useBloco } from '@/conteudo/ConteudoProvider';
+import { imagemSegura, linkSeguro, rico, troca } from '@/conteudo/Rico';
 
 const colTitle = 'mb-3 text-[13px] font-semibold uppercase tracking-[0.08em] text-d7-muted';
 const linkCls = 'block py-1 text-[15px] text-d7-soft transition-colors hover:text-white';
 
-const FLink = ({ href, children }: { href: string; children: React.ReactNode }) =>
-  href.startsWith('http') ? (
-    <a href={href} target="_blank" rel="noopener noreferrer" className={linkCls}>{children}</a>
+const FLink = ({ href: bruto, children }: { href: string; children: React.ReactNode }) => {
+  const href = linkSeguro(bruto) ?? '/';
+  return /^(https?:|mailto:|tel:)/i.test(href) ? (
+    <a href={href} target="_blank" rel="noopener noreferrer" className={`${linkCls} inline-flex items-center gap-1`}>
+      {children} {href.startsWith('http') && <ArrowUpRight className="h-3.5 w-3.5 text-d7-orange-t" />}
+    </a>
   ) : href.includes('#') ? (
     <a href={href} className={linkCls}>{children}</a>
   ) : (
     <Link to={href} className={linkCls}>{children}</Link>
   );
+};
+
+const Coluna = ({ titulo, itens }: { titulo: string; itens: { nome: string; link: string }[] }) =>
+  itens.length ? (
+    <div>
+      <h3 className={colTitle}>{titulo}</h3>
+      {itens.map((l, i) => <FLink key={i} href={l.link}>{l.nome}</FLink>)}
+    </div>
+  ) : null;
 
 const Footer = () => {
   const ano = new Date().getFullYear();
+  const r = useBloco('geral.rodape');
+  const marca = useBloco('geral.marca');
+  const logo = imagemSegura(marca.logo);
   return (
     <footer className="border-t border-d7-line bg-d7-bg font-inter text-white">
       <div className="mx-auto max-w-[1180px] px-4 pb-8 pt-14 sm:px-6">
         {/* CTA */}
         <div className="mb-12 flex flex-wrap items-center justify-between gap-5 rounded-2xl border border-d7-orange/40 bg-d7-card px-6 py-6 sm:px-8">
-          <h2 className="text-[22px] font-bold sm:text-[28px]">Pronto para ter uma TI que não para?</h2>
+          <h2 className="text-[22px] font-bold sm:text-[28px] [&_em]:not-italic [&_em]:text-d7-orange-t">{rico(r.cta_titulo)}</h2>
           <a
-            href={wa('Olá! Vim pelo site e quero falar com um especialista da Delta7.')}
+            href={wa(r.cta_msg)}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex w-full items-center justify-center gap-2.5 rounded-[10px] bg-d7-orange px-6 py-3.5 font-semibold transition-colors hover:bg-d7-orange-d sm:w-auto"
           >
-            <MessageCircle className="h-[18px] w-[18px]" /> Falar com um especialista
+            <MessageCircle className="h-[18px] w-[18px]" /> {r.cta_botao}
           </a>
         </div>
 
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr_1.2fr]">
           <div className="sm:col-span-2 lg:col-span-1">
-            <img src={logo} alt="Delta7 Soluções em Tecnologia" width={420} height={160} loading="lazy" className="mb-3 h-14 w-auto" />
-            <p className="mb-4 max-w-xs text-sm text-d7-muted">
-              TI para empresas em Paragominas e região, com atendimento remoto em todo o Brasil. Há mais de 10 anos.
-            </p>
+            {logo && <img src={logo} alt={marca.logo_alt} width={420} height={160} loading="lazy" className="mb-3 h-14 w-auto" />}
+            <p className="mb-4 max-w-xs text-sm text-d7-muted">{rico(r.descricao)}</p>
             <div className="flex gap-2.5">
               {[
-                { href: 'https://www.facebook.com/delta7tecnologia', label: 'Facebook', icon: <Facebook /> },
+                { href: CONTATO.facebookUrl, label: 'Facebook', icon: <Facebook /> },
                 { href: CONTATO.instagramUrl, label: 'Instagram', icon: <Instagram /> },
-                { href: 'https://www.linkedin.com/company/delta7tecnologia', label: 'LinkedIn', icon: <Linkedin /> },
-              ].map((s) => (
+                { href: CONTATO.linkedinUrl, label: 'LinkedIn', icon: <Linkedin /> },
+              ].filter((s) => linkSeguro(s.href)).map((s) => (
                 <a
                   key={s.label}
                   href={s.href}
@@ -60,41 +74,12 @@ const Footer = () => {
             </div>
           </div>
 
-          <div>
-            <h3 className={colTitle}>Soluções</h3>
-            <FLink href="/solucoes">Todas as soluções</FLink>
-            <FLink href="/backup-nuvem">Backup em Nuvem</FLink>
-            <FLink href="/ponto-eletronico">Ponto Eletrônico</FLink>
-            <FLink href="/locacao-servidores">Locação de Servidores</FLink>
-            <FLink href="/solucoes#suporte">Suporte Gerenciado</FLink>
-          </div>
+          <Coluna titulo={r.col_solucoes} itens={r.solucoes} />
+          <Coluna titulo={r.col_empresa} itens={r.empresa} />
+          <Coluna titulo={r.col_sistemas} itens={r.sistemas} />
 
           <div>
-            <h3 className={colTitle}>Empresa</h3>
-            <FLink href="/#about">Quem somos</FLink>
-            <FLink href="/portfolio">Portfólio</FLink>
-            <FLink href="/depoimentos">Depoimentos</FLink>
-            <FLink href="/video-institucional">Vídeo institucional</FLink>
-            <FLink href="/links-uteis">Links úteis</FLink>
-            <FLink href="/faq">Perguntas frequentes</FLink>
-          </div>
-
-          <div>
-            <h3 className={colTitle}>Sistemas Delta7</h3>
-            {[
-              { name: 'Portal de Chamados', href: LINKS.portalChamados },
-              { name: 'Ponto Eletrônico', href: LINKS.ponto },
-              { name: 'Backup em Nuvem', href: LINKS.backup },
-            ].map((s) => (
-              <a key={s.name} href={s.href} target="_blank" rel="noopener noreferrer" className={`${linkCls} inline-flex items-center gap-1`}>
-                {s.name} <ArrowUpRight className="h-3.5 w-3.5 text-d7-orange-t" />
-              </a>
-            ))}
-            <FLink href="/area-tecnica">Área Técnica</FLink>
-          </div>
-
-          <div>
-            <h3 className={colTitle}>Contato</h3>
+            <h3 className={colTitle}>{r.col_contato}</h3>
             <a href={wa()} target="_blank" rel="noopener noreferrer" className={linkCls}>WhatsApp {CONTATO.whatsapp}</a>
             <a href={`mailto:${CONTATO.email}`} className={`${linkCls} break-all`}>{CONTATO.email}</a>
             <p className="py-1 text-[15px] text-d7-soft">{CONTATO.enderecoCompleto}</p>
@@ -102,7 +87,7 @@ const Footer = () => {
         </div>
 
         <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-d7-line pt-6 text-[13px] text-d7-muted md:flex-row">
-          <p>© {ano} Delta7 Soluções em Tecnologia. Todos os direitos reservados.</p>
+          <p>{troca(r.copyright, { ano })}</p>
           <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
             <Link to="/politica-privacidade" className="hover:text-white">Política de Privacidade</Link>
             <Link to="/termos-uso" className="hover:text-white">Termos de Uso</Link>

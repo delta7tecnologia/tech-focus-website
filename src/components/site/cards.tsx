@@ -5,10 +5,14 @@ import { cn } from '@/lib/utils';
 import { Btn, CheckList, IconBox, Tag, cardCls } from './ui';
 import { wa } from './constants';
 import type { ItemCatalogo } from './catalogo';
+import { useBloco } from '@/conteudo/ConteudoProvider';
+import { linkSeguro, rico, troca } from '@/conteudo/Rico';
 
 /** Card do catálogo (grade de serviços). */
 export const ServiceCard = ({ s, compact }: { s: ItemCatalogo; compact?: boolean }) => {
   const Icon = s.icon;
+  const b = useBloco('servicos.catalogo');
+  const extra = s.link ? linkSeguro(s.link.url) : null;
   return (
     <article className={cn(cardCls, 'flex h-full flex-col p-[22px] transition-[border-color,transform] duration-150 hover:-translate-y-0.5 hover:border-d7-orange/45')}>
       <div className="mb-3.5 flex items-start justify-between gap-2.5">
@@ -19,30 +23,30 @@ export const ServiceCard = ({ s, compact }: { s: ItemCatalogo; compact?: boolean
       <p className="mb-3.5 text-[15px] text-d7-soft">{s.desc}</p>
       {!compact && (
         <ul className="mb-3.5 grid gap-2">
-          {s.itens.map((it) => (
-            <li key={it} className="flex gap-2 text-sm text-slate-200">
+          {s.itens.map((it, i) => (
+            <li key={i} className="flex gap-2 text-sm text-slate-200">
               <span className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-d7-check" />
               {it}
             </li>
           ))}
         </ul>
       )}
-      {s.link && (
-        <a href={s.link.url} target="_blank" rel="noopener noreferrer" className="mb-3.5 inline-flex items-center gap-1.5 break-all text-sm font-semibold text-d7-orange-t">
+      {s.link && extra && (
+        <a href={extra} target="_blank" rel="noopener noreferrer" className="mb-3.5 inline-flex items-center gap-1.5 break-all text-sm font-semibold text-d7-orange-t">
           <ExternalLink className="h-3.5 w-3.5" /> {s.link.texto}
         </a>
       )}
       <div className="mt-auto flex flex-wrap gap-2 pt-1">
-        <Btn size="sm" className="flex-auto whitespace-nowrap" href={wa(`Olá! Quero um orçamento de ${s.titulo}.`)}>
-          <MessageCircle /> Pedir orçamento
+        <Btn size="sm" className="flex-auto whitespace-nowrap" href={wa(troca(b.botao_msg, { servico: s.titulo }))}>
+          <MessageCircle /> {b.botao_whats}
         </Btn>
         {s.orcamento ? (
           <Btn size="sm" variant="line" className="flex-auto whitespace-nowrap" to={s.orcamento}>
-            <Calculator /> Simular online
+            <Calculator /> {b.botao_simular}
           </Btn>
         ) : s.pagina ? (
           <Btn size="sm" variant="line" className="flex-auto whitespace-nowrap" to={s.pagina}>
-            Saiba mais
+            {b.botao_pagina}
           </Btn>
         ) : null}
       </div>
@@ -55,7 +59,7 @@ export const FeatureCard = ({
   icon, tone = 'orange', tag, tagTone = 'orange', title, desc, items, ideal, idealIcon, actions,
 }: {
   icon: React.ReactNode; tone?: 'orange' | 'sky' | 'ember'; tag?: string; tagTone?: 'orange' | 'sky' | 'blue';
-  title: string; desc: string; items: string[]; ideal?: React.ReactNode; idealIcon?: React.ReactNode; actions: React.ReactNode;
+  title: React.ReactNode; desc: React.ReactNode; items: string[]; ideal?: React.ReactNode; idealIcon?: React.ReactNode; actions: React.ReactNode;
 }) => (
   <article
     className={cn(
@@ -93,11 +97,11 @@ export const MoreLink = ({ to, children }: { to: string; children: React.ReactNo
 /** Grade de recursos (ícone + título + texto) das páginas de produto. */
 export const FeatureGrid = ({ items }: { items: { icon: React.ReactNode; t: string; d: string }[] }) => (
   <div className="grid gap-[18px] sm:grid-cols-2 lg:grid-cols-3">
-    {items.map((f) => (
-      <div key={f.t} className={cn(cardCls, 'h-full p-6')}>
+    {items.map((f, i) => (
+      <div key={i} className={cn(cardCls, 'h-full p-6')}>
         <IconBox icon={f.icon} className="mb-4" />
         <h3 className="mb-1.5 text-lg font-bold">{f.t}</h3>
-        <p className="text-[15px] text-d7-soft">{f.d}</p>
+        <p className="text-[15px] text-d7-soft">{rico(f.d)}</p>
       </div>
     ))}
   </div>

@@ -4,7 +4,9 @@ import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { Btn, Reveal, Section, SectionHead } from '@/components/site/ui';
 import { MoreLink } from '@/components/site/cards';
-import { LINKS } from '@/components/site/constants';
+import { CONTATO, LINKS } from '@/components/site/constants';
+import { useBloco } from '@/conteudo/ConteudoProvider';
+import { rico } from '@/conteudo/Rico';
 
 export interface Depoimento {
   id: string;
@@ -52,16 +54,17 @@ export const GoogleRating = ({ className }: { className?: string }) => (
     rel="noopener noreferrer"
     className={`inline-flex items-center gap-3 rounded-xl border border-d7-line bg-d7-card px-4 py-2.5 text-[13px] text-d7-soft transition-colors hover:border-d7-orange/45 ${className ?? ''}`}
   >
-    <b className="text-[28px] text-white">4,9</b>
+    <b className="text-[28px] text-white">{CONTATO.googleNota}</b>
     <span>
       <span className="block tracking-[1px] text-amber-400">★★★★★</span>
-      52 avaliações no Google
+      {CONTATO.googleTotal} avaliações no Google
     </span>
   </a>
 );
 
 /** Depoimentos cadastrados no painel (Admin > Avaliações). */
 const Testimonials = () => {
+  const b = useBloco('inicio.depoimentos');
   const { data: testimonials = [] } = useQuery({
     queryKey: ['testimonials'],
     queryFn: async () => {
@@ -78,7 +81,7 @@ const Testimonials = () => {
 
   return (
     <Section id="depoimentos" alt>
-      <SectionHead eyebrow="Depoimentos" title="O que nossos clientes dizem" />
+      <SectionHead eyebrow={b.eyebrow} title={rico(b.titulo)} />
       <div className="mb-10 flex justify-center">
         <GoogleRating />
       </div>
@@ -91,11 +94,11 @@ const Testimonials = () => {
           ))}
         </div>
       ) : (
-        <p className="text-center text-d7-muted">Nenhuma avaliação disponível no momento.</p>
+        <p className="text-center text-d7-muted">{b.vazio}</p>
       )}
       <div className="mt-9 flex flex-wrap items-center justify-center gap-5">
-        <MoreLink to="/depoimentos">Ver todos os depoimentos</MoreLink>
-        <Btn variant="line" size="sm" href={LINKS.googleReviews}>Avaliações no Google</Btn>
+        <MoreLink to="/depoimentos">{b.link}</MoreLink>
+        <Btn variant="line" size="sm" href={LINKS.googleReviews}>{b.botao}</Btn>
       </div>
     </Section>
   );

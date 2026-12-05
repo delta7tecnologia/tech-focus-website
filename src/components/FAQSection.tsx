@@ -5,6 +5,8 @@ import { supabase } from '@/integrations/supabase/client';
 import { Reveal, Section, SectionHead } from '@/components/site/ui';
 import { MoreLink } from '@/components/site/cards';
 import { wa } from '@/components/site/constants';
+import { useBloco } from '@/conteudo/ConteudoProvider';
+import { rico } from '@/conteudo/Rico';
 
 export type Pergunta = { id: string; question: string; answer: string };
 
@@ -46,25 +48,26 @@ export const FaqList = ({ items }: { items: Pergunta[] }) => (
 );
 
 const FAQSection = ({ limit = 6 }: { limit?: number }) => {
+  const t = useBloco('inicio.faq');
   const { data: faqs } = useFaqs();
   const lista = (faqs && faqs.length > 0 ? faqs : FAQ_PADRAO).slice(0, limit);
   const temMais = (faqs?.length ?? 0) > limit;
 
   return (
     <Section id="faq">
-      <SectionHead eyebrow="Dúvidas" title="Perguntas frequentes" />
+      <SectionHead eyebrow={t.eyebrow} title={rico(t.titulo)} />
       <Reveal>
         <FaqList items={lista} />
       </Reveal>
       <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-center">
-        {temMais && <MoreLink to="/faq">Ver todas as perguntas</MoreLink>}
+        {temMais && <MoreLink to="/faq">{t.link}</MoreLink>}
         <a
-          href={wa('Olá! Tenho uma dúvida sobre os serviços da Delta7.')}
+          href={wa(t.whats_msg)}
           target="_blank"
           rel="noopener noreferrer"
           className="font-semibold text-d7-soft hover:text-white"
         >
-          Não encontrou? Pergunte no WhatsApp →
+          {t.whats}
         </a>
       </div>
     </Section>

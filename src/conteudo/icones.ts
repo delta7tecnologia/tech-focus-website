@@ -1,4 +1,5 @@
 // Ícones que podem ser escolhidos no painel (nome guardado no banco → componente).
+import { createElement } from 'react';
 import {
   Activity, Award, BarChart3, BellRing, Boxes, Briefcase, Bug, Building2, Calculator, CalendarDays, Camera, CircleCheck,
   Clock, Cloud, Code2, Compass, Cpu, Database, FileCheck2, FileText, Flame, FolderTree, Globe, Handshake, HardDrive,
@@ -88,3 +89,7 @@ export const OPCOES_ICONE = Object.entries(ICONES)
   .sort((a, b) => a.l.localeCompare(b.l, 'pt-BR'));
 
 export const iconeDe = (nome?: string | null): LucideIcon => ICONES[nome || '']?.c ?? CircleCheck;
+
+/** [{ icone, t, d }] do painel → [{ icon: <Icone/>, t, d }] para FeatureGrid e afins. */
+export const comIcone = <T extends { icone?: string }>(lista: T[]) =>
+  lista.map((x) => ({ ...x, icon: createElement(iconeDe(x.icone)) }));

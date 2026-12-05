@@ -5,9 +5,13 @@ import { supabase } from '@/integrations/supabase/client';
 import SEOHead from '@/components/SEOHead';
 import { TestimonialCard, GoogleRating, type Depoimento } from '@/components/Testimonials';
 import { Btn, DiagnosticoCta, PageHero, PublicPage, Reveal, Section } from '@/components/site/ui';
-import { LINKS } from '@/components/site/constants';
+import { CONTATO, LINKS } from '@/components/site/constants';
+import { useBloco } from '@/conteudo/ConteudoProvider';
+import { rico } from '@/conteudo/Rico';
 
 const Depoimentos = () => {
+  const h = useBloco('depoimentos.hero');
+  const seo = useBloco('depoimentos.seo');
   const { data: testimonials = [], isLoading } = useQuery({
     queryKey: ['testimonials-page'],
     queryFn: async () => {
@@ -24,8 +28,8 @@ const Depoimentos = () => {
   return (
     <PublicPage>
       <SEOHead
-        title="Depoimentos de Clientes | Delta7 Tecnologia"
-        description="Veja o que os clientes falam da Delta7 Tecnologia. Nota 4,9 de 5 com 52 avaliações no Google."
+        title={seo.titulo}
+        description={seo.descricao}
         jsonLd={{
           '@context': 'https://schema.org',
           '@type': 'Organization',
@@ -33,9 +37,9 @@ const Depoimentos = () => {
           url: 'https://delta7tecnologia.com.br',
           aggregateRating: {
             '@type': 'AggregateRating',
-            ratingValue: '4.9',
+            ratingValue: String(CONTATO.googleNota || '4,9').replace(',', '.'),
             bestRating: '5',
-            ratingCount: Math.max(testimonials.length, 52),
+            ratingCount: Math.max(testimonials.length, parseInt(String(CONTATO.googleTotal), 10) || 0),
           },
           review: testimonials.slice(0, 10).map((t) => ({
             '@type': 'Review',
@@ -48,9 +52,9 @@ const Depoimentos = () => {
       <PageHero
         compact
         crumbs={[{ label: 'Depoimentos' }]}
-        eyebrow="Depoimentos"
-        title={<>O que nossos <em>clientes</em> dizem.</>}
-        lead="A satisfação de quem conta com a Delta7 todos os dias é o nosso melhor cartão de visita."
+        eyebrow={h.eyebrow}
+        title={rico(h.titulo)}
+        lead={rico(h.texto)}
       >
         <GoogleRating className="mt-2" />
       </PageHero>
@@ -72,9 +76,9 @@ const Depoimentos = () => {
           <div className="mb-2 flex justify-center gap-1">
             {[...Array(5)].map((_, i) => <Star key={i} className="h-7 w-7 fill-amber-400 text-amber-400" />)}
           </div>
-          <h2 className="mb-1 text-2xl font-bold">4,9 de 5 no Google</h2>
-          <p className="mb-6 text-d7-soft">52 avaliações de clientes no Google Maps.</p>
-          <Btn href={LINKS.googleReviews}>Ver todas as avaliações no Google</Btn>
+          <h2 className="mb-1 text-2xl font-bold">{CONTATO.googleNota} de 5 no Google</h2>
+          <p className="mb-6 text-d7-soft">{CONTATO.googleTotal} avaliações de clientes no Google Maps.</p>
+          <Btn href={LINKS.googleReviews}>{h.botao}</Btn>
         </div>
       </Section>
       <DiagnosticoCta />

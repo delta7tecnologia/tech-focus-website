@@ -1,6 +1,8 @@
 import React from 'react';
 import { MessageCircle } from 'lucide-react';
 import SEOHead from '@/components/SEOHead';
+import { useBloco } from '@/conteudo/ConteudoProvider';
+import { rico } from '@/conteudo/Rico';
 import { FaqList, useFaqs, type Pergunta } from '@/components/FAQSection';
 import { Btn, PageHero, PublicPage, Reveal, Section } from '@/components/site/ui';
 import { wa } from '@/components/site/constants';
@@ -21,6 +23,8 @@ const PADRAO: PerguntaCat[] = [
 
 const FAQ = () => {
   const { data } = useFaqs();
+  const h = useBloco('faq.hero');
+  const seo = useBloco('faq.seo');
   const lista: PerguntaCat[] = data && data.length > 0 ? (data as PerguntaCat[]) : PADRAO;
 
   const grupos = lista.reduce<{ nome: string; itens: PerguntaCat[] }[]>((acc, p) => {
@@ -34,8 +38,8 @@ const FAQ = () => {
   return (
     <PublicPage>
       <SEOHead
-        title="Perguntas Frequentes (FAQ) | Delta7 Tecnologia"
-        description="Tire suas dúvidas sobre suporte técnico, backup em nuvem, servidores, segurança, LGPD e contratos de TI com a Delta7 Tecnologia."
+        title={seo.titulo}
+        description={seo.descricao}
         jsonLd={{
           '@context': 'https://schema.org',
           '@type': 'FAQPage',
@@ -49,9 +53,9 @@ const FAQ = () => {
       <PageHero
         compact
         crumbs={[{ label: 'FAQ' }]}
-        eyebrow="Dúvidas"
-        title={<>Perguntas <em>frequentes</em></>}
-        lead="Respostas sobre suporte, nuvem, segurança e como trabalhamos."
+        eyebrow={h.eyebrow}
+        title={rico(h.titulo)}
+        lead={rico(h.texto)}
       />
       <Section alt>
         <div className="grid gap-12">
@@ -65,9 +69,9 @@ const FAQ = () => {
           ))}
         </div>
         <div className="mx-auto mt-14 max-w-[900px] rounded-2xl border border-d7-orange/40 bg-d7-card p-7 text-center">
-          <h2 className="mb-2 text-2xl font-bold">Não encontrou sua resposta?</h2>
-          <p className="mb-5 text-d7-soft">Nossa equipe responde rapidinho pelo WhatsApp.</p>
-          <Btn href={wa('Olá! Tenho uma dúvida sobre os serviços da Delta7.')}><MessageCircle /> Falar com a Delta7</Btn>
+          <h2 className="mb-2 text-2xl font-bold">{h.fim_titulo}</h2>
+          <p className="mb-5 text-d7-soft">{h.fim_texto}</p>
+          <Btn href={wa(h.fim_msg)}><MessageCircle /> {h.fim_botao}</Btn>
         </div>
       </Section>
     </PublicPage>

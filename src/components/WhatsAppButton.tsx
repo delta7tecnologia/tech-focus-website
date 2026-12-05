@@ -1,11 +1,14 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { wa } from '@/components/site/constants';
+import { useBloco } from '@/conteudo/ConteudoProvider';
 
 /** Botão flutuante do WhatsApp (canto inferior direito). */
-const WhatsAppButton = () => (
+const WhatsAppButton = () => {
+  const { msg } = useBloco('geral.whatsapp');
+  return (
   <motion.a
-    href={wa('Olá! Vim pelo site da Delta7 e gostaria de mais informações.')}
+    href={wa(msg)}
     target="_blank"
     rel="noopener noreferrer"
     aria-label="Conversar com a Delta7 no WhatsApp"
@@ -23,6 +26,7 @@ const WhatsAppButton = () => (
       />
     </svg>
   </motion.a>
-);
+  );
+};
 
 export default WhatsAppButton;

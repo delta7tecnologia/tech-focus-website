@@ -4,6 +4,8 @@ import { ArrowDown, CheckCircle2, Loader2, MessageCircle, Send, ShieldCheck } fr
 import SEOHead from '@/components/SEOHead';
 import { Container, PageHero, PublicPage } from '@/components/site/ui';
 import { CONTATO, wa } from '@/components/site/constants';
+import { useBloco } from '@/conteudo/ConteudoProvider';
+import { rico, simples } from '@/conteudo/Rico';
 import { cn } from '@/lib/utils';
 import {
   backupInicial, brl, calcBackup, calcServidor, calcSuporte, calcVm, servidorInicial, suporteInicial, vmInicial,
@@ -15,7 +17,7 @@ import { ConfBackup, ConfServidor, ConfSuporte, ConfVm } from '@/components/prop
 type Rota = 'backup' | 'vps' | 'servidores' | 'suporte';
 
 const PAGINAS: Record<Rota, {
-  tipo: Tipo; nome: string; titulo: React.ReactNode; lead: string; seo: string; desc: string; pagina?: { label: string; href: string };
+  tipo: Tipo; nome: string; titulo: React.ReactNode; lead: React.ReactNode; seo: string; desc: string; pagina?: { label: string; href: string };
 }> = {
   backup: {
     tipo: 'backup', nome: 'Backup em Nuvem',
@@ -66,8 +68,20 @@ export default function Orcamento() {
   return <Simulador key={rota} rota={rota as Rota} />;
 }
 
+/** Textos editáveis em Admin > Conteúdo do site > Simuladores de orçamento. */
+function useNomes(): Record<Rota, string> {
+  const b = useBloco('orcamento.backup').nome;
+  const v = useBloco('orcamento.vps').nome;
+  const s = useBloco('orcamento.servidores').nome;
+  const u = useBloco('orcamento.suporte').nome;
+  return { backup: b, vps: v, servidores: s, suporte: u };
+}
+
 function Simulador({ rota }: { rota: Rota }) {
-  const pg = PAGINAS[rota];
+  const t = useBloco(`orcamento.${rota}`);
+  const g = useBloco('orcamento.geral');
+  const nomes = useNomes();
+  const pg = { ...PAGINAS[rota], nome: t.nome, titulo: rico(t.titulo), lead: rico(t.texto), seo: simples(t.seo_titulo), desc: simples(t.seo_descricao) };
   const tipo = pg.tipo;
   const { data: cfg, isLoading } = useCfg(tipo);
   const { data: cat, isLoading: carregandoCat, error: erroCat } = useCatalogoPublico(tipo === 'servidor');
@@ -182,7 +196,7 @@ function Simulador({ rota }: { rota: Rota }) {
             {enviado !== 'recebido' && <p className="mb-1 text-sm text-d7-soft">Número do pedido</p>}
             {enviado !== 'recebido' && <p className="mb-4 text-2xl font-extrabold tracking-wide text-d7-orange-t">{enviado}</p>}
             <p className="mb-6 text-[15px] text-d7-soft">
-              A equipe Delta7 vai revisar a simulação e falar com você pelo WhatsApp em horário comercial. Se quiser adiantar, chame a gente agora.
+              {rico(g.ok_texto)}
             </p>
             <div className="flex flex-col gap-3 sm:flex-row sm:justify-center">
               <a href={msgWhats(enviado !== 'recebido' ? enviado : undefined)} target="_blank" rel="noopener noreferrer"
@@ -202,7 +216,7 @@ function Simulador({ rota }: { rota: Rota }) {
   return (
     <PublicPage>
       <SEOHead title={pg.seo} description={pg.desc} />
-      <PageHero compact crumbs={crumbs} eyebrow="Simulação online" title={pg.titulo} lead={pg.lead}>
+      <PageHero compact crumbs={crumbs} eyebrow={g.selo} title={pg.titulo} lead={pg.lead}>
         <nav aria-label="Outras simulações" className="mt-2 flex flex-wrap gap-2">
           {ROTAS_ORCAMENTO.map((r) => (
             <Link
@@ -214,7 +228,7 @@ function Simulador({ rota }: { rota: Rota }) {
                 r === rota ? 'border-d7-orange bg-d7-orange text-white' : 'border-d7-line2 text-d7-soft hover:text-white',
               )}
             >
-              {PAGINAS[r].nome}
+              {nomes[r]}
             </Link>
           ))}
         </nav>
@@ -243,8 +257,8 @@ function Simulador({ rota }: { rota: Rota }) {
               <div className="lg:hidden">{calculo && <Resumo c={calculo} />}</div>
 
               <form id="dados" onSubmit={enviar} noValidate className="scroll-mt-24 rounded-2xl border border-d7-line bg-d7-card p-5 sm:p-6">
-                <h2 className="text-lg font-bold">Receba a proposta</h2>
-                <p className="mb-5 text-sm text-d7-soft">A Delta7 confere a simulação e envia a proposta formal. Sem compromisso.</p>
+                <h2 className="text-lg font-bold">{g.form_titulo}</h2>
+                <p className="mb-5 text-sm text-d7-soft">{g.form_texto}</p>
                 <div className="grid gap-4 sm:grid-cols-2">
                   <Entrada id="nome" rotulo="Seu nome *" erro={erros.nome}>
                     <input id="o-nome" className={campo} value={dados.nome} onChange={mudar('nome')} autoComplete="name" maxLength={120} aria-invalid={!!erros.nome} />
@@ -330,9 +344,10 @@ function Entrada({ id, rotulo, erro, children, className }: { id: string; rotulo
 }
 
 function Resumo({ c, acao }: { c: Calculo; acao?: boolean }) {
+  const g = useBloco('orcamento.geral');
   return (
     <div className="rounded-2xl border border-d7-line bg-d7-card p-5">
-      <h2 className="mb-1 text-sm font-semibold uppercase tracking-[0.08em] text-d7-orange-t">Sua simulação</h2>
+      <h2 className="mb-1 text-sm font-semibold uppercase tracking-[0.08em] text-d7-orange-t">{g.resumo}</h2>
       <p className="mb-4 font-bold">{c.plano}</p>
       {c.itens.length === 0 ? (
         <p className="text-sm text-d7-soft">Escolha os itens ao lado para ver o valor.</p>
@@ -368,7 +383,7 @@ function Resumo({ c, acao }: { c: Calculo; acao?: boolean }) {
           Receber proposta <ArrowDown className="h-4 w-4" />
         </a>
       )}
-      <p className="mt-3 text-xs text-d7-soft">Valores de referência. A proposta final é confirmada pela equipe Delta7.</p>
+      <p className="mt-3 text-xs text-d7-soft">{g.aviso}</p>
     </div>
   );
 }
