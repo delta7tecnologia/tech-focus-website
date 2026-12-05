@@ -249,5 +249,10 @@ export async function enviarPedido(p: PedidoNovo): Promise<string> {
     status: 'novo',
   });
   if (error) throw error;
+  // Avisa a equipe por e-mail. Não trava o visitante se o envio falhar.
+  supabase.functions
+    .invoke('aviso-pedido', { body: { numero } })
+    .then(({ error: e }) => e && console.warn('aviso-pedido', e.message))
+    .catch((e) => console.warn('aviso-pedido', e));
   return numero;
 }
