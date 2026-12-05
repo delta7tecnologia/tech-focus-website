@@ -43,18 +43,18 @@ const PdfPreviewDialog: React.FC<Props> = ({ open, onOpenChange, pdf, fileName, 
             <Button size="sm" variant="outline" onClick={() => setZoom((z) => Math.max(50, z - 25))} disabled={!blobUrl}>
               <ZoomOut className="w-4 h-4" />
             </Button>
-            <span className="text-xs font-mono w-12 text-center text-gray-600">{zoom}%</span>
+            <span className="text-xs font-mono w-12 text-center text-muted-foreground">{zoom}%</span>
             <Button size="sm" variant="outline" onClick={() => setZoom((z) => Math.min(300, z + 25))} disabled={!blobUrl}>
               <ZoomIn className="w-4 h-4" />
             </Button>
-            <Button size="sm" className="bg-blue-900 hover:bg-blue-800" onClick={handleDownload} disabled={!blobUrl}>
+            <Button size="sm" className="bg-primary hover:bg-d7-orange-d" onClick={handleDownload} disabled={!blobUrl}>
               <Download className="w-4 h-4 mr-1" /> Baixar PDF
             </Button>
           </div>
         </DialogHeader>
-        <div className="flex-1 bg-gray-200 overflow-hidden">
+        <div className="flex-1 bg-muted overflow-hidden">
           {isLoading || !blobUrl ? (
-            <div className="h-full flex flex-col items-center justify-center gap-3 text-gray-500">
+            <div className="h-full flex flex-col items-center justify-center gap-3 text-muted-foreground">
               <Loader2 className="w-8 h-8 animate-spin" />
               <p className="text-sm">Gerando pré-visualização...</p>
             </div>
@@ -66,13 +66,13 @@ const PdfPreviewDialog: React.FC<Props> = ({ open, onOpenChange, pdf, fileName, 
               className="w-full h-full"
               aria-label="Pré-visualização do PDF"
             >
-              <div className="h-full flex flex-col items-center justify-center gap-3 text-gray-600 p-6 text-center">
+              <div className="h-full flex flex-col items-center justify-center gap-3 text-muted-foreground p-6 text-center">
                 <p className="text-sm">Seu navegador não conseguiu exibir o PDF embutido.</p>
                 <div className="flex gap-2">
                   <Button size="sm" variant="outline" asChild>
                     <a href={blobUrl} target="_blank" rel="noopener noreferrer">Abrir em nova aba</a>
                   </Button>
-                  <Button size="sm" className="bg-blue-900 hover:bg-blue-800" onClick={handleDownload}>
+                  <Button size="sm" className="bg-primary hover:bg-d7-orange-d" onClick={handleDownload}>
                     <Download className="w-4 h-4 mr-1" /> Baixar PDF
                   </Button>
                 </div>
@@ -80,7 +80,7 @@ const PdfPreviewDialog: React.FC<Props> = ({ open, onOpenChange, pdf, fileName, 
             </object>
           )}
         </div>
-        <p className="text-xs text-gray-500 text-center py-2 border-t bg-white">
+        <p className="text-xs text-muted-foreground text-center py-2 border-t bg-card">
           Use as setas do leitor de PDF para navegar entre páginas. O documento já foi salvo no histórico.
         </p>
       </DialogContent>

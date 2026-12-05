@@ -249,7 +249,7 @@ const VmProposalForm: React.FC<Props> = ({ proposal, onClose }) => {
       {/* Cliente */}
       <Card>
         <CardContent className="p-6 space-y-4">
-          <h3 className="text-lg font-bold text-blue-900">Dados do Cliente</h3>
+          <h3 className="text-lg font-bold text-d7-orange-t">Dados do Cliente</h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             <div>
               <Label>Razao Social / Nome *</Label>
@@ -259,7 +259,7 @@ const VmProposalForm: React.FC<Props> = ({ proposal, onClose }) => {
               <Label>CNPJ / CPF</Label>
               <Input value={clientDocument} onChange={(e) => setClientDocument(e.target.value)} placeholder="00.000.000/0000-00" />
               {clientDocument && docValidation.valid && (
-                <p className="text-xs text-green-700 mt-1">{docValidation.type.toUpperCase()} valido</p>
+                <p className="text-xs text-emerald-400 mt-1">{docValidation.type.toUpperCase()} valido</p>
               )}
             </div>
             <div>
@@ -277,7 +277,7 @@ const VmProposalForm: React.FC<Props> = ({ proposal, onClose }) => {
       {/* Executivo */}
       <Card>
         <CardContent className="p-6 space-y-4">
-          <h3 className="text-lg font-bold text-blue-900">Executivo de Vendas</h3>
+          <h3 className="text-lg font-bold text-d7-orange-t">Executivo de Vendas</h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             <div>
               <Label>Nome *</Label>
@@ -302,7 +302,7 @@ const VmProposalForm: React.FC<Props> = ({ proposal, onClose }) => {
       {/* VMs */}
       <Card>
         <CardContent className="p-6 space-y-4">
-          <h3 className="text-lg font-bold text-blue-900">Maquinas Virtuais</h3>
+          <h3 className="text-lg font-bold text-d7-orange-t">Maquinas Virtuais</h3>
           <VmItemsEditor vms={vms} onChange={setVms} />
         </CardContent>
       </Card>
@@ -312,15 +312,15 @@ const VmProposalForm: React.FC<Props> = ({ proposal, onClose }) => {
         <CardContent className="p-6 space-y-4">
           <div className="flex items-center justify-between flex-wrap gap-2">
             <div>
-              <h3 className="text-lg font-bold text-blue-900">Planos de Contratacao</h3>
+              <h3 className="text-lg font-bold text-d7-orange-t">Planos de Contratacao</h3>
               {totalMensalVms > 0 && (
-                <p className="text-xs text-gray-500 mt-0.5">
+                <p className="text-xs text-muted-foreground mt-0.5">
                   Base: {formatBRL(totalMensalVms)}/mes
                   {planosOverride && (
                     <button
                       type="button"
                       onClick={resetPlanos}
-                      className="ml-2 text-orange-600 underline hover:no-underline"
+                      className="ml-2 text-orange-400 underline hover:no-underline"
                     >
                       Redefinir para automatico
                     </button>
@@ -335,7 +335,7 @@ const VmProposalForm: React.FC<Props> = ({ proposal, onClose }) => {
 
           <div className="border rounded-lg overflow-hidden">
             <table className="w-full text-sm">
-              <thead className="bg-blue-900 text-white">
+              <thead className="bg-primary text-white">
                 <tr>
                   <th className="text-left px-3 py-2">Prazo</th>
                   <th className="text-right px-3 py-2">Valor Mensal (R$)</th>
@@ -348,7 +348,7 @@ const VmProposalForm: React.FC<Props> = ({ proposal, onClose }) => {
                   const meses = parseInt(plano.prazo) || 0;
                   const total = meses * plano.mensal;
                   return (
-                    <tr key={idx} className={idx % 2 === 0 ? 'bg-gray-50' : 'bg-white'}>
+                    <tr key={idx} className={idx % 2 === 0 ? 'bg-muted/40' : 'bg-card'}>
                       <td className="px-2 py-1">
                         <Input
                           value={plano.prazo}
@@ -367,7 +367,7 @@ const VmProposalForm: React.FC<Props> = ({ proposal, onClose }) => {
                           className="h-8 text-sm text-right"
                         />
                       </td>
-                      <td className="px-3 py-2 text-right font-medium text-blue-900">
+                      <td className="px-3 py-2 text-right font-medium text-d7-orange-t">
                         {total > 0 ? formatBRL(total) : '—'}
                       </td>
                       <td className="px-2 py-1 text-center">
@@ -379,7 +379,7 @@ const VmProposalForm: React.FC<Props> = ({ proposal, onClose }) => {
                   );
                 })}
                 {planos.length === 0 && (
-                  <tr><td colSpan={4} className="text-center text-gray-400 py-4 italic text-sm">Nenhum plano adicionado</td></tr>
+                  <tr><td colSpan={4} className="text-center text-muted-foreground/80 py-4 italic text-sm">Nenhum plano adicionado</td></tr>
                 )}
               </tbody>
             </table>
@@ -390,7 +390,7 @@ const VmProposalForm: React.FC<Props> = ({ proposal, onClose }) => {
       {/* Observacoes */}
       <Card>
         <CardContent className="p-6 space-y-4">
-          <h3 className="text-lg font-bold text-blue-900">Observacoes</h3>
+          <h3 className="text-lg font-bold text-d7-orange-t">Observacoes</h3>
           <Textarea
             rows={3}
             value={notes}
@@ -401,7 +401,7 @@ const VmProposalForm: React.FC<Props> = ({ proposal, onClose }) => {
       </Card>
 
       {/* Botoes */}
-      <div className="flex flex-wrap gap-2 justify-end sticky bottom-0 bg-white py-3 border-t">
+      <div className="flex flex-wrap gap-2 justify-end sticky bottom-0 bg-card py-3 border-t">
         <Button variant="outline" onClick={onClose} disabled={saveMutation.isPending}>
           Cancelar
         </Button>
@@ -413,7 +413,7 @@ const VmProposalForm: React.FC<Props> = ({ proposal, onClose }) => {
           {saveMutation.isPending ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : <Save className="w-4 h-4 mr-2" />}
           Salvar Rascunho
         </Button>
-        <Button onClick={() => saveMutation.mutate({ finalize: true })} disabled={saveMutation.isPending} className="bg-blue-900 hover:bg-blue-800">
+        <Button onClick={() => saveMutation.mutate({ finalize: true })} disabled={saveMutation.isPending} className="bg-primary hover:bg-d7-orange-d">
           {saveMutation.isPending ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : <FileDown className="w-4 h-4 mr-2" />}
           Finalizar e Gerar PDF
         </Button>
@@ -423,12 +423,12 @@ const VmProposalForm: React.FC<Props> = ({ proposal, onClose }) => {
       <Dialog open={!!previewPages} onOpenChange={(o) => { if (!o) setPreviewPages(null); }}>
         <DialogContent className="max-w-5xl w-[95vw] h-[90vh] flex flex-col p-0">
           <DialogHeader className="px-6 py-3 border-b flex-row items-center justify-between gap-4 space-y-0">
-            <DialogTitle className="text-blue-900">
+            <DialogTitle className="text-d7-orange-t">
               Previa da Proposta {previewPages ? `— ${previewPages.length} pagina(s)` : ''}
             </DialogTitle>
-            <span className="text-xs text-gray-500 mr-8">Visualizacao aproximada — finalize para baixar o PDF</span>
+            <span className="text-xs text-muted-foreground mr-8">Visualizacao aproximada — finalize para baixar o PDF</span>
           </DialogHeader>
-          <div className="flex-1 overflow-auto bg-gray-200 p-4">
+          <div className="flex-1 overflow-auto bg-muted p-4">
             <div className="mx-auto max-w-3xl space-y-4">
               {previewPages?.map((src, i) =>
                 src.startsWith('data:application/pdf') || src.startsWith('blob:') ? (
@@ -439,9 +439,9 @@ const VmProposalForm: React.FC<Props> = ({ proposal, onClose }) => {
                     className="w-full bg-white shadow-lg rounded"
                     style={{ height: '80vh' }}
                   >
-                    <div className="flex flex-col items-center justify-center h-64 bg-white rounded shadow text-gray-500 gap-3">
+                    <div className="flex flex-col items-center justify-center h-64 bg-card rounded shadow text-muted-foreground gap-3">
                       <p className="text-sm">Seu navegador bloqueou a previa do PDF.</p>
-                      <a href={src} download="previa-proposta.pdf" className="text-blue-700 underline text-sm">
+                      <a href={src} download="previa-proposta.pdf" className="text-d7-orange-t underline text-sm">
                         Clique aqui para baixar a previa
                       </a>
                     </div>

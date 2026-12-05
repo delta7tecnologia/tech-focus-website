@@ -70,7 +70,7 @@ const ItSupportItemsEditor: React.FC<Props> = ({
 
       <div className="border rounded-lg overflow-hidden">
         <table className="w-full text-sm">
-          <thead className="bg-blue-900 text-white">
+          <thead className="bg-primary text-white">
             <tr>
               <th className="text-left px-3 py-2">Item</th>
               <th className="text-center px-3 py-2 w-24">Qtd</th>
@@ -81,7 +81,7 @@ const ItSupportItemsEditor: React.FC<Props> = ({
           </thead>
           <tbody>
             {items.length === 0 && (
-              <tr><td colSpan={5} className="text-center text-gray-400 py-6 italic">Nenhum item adicionado</td></tr>
+              <tr><td colSpan={5} className="text-center text-muted-foreground/80 py-6 italic">Nenhum item adicionado</td></tr>
             )}
             {items.map((it, idx) => (
               <tr key={idx} className="border-t">
@@ -98,7 +98,7 @@ const ItSupportItemsEditor: React.FC<Props> = ({
                   {formatBRL((it.qty || 0) * (it.unit_price || 0))}
                 </td>
                 <td className="px-2 py-1 text-center">
-                  <Button type="button" size="icon" variant="ghost" onClick={() => removeItem(idx)} className="text-red-600">
+                  <Button type="button" size="icon" variant="ghost" onClick={() => removeItem(idx)} className="text-red-400">
                     <Trash2 className="w-4 h-4" />
                   </Button>
                 </td>
@@ -123,7 +123,7 @@ const ItSupportItemsEditor: React.FC<Props> = ({
         </div>
         <div className="md:text-right md:self-end">
           <Label className="block">Mensalidade total</Label>
-          <div className="text-2xl font-bold text-blue-900">{formatBRL(monthlyTotal)}</div>
+          <div className="text-2xl font-bold text-d7-orange-t">{formatBRL(monthlyTotal)}</div>
         </div>
       </div>
     </div>

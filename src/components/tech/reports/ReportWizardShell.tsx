@@ -84,58 +84,58 @@ export const ReportWizardShell: React.FC<Props> = ({
     <div className="space-y-5">
       {/* Banner de bloqueio (laudo emitido) */}
       {isLocked && (
-        <div className="rounded-lg border-2 border-amber-300 bg-gradient-to-r from-amber-50 to-orange-50 p-4 flex items-start gap-3">
-          <Lock className="w-5 h-5 text-amber-700 mt-0.5 shrink-0" />
+        <div className="rounded-lg border-2 border-amber-500/40 bg-gradient-to-r from-amber-500/10 to-primary/5 p-4 flex items-start gap-3">
+          <Lock className="w-5 h-5 text-amber-400 mt-0.5 shrink-0" />
           <div className="flex-1">
-            <p className="text-sm font-bold text-amber-900">
+            <p className="text-sm font-bold text-amber-300">
               Documento emitido — versão v{documentVersion}
             </p>
-            <p className="text-xs text-amber-800 mt-0.5">
+            <p className="text-xs text-amber-300 mt-0.5">
               {reportNumber ? `Laudo ${reportNumber}. ` : ''}
               Os dados estão protegidos contra alteração. Você ainda pode coletar assinaturas pendentes na etapa <strong>Finalização</strong>.
               Cada nova assinatura é registrada no histórico de auditoria com hash SHA-256.
             </p>
           </div>
-          <ShieldCheck className="w-5 h-5 text-amber-700 mt-0.5 shrink-0" />
+          <ShieldCheck className="w-5 h-5 text-amber-400 mt-0.5 shrink-0" />
         </div>
       )}
 
       {/* Stepper visual */}
-      <div className="rounded-lg border bg-white p-4 sm:p-5 shadow-sm">
+      <div className="rounded-lg border bg-card p-4 sm:p-5 shadow-sm">
         <div className="flex items-center justify-between gap-2 mb-3">
           <div className="flex items-center gap-2">
-            <div className="flex items-center justify-center w-9 h-9 rounded-full bg-blue-900 text-white">
+            <div className="flex items-center justify-center w-9 h-9 rounded-full bg-primary text-white">
               <Icon className="w-4 h-4" />
             </div>
             <div>
-              <p className="text-xs text-gray-500 leading-none">Etapa {currentStep} de {total}</p>
-              <h3 className="text-base font-bold text-blue-900 leading-tight">{step.title}</h3>
+              <p className="text-xs text-muted-foreground leading-none">Etapa {currentStep} de {total}</p>
+              <h3 className="text-base font-bold text-d7-orange-t leading-tight">{step.title}</h3>
             </div>
           </div>
           <div className="flex items-center gap-3">
             {autoSaveStatus && (
               <div className="hidden sm:flex items-center gap-1.5 text-xs">
                 {autoSaveStatus === 'saving' && (
-                  <span className="text-blue-600 font-medium animate-pulse">● Salvando...</span>
+                  <span className="text-d7-orange-t font-medium animate-pulse">● Salvando...</span>
                 )}
                 {autoSaveStatus === 'saved' && (
-                  <span className="text-green-700 font-medium">
+                  <span className="text-emerald-400 font-medium">
                     ✓ Salvo {lastSavedAt ? lastSavedAt.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) : ''}
                   </span>
                 )}
                 {autoSaveStatus === 'error' && (
-                  <span className="text-red-600 font-medium">⚠ Falha ao salvar</span>
+                  <span className="text-red-400 font-medium">⚠ Falha ao salvar</span>
                 )}
                 {autoSaveStatus === 'idle' && (
-                  <span className="text-gray-400">Auto-save ativo</span>
+                  <span className="text-muted-foreground/80">Auto-save ativo</span>
                 )}
               </div>
             )}
-            <span className="text-xs font-semibold text-gray-700">{progressPct}%</span>
+            <span className="text-xs font-semibold text-d7-soft">{progressPct}%</span>
           </div>
         </div>
         <Progress value={progressPct} className="h-2" />
-        <p className="text-xs text-gray-500 mt-2">{step.description}</p>
+        <p className="text-xs text-muted-foreground mt-2">{step.description}</p>
 
         {/* Tabs/Pills de etapas (clicáveis) */}
         <div className="grid grid-cols-5 gap-1.5 mt-4">
@@ -150,9 +150,9 @@ export const ReportWizardShell: React.FC<Props> = ({
                 onClick={() => onStepChange(st.id)}
                 className={cn(
                   'flex flex-col items-center gap-1 rounded-md border px-1 py-2 text-[10px] sm:text-xs font-medium transition-all',
-                  isCurrent && 'border-blue-900 bg-blue-50 text-blue-900 shadow-sm scale-[1.02]',
-                  !isCurrent && isDone && 'border-green-300 bg-green-50 text-green-800 hover:bg-green-100',
-                  !isCurrent && !isDone && 'border-gray-200 bg-gray-50 text-gray-500 hover:bg-gray-100',
+                  isCurrent && 'border-primary bg-primary/10 text-d7-orange-t shadow-sm scale-[1.02]',
+                  !isCurrent && isDone && 'border-emerald-500/40 bg-emerald-500/10 text-emerald-300 hover:bg-emerald-500/20',
+                  !isCurrent && !isDone && 'border-border bg-muted/40 text-muted-foreground hover:bg-muted',
                 )}
               >
                 {isDone ? (
@@ -177,7 +177,7 @@ export const ReportWizardShell: React.FC<Props> = ({
 
       {/* Barra inferior de navegação (sticky no mobile) */}
       <div className="sticky bottom-2 z-20 mt-6">
-        <div className="rounded-lg border bg-white shadow-lg p-3 flex flex-col sm:flex-row gap-2 sm:items-center sm:justify-between">
+        <div className="rounded-lg border bg-card shadow-lg p-3 flex flex-col sm:flex-row gap-2 sm:items-center sm:justify-between">
           <Button
             type="button"
             variant="outline"
@@ -194,7 +194,7 @@ export const ReportWizardShell: React.FC<Props> = ({
               <Button
                 type="button"
                 onClick={goNext}
-                className="bg-blue-900 hover:bg-blue-800"
+                className="bg-primary hover:bg-d7-orange-d"
               >
                 Próxima etapa <ChevronRight className="w-4 h-4 ml-1" />
               </Button>

@@ -239,8 +239,8 @@ const AdminAssets = () => {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-2xl font-bold text-gray-900">Patrimônios</h2>
-          <p className="text-gray-500">Gerencie os patrimônios e licenças das máquinas</p>
+          <h2 className="text-2xl font-bold text-foreground">Patrimônios</h2>
+          <p className="text-muted-foreground">Gerencie os patrimônios e licenças das máquinas</p>
         </div>
         <div className="flex gap-2">
           <Button
@@ -259,7 +259,7 @@ const AdminAssets = () => {
 
       <div className="flex flex-wrap gap-3">
         <div className="relative max-w-sm">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground/80" />
           <Input
             placeholder="Buscar por máquina ou empresa..."
             value={searchTerm}
@@ -270,7 +270,7 @@ const AdminAssets = () => {
         <select
           value={companyFilter}
           onChange={(e) => setCompanyFilter(e.target.value)}
-          className="border rounded-md px-3 py-2 text-sm bg-white"
+          className="border rounded-md px-3 py-2 text-sm bg-card"
         >
           <option value="">Todas as empresas</option>
           {companies.map(c => (
@@ -281,15 +281,15 @@ const AdminAssets = () => {
 
       {isLoading ? (
         <div className="flex justify-center py-12">
-          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600" />
+          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary" />
         </div>
       ) : filteredAssets.length === 0 ? (
-        <div className="text-center py-12 text-gray-500">
+        <div className="text-center py-12 text-muted-foreground">
           <Monitor className="w-12 h-12 mx-auto mb-4 opacity-50" />
           <p>Nenhum patrimônio cadastrado.</p>
         </div>
       ) : (
-        <div className="bg-white rounded-lg shadow overflow-hidden">
+        <div className="bg-card rounded-lg shadow overflow-hidden">
           <Table>
             <TableHeader>
               <TableRow>
@@ -309,7 +309,7 @@ const AdminAssets = () => {
                   <TableCell>{asset.company_name}</TableCell>
                   <TableCell>
                     {list.length === 0 ? (
-                      <span className="text-xs text-gray-400 italic">Nenhuma</span>
+                      <span className="text-xs text-muted-foreground/80 italic">Nenhuma</span>
                     ) : (
                       <div className="space-y-1 max-w-xs">
                         {list.map((lic) => {
@@ -324,7 +324,7 @@ const AdminAssets = () => {
                               {lic.license_key && (
                                 <button
                                   onClick={() => toggleLicense(key)}
-                                  className="text-[10px] bg-gray-100 px-1 py-0 rounded font-mono hover:bg-gray-200"
+                                  className="text-[10px] bg-muted px-1 py-0 rounded font-mono hover:bg-muted"
                                 >
                                   {isVisible ? lic.license_key : '••••••'}
                                 </button>
@@ -339,7 +339,7 @@ const AdminAssets = () => {
                     {asset.screenshot_url ? (
                       <button
                         onClick={() => openScreenshot(asset.screenshot_url!)}
-                        className="text-blue-600 hover:underline flex items-center gap-1 text-sm"
+                        className="text-d7-orange-t hover:underline flex items-center gap-1 text-sm"
                       >
                         <Eye className="w-4 h-4" /> Ver
                       </button>
@@ -350,7 +350,7 @@ const AdminAssets = () => {
                       <Button variant="outline" size="sm" onClick={() => openEdit(asset)}>
                         <Pencil className="w-4 h-4" />
                       </Button>
-                      <Button variant="outline" size="sm" className="text-red-600 hover:text-red-700" onClick={() => setDeleteAsset(asset)}>
+                      <Button variant="outline" size="sm" className="text-red-400 hover:text-red-300" onClick={() => setDeleteAsset(asset)}>
                         <Trash2 className="w-4 h-4" />
                       </Button>
                     </div>

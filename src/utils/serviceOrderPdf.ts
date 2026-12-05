@@ -328,6 +328,7 @@ export async function downloadServiceOrderPdf(data: ServiceOrderPdfData) {
 
   const html = buildHtml({ ...data, qrCodeDataUrl, validationUrl });
   const wrap = document.createElement('div');
+  wrap.className = 'pdf-light';
   wrap.style.position = 'fixed';
   wrap.style.left = '-10000px';
   wrap.style.top = '0';

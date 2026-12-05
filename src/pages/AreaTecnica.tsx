@@ -59,10 +59,11 @@ const AreaTecnica = () => {
           </div>
         </section>
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div className="bg-background font-inter text-foreground">
+        <div className="max-w-7xl mx-auto min-h-[50vh] px-4 sm:px-6 lg:px-8 py-12">
           {isLoading ? (
             <div className="flex justify-center py-20">
-              <Loader2 className="w-8 h-8 animate-spin text-blue-600" />
+              <Loader2 className="w-8 h-8 animate-spin text-d7-orange" />
             </div>
           ) : !user ? (
             <TechLogin />
@@ -71,6 +72,7 @@ const AreaTecnica = () => {
           ) : (
             <TechFileManager />
           )}
+        </div>
         </div>
 
         <Footer />

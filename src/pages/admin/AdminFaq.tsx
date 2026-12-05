@@ -105,8 +105,8 @@ const AdminFaq = () => {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-2xl font-bold text-gray-900">Perguntas Frequentes (FAQ)</h2>
-          <p className="text-gray-500">Gerencie as perguntas e respostas do site</p>
+          <h2 className="text-2xl font-bold text-foreground">Perguntas Frequentes (FAQ)</h2>
+          <p className="text-muted-foreground">Gerencie as perguntas e respostas do site</p>
         </div>
         <Dialog open={isOpen} onOpenChange={setIsOpen}>
           <DialogTrigger asChild>
@@ -158,8 +158,8 @@ const AdminFaq = () => {
       ) : faqs?.length === 0 ? (
         <Card>
           <CardContent className="py-12 text-center">
-            <HelpCircle className="w-12 h-12 text-gray-300 mx-auto mb-4" />
-            <p className="text-gray-500">Nenhuma FAQ cadastrada</p>
+            <HelpCircle className="w-12 h-12 text-muted-foreground/60 mx-auto mb-4" />
+            <p className="text-muted-foreground">Nenhuma FAQ cadastrada</p>
           </CardContent>
         </Card>
       ) : (
@@ -172,10 +172,10 @@ const AdminFaq = () => {
                     <div className="flex items-center gap-2 mb-2">
                       <HelpCircle className="w-5 h-5 text-orange-500" />
                       <span className="font-semibold">{item.question}</span>
-                      {!item.is_active && <span className="text-xs bg-gray-200 px-2 py-1 rounded">Inativo</span>}
+                      {!item.is_active && <span className="text-xs bg-muted px-2 py-1 rounded">Inativo</span>}
                     </div>
-                    <p className="text-gray-600 pl-7 line-clamp-2">{item.answer}</p>
-                    <span className="inline-block text-xs text-orange-600 bg-orange-50 px-2 py-1 rounded mt-2 ml-7">
+                    <p className="text-muted-foreground pl-7 line-clamp-2">{item.answer}</p>
+                    <span className="inline-block text-xs text-orange-400 bg-orange-500/10 px-2 py-1 rounded mt-2 ml-7">
                       {item.category}
                     </span>
                   </div>
@@ -183,7 +183,7 @@ const AdminFaq = () => {
                     <Button variant="ghost" size="icon" onClick={() => handleEdit(item)}>
                       <Pencil className="w-4 h-4" />
                     </Button>
-                    <Button variant="ghost" size="icon" className="text-red-600" onClick={() => deleteMutation.mutate(item.id)}>
+                    <Button variant="ghost" size="icon" className="text-red-400" onClick={() => deleteMutation.mutate(item.id)}>
                       <Trash2 className="w-4 h-4" />
                     </Button>
                   </div>

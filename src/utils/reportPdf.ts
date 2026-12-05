@@ -220,6 +220,7 @@ export async function generateReportPdf(report: ReportData): Promise<jsPDF> {
   const enriched: ReportData = { ...report, qrCodeDataUrl, validationUrl };
 
   const container = document.createElement('div');
+  container.className = 'pdf-light';
   container.style.position = 'fixed';
   container.style.left = '-10000px';
   container.style.top = '0';

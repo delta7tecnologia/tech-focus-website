@@ -240,7 +240,7 @@ const ItSupportProposalForm: React.FC<Props> = ({ proposal, onClose }) => {
     <div className="space-y-6">
       <Card>
         <CardContent className="p-6 space-y-4">
-          <h3 className="text-lg font-bold text-blue-900">Identificação do Cliente</h3>
+          <h3 className="text-lg font-bold text-d7-orange-t">Identificação do Cliente</h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             <div className="md:col-span-2">
               <Label>Nome / Razão Social *</Label>
@@ -259,7 +259,7 @@ const ItSupportProposalForm: React.FC<Props> = ({ proposal, onClose }) => {
                 }}
               />
               {clientDocument && !docValidation.valid && (
-                <p className="text-xs text-red-600 mt-1">{docValidation.message}</p>
+                <p className="text-xs text-red-400 mt-1">{docValidation.message}</p>
               )}
             </div>
             <div>
@@ -280,7 +280,7 @@ const ItSupportProposalForm: React.FC<Props> = ({ proposal, onClose }) => {
 
       <Card>
         <CardContent className="p-6 space-y-4">
-          <h3 className="text-lg font-bold text-blue-900">Executivo de Vendas</h3>
+          <h3 className="text-lg font-bold text-d7-orange-t">Executivo de Vendas</h3>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
             <div>
               <Label>Nome *</Label>
@@ -300,7 +300,7 @@ const ItSupportProposalForm: React.FC<Props> = ({ proposal, onClose }) => {
 
       <Card>
         <CardContent className="p-6 space-y-4">
-          <h3 className="text-lg font-bold text-blue-900">Escopo do Contrato de Suporte</h3>
+          <h3 className="text-lg font-bold text-d7-orange-t">Escopo do Contrato de Suporte</h3>
           <ItSupportItemsEditor
             items={items}
             onChange={setItems}
@@ -318,8 +318,8 @@ const ItSupportProposalForm: React.FC<Props> = ({ proposal, onClose }) => {
         <CardContent className="p-6 space-y-4">
           <div className="flex items-start justify-between gap-4 flex-wrap">
             <div>
-              <h3 className="text-lg font-bold text-blue-900">Conteúdo do PDF</h3>
-              <p className="text-xs text-gray-500 mt-1">Marque as seções que deseja incluir.</p>
+              <h3 className="text-lg font-bold text-d7-orange-t">Conteúdo do PDF</h3>
+              <p className="text-xs text-muted-foreground mt-1">Marque as seções que deseja incluir.</p>
             </div>
             <div className="flex gap-2">
               <Button type="button" size="sm" variant="outline" onClick={() => setSections(SUP_MINIMAL_SECTIONS)}>Apenas comercial</Button>
@@ -329,22 +329,22 @@ const ItSupportProposalForm: React.FC<Props> = ({ proposal, onClose }) => {
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-2 pt-2">
             {SUP_SECTION_LABELS.map(({ key, label, hint }) => (
-              <label key={key} className="flex items-center gap-3 p-3 rounded-md border border-gray-200 hover:border-blue-300 cursor-pointer transition-colors">
+              <label key={key} className="flex items-center gap-3 p-3 rounded-md border border-border hover:border-primary/60 cursor-pointer transition-colors">
                 <Checkbox checked={sections[key]} onCheckedChange={() => toggleSection(key)} />
                 <div className="flex-1">
-                  <div className="text-sm font-medium text-gray-800">{label}</div>
-                  <div className="text-xs text-gray-500">{hint}</div>
+                  <div className="text-sm font-medium text-foreground">{label}</div>
+                  <div className="text-xs text-muted-foreground">{hint}</div>
                 </div>
               </label>
             ))}
           </div>
 
           <div className="pt-3 border-t mt-2">
-            <label className="flex items-center gap-3 p-3 rounded-md border border-gray-200 hover:border-blue-300 cursor-pointer transition-colors">
+            <label className="flex items-center gap-3 p-3 rounded-md border border-border hover:border-primary/60 cursor-pointer transition-colors">
               <Checkbox checked={showAltatekLogo} onCheckedChange={(v) => setShowAltatekLogo(!!v)} />
               <div className="flex-1">
-                <div className="text-sm font-medium text-gray-800">Exibir selo "Consultor Autorizado Dell Expert Network"</div>
-                <div className="text-xs text-gray-500">Inclui a logo Dell Expert Network na capa do PDF.</div>
+                <div className="text-sm font-medium text-foreground">Exibir selo "Consultor Autorizado Dell Expert Network"</div>
+                <div className="text-xs text-muted-foreground">Inclui a logo Dell Expert Network na capa do PDF.</div>
               </div>
             </label>
           </div>
@@ -363,7 +363,7 @@ const ItSupportProposalForm: React.FC<Props> = ({ proposal, onClose }) => {
 
       <Card>
         <CardContent className="p-6 space-y-4">
-          <h3 className="text-lg font-bold text-blue-900">Observações</h3>
+          <h3 className="text-lg font-bold text-d7-orange-t">Observações</h3>
           <Textarea rows={4} value={notes} onChange={(e) => setNotes(e.target.value)} placeholder="Informações adicionais para o cliente (opcional)" />
         </CardContent>
       </Card>
@@ -372,7 +372,7 @@ const ItSupportProposalForm: React.FC<Props> = ({ proposal, onClose }) => {
         <ItSupportProposalSignatureLinksManager proposalId={proposal.id} />
       )}
 
-      <div className="flex flex-wrap gap-2 justify-end sticky bottom-0 bg-white py-3 border-t">
+      <div className="flex flex-wrap gap-2 justify-end sticky bottom-0 bg-card py-3 border-t">
         <Button variant="outline" onClick={onClose} disabled={saveMutation.isPending}>Cancelar</Button>
         <Button variant="outline" onClick={() => handlePreview('modelo01')} disabled={!!previewLoading || saveMutation.isPending}>
           {previewLoading === 'modelo01' ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : <Eye className="w-4 h-4 mr-2" />}
@@ -386,7 +386,7 @@ const ItSupportProposalForm: React.FC<Props> = ({ proposal, onClose }) => {
           {saveMutation.isPending ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : <Save className="w-4 h-4 mr-2" />}
           Salvar Rascunho
         </Button>
-        <Button onClick={() => saveMutation.mutate({ finalize: true })} disabled={saveMutation.isPending} className="bg-blue-900 hover:bg-blue-800">
+        <Button onClick={() => saveMutation.mutate({ finalize: true })} disabled={saveMutation.isPending} className="bg-primary hover:bg-d7-orange-d">
           {saveMutation.isPending ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : <FileDown className="w-4 h-4 mr-2" />}
           Finalizar e Gerar PDF
         </Button>
@@ -395,11 +395,11 @@ const ItSupportProposalForm: React.FC<Props> = ({ proposal, onClose }) => {
       <Dialog open={!!previewPages} onOpenChange={(o) => { if (!o) setPreviewPages(null); }}>
         <DialogContent className="max-w-5xl w-[95vw] h-[90vh] flex flex-col p-0">
           <DialogHeader className="px-6 py-3 border-b flex-row items-center justify-between gap-4 space-y-0">
-            <DialogTitle className="text-blue-900">
+            <DialogTitle className="text-d7-orange-t">
               Prévia da proposta · Suporte de TI
             </DialogTitle>
           </DialogHeader>
-          <div className="flex-1 overflow-auto bg-gray-200 p-4">
+          <div className="flex-1 overflow-auto bg-muted p-4">
             <div className="mx-auto max-w-3xl space-y-4">
               {previewPages?.map((src, i) => (
                 <object key={i} data={src} type="application/pdf" aria-label="Prévia da proposta de suporte de TI" className="w-full h-[72vh]">

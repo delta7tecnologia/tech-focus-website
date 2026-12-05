@@ -474,6 +474,7 @@ export async function generateAdvancedReportPdf(report: AdvancedReportData): Pro
   const enriched: AdvancedReportData = { ...report, qrCodeDataUrl, validationUrl };
 
   const container = document.createElement('div');
+  container.className = 'pdf-light';
   container.style.position = 'fixed';
   container.style.left = '-10000px';
   container.style.top = '0';

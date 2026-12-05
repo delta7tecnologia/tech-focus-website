@@ -86,17 +86,17 @@ const SOSignatureLinksManager: React.FC<Props> = ({ serviceOrderId }) => {
   };
 
   const getStatus = (link: any) => {
-    if (link.signed_at) return { label: 'Assinado', icon: CheckCircle2, color: 'bg-green-100 text-green-800' };
-    if (new Date(link.expires_at) < new Date()) return { label: 'Expirado', icon: XCircle, color: 'bg-red-100 text-red-800' };
-    return { label: 'Pendente', icon: Clock, color: 'bg-amber-100 text-amber-800' };
+    if (link.signed_at) return { label: 'Assinado', icon: CheckCircle2, color: 'bg-emerald-500/15 text-emerald-300' };
+    if (new Date(link.expires_at) < new Date()) return { label: 'Expirado', icon: XCircle, color: 'bg-red-500/15 text-red-300' };
+    return { label: 'Pendente', icon: Clock, color: 'bg-amber-500/15 text-amber-300' };
   };
 
   return (
-    <Card className="border-blue-200 mt-3">
+    <Card className="border-primary/30 mt-3">
       <CardContent className="p-4 space-y-3">
         <div className="flex items-center gap-2">
-          <Link2 className="w-4 h-4 text-blue-900" />
-          <h5 className="font-semibold text-blue-900 text-sm">Assinatura remota (link válido por 7 dias)</h5>
+          <Link2 className="w-4 h-4 text-d7-orange-t" />
+          <h5 className="font-semibold text-d7-orange-t text-sm">Assinatura remota (link válido por 7 dias)</h5>
         </div>
 
         <div className="grid sm:grid-cols-4 gap-2">
@@ -107,15 +107,15 @@ const SOSignatureLinksManager: React.FC<Props> = ({ serviceOrderId }) => {
           </select>
           <Input placeholder="Nome (opcional)" value={signerName} onChange={(e) => setSignerName(e.target.value)} className="h-9" />
           <Input placeholder="E-mail (opcional)" value={signerEmail} onChange={(e) => setSignerEmail(e.target.value)} className="h-9" />
-          <Button onClick={() => createMutation.mutate()} disabled={createMutation.isPending} className="bg-blue-900 hover:bg-blue-800 h-9">
+          <Button onClick={() => createMutation.mutate()} disabled={createMutation.isPending} className="bg-primary hover:bg-d7-orange-d h-9">
             {createMutation.isPending ? <Loader2 className="w-4 h-4 animate-spin" /> : <><Link2 className="w-4 h-4 mr-2" />Gerar link</>}
           </Button>
         </div>
 
         {isLoading ? (
-          <p className="text-sm text-gray-500">Carregando...</p>
+          <p className="text-sm text-muted-foreground">Carregando...</p>
         ) : links.length === 0 ? (
-          <p className="text-xs text-gray-500 italic">Nenhum link gerado ainda.</p>
+          <p className="text-xs text-muted-foreground italic">Nenhum link gerado ainda.</p>
         ) : (
           <div className="border rounded divide-y">
             {links.map((link: any) => {
@@ -128,13 +128,13 @@ const SOSignatureLinksManager: React.FC<Props> = ({ serviceOrderId }) => {
                   <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs ${status.color}`}>
                     <SI className="w-3 h-3" /> {status.label}
                   </span>
-                  <span className="text-xs text-gray-500 ml-auto">
+                  <span className="text-xs text-muted-foreground ml-auto">
                     {link.signed_at ? `Assinou ${new Date(link.signed_at).toLocaleString('pt-BR')}` : `Expira ${new Date(link.expires_at).toLocaleDateString('pt-BR')}`}
                   </span>
                   {!link.signed_at && (
                     <Button size="sm" variant="outline" onClick={() => copyLink(link.token)}><Copy className="w-3 h-3 mr-1" /> Copiar</Button>
                   )}
-                  <Button size="sm" variant="ghost" onClick={() => deleteMutation.mutate(link.id)}><Trash2 className="w-3 h-3 text-red-600" /></Button>
+                  <Button size="sm" variant="ghost" onClick={() => deleteMutation.mutate(link.id)}><Trash2 className="w-3 h-3 text-red-400" /></Button>
                 </div>
               );
             })}

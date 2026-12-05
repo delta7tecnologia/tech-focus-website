@@ -132,17 +132,17 @@ const ServiceOrderList: React.FC<Props> = ({ onEdit }) => {
   return (
     <div className="space-y-4">
       <div className="relative">
-        <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+        <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground/80" />
         <Input className="pl-10" placeholder="Buscar por número, cliente ou endereço..." value={search} onChange={(e) => setSearch(e.target.value)} />
       </div>
 
       {isLoading ? (
-        <div className="text-center py-12 text-gray-500">Carregando...</div>
+        <div className="text-center py-12 text-muted-foreground">Carregando...</div>
       ) : filtered.length === 0 ? (
         <Card>
           <CardContent className="py-12 text-center">
-            <ClipboardList className="w-12 h-12 text-gray-300 mx-auto mb-4" />
-            <p className="text-gray-500">Nenhuma ordem de serviço encontrada.</p>
+            <ClipboardList className="w-12 h-12 text-muted-foreground/60 mx-auto mb-4" />
+            <p className="text-muted-foreground">Nenhuma ordem de serviço encontrada.</p>
           </CardContent>
         </Card>
       ) : (
@@ -152,28 +152,28 @@ const ServiceOrderList: React.FC<Props> = ({ onEdit }) => {
               <CardContent className="p-4 flex flex-col sm:flex-row sm:items-center gap-3">
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2 flex-wrap">
-                    <span className="font-mono text-sm font-bold text-blue-900">{o.os_number}</span>
-                    <span className="text-xs px-2 py-0.5 rounded bg-blue-100 text-blue-700">{VISIT_LABEL[o.visit_type] || o.visit_type}</span>
+                    <span className="font-mono text-sm font-bold text-d7-orange-t">{o.os_number}</span>
+                    <span className="text-xs px-2 py-0.5 rounded bg-primary/15 text-d7-orange-t">{VISIT_LABEL[o.visit_type] || o.visit_type}</span>
                     {o.is_draft ? (
-                      <span className="text-xs px-2 py-0.5 rounded bg-yellow-100 text-yellow-800 font-semibold">RASCUNHO</span>
+                      <span className="text-xs px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 font-semibold">RASCUNHO</span>
                     ) : (
-                      <span className="text-xs px-2 py-0.5 rounded bg-green-100 text-green-800 font-semibold">EMITIDA</span>
+                      <span className="text-xs px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 font-semibold">EMITIDA</span>
                     )}
                     {o.checkin_at && (
-                      <span className="text-xs px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 inline-flex items-center gap-1">
+                      <span className="text-xs px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 inline-flex items-center gap-1">
                         <MapPin className="w-3 h-3" /> Geolocalizada
                       </span>
                     )}
                   </div>
-                  <p className="font-semibold text-gray-900 truncate mt-1">{o.client_name}</p>
-                  <p className="text-sm text-gray-500 truncate">{o.client_address}</p>
-                  <p className="text-xs text-gray-400 mt-1">
+                  <p className="font-semibold text-foreground truncate mt-1">{o.client_name}</p>
+                  <p className="text-sm text-muted-foreground truncate">{o.client_address}</p>
+                  <p className="text-xs text-muted-foreground/80 mt-1">
                     {new Date(o.generated_at).toLocaleString('pt-BR')} · {o.technician_name}
                   </p>
                 </div>
                 <div className="flex gap-1 flex-shrink-0">
                   {onEdit && (o.created_by === user?.id || perms.isAdmin) && (
-                    <Button size="sm" variant="outline" className="text-blue-900" onClick={() => onEdit(o)}>
+                    <Button size="sm" variant="outline" className="text-d7-orange-t" onClick={() => onEdit(o)}>
                       <Pencil className="w-4 h-4 mr-1" /> {o.is_draft ? 'Continuar' : 'Editar'}
                     </Button>
                   )}
@@ -183,7 +183,7 @@ const ServiceOrderList: React.FC<Props> = ({ onEdit }) => {
                     </Button>
                   )}
                   {(o.created_by === user?.id || perms.isAdmin) && (
-                    <Button size="sm" variant="ghost" className="text-red-600" onClick={() => setDeleteId(o.id)}>
+                    <Button size="sm" variant="ghost" className="text-red-400" onClick={() => setDeleteId(o.id)}>
                       <Trash2 className="w-4 h-4" />
                     </Button>
                   )}

@@ -19,6 +19,9 @@ import AdminServerProposals from '@/pages/admin/AdminServerProposals';
 import AdminVmProposals from '@/pages/admin/AdminVmProposals';
 import UploadOrLinkInput, { detectExternalProvider, type SourceMode } from './UploadOrLinkInput';
 
+const ABA =
+  'gap-2 rounded-lg px-3.5 py-2 text-muted-foreground hover:text-foreground data-[state=active]:bg-primary data-[state=active]:text-white data-[state=active]:shadow-[0_6px_18px_rgba(249,115,22,0.3)]';
+
 const TechFileManager = () => {
   const { user, signOut } = useAuth();
   const { toast } = useToast();
@@ -159,10 +162,15 @@ const TechFileManager = () => {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-        <div>
-          <h2 className="text-2xl font-bold text-gray-900">Área Técnica</h2>
-          <p className="text-gray-500">Olá, {user?.user_metadata?.full_name || user?.email}</p>
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 rounded-2xl border border-border bg-card px-5 py-4">
+        <div className="flex items-center gap-3.5 min-w-0">
+          <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-primary text-lg font-bold uppercase text-white">
+            {(user?.user_metadata?.full_name || user?.email || 'T')[0]}
+          </span>
+          <div className="min-w-0">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-d7-orange-t">Técnico conectado</p>
+            <h2 className="truncate text-lg font-bold text-foreground">{user?.user_metadata?.full_name || user?.email}</h2>
+          </div>
         </div>
         <div className="flex gap-2">
           <Button variant="outline" onClick={signOut}>
@@ -172,29 +180,29 @@ const TechFileManager = () => {
       </div>
 
       <Tabs defaultValue="files" className="w-full">
-        <TabsList className="h-auto flex-wrap justify-start">
-          <TabsTrigger value="files" className="gap-2">
+        <TabsList className="h-auto w-full flex-wrap justify-start gap-1 rounded-xl border border-border bg-card p-1.5">
+          <TabsTrigger className={ABA} value="files">
             <FileText className="w-4 h-4" /> Arquivos
           </TabsTrigger>
-          <TabsTrigger value="assets" className="gap-2">
+          <TabsTrigger className={ABA} value="assets">
             <Monitor className="w-4 h-4" /> Patrimônios
           </TabsTrigger>
-          <TabsTrigger value="reports" className="gap-2">
+          <TabsTrigger className={ABA} value="reports">
             <FileSignature className="w-4 h-4" /> Laudos
           </TabsTrigger>
-          <TabsTrigger value="service-orders" className="gap-2">
+          <TabsTrigger className={ABA} value="service-orders">
             <ClipboardList className="w-4 h-4" /> Ordens de Serviço
           </TabsTrigger>
-          <TabsTrigger value="proposals" className="gap-2">
+          <TabsTrigger className={ABA} value="proposals">
             <Briefcase className="w-4 h-4" /> Propostas Backup
           </TabsTrigger>
-          <TabsTrigger value="it-support" className="gap-2">
+          <TabsTrigger className={ABA} value="it-support">
             <Briefcase className="w-4 h-4" /> Propostas Suporte TI
           </TabsTrigger>
-          <TabsTrigger value="server-rental" className="gap-2">
+          <TabsTrigger className={ABA} value="server-rental">
             <Server className="w-4 h-4" /> Locação de Servidores
           </TabsTrigger>
-          <TabsTrigger value="vm-proposals" className="gap-2">
+          <TabsTrigger className={ABA} value="vm-proposals">
             <HardDrive className="w-4 h-4" /> Propostas VMs
           </TabsTrigger>
         </TabsList>
@@ -249,7 +257,7 @@ const TechFileManager = () => {
           </div>
 
           <div className="relative">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground/80" />
             <Input
               className="pl-10"
               placeholder="Buscar arquivos..."
@@ -259,12 +267,12 @@ const TechFileManager = () => {
           </div>
 
           {isLoading ? (
-            <div className="text-center py-12 text-gray-500">Carregando...</div>
+            <div className="text-center py-12 text-muted-foreground">Carregando...</div>
           ) : !filtered?.length ? (
             <Card>
               <CardContent className="py-12 text-center">
-                <FileText className="w-12 h-12 text-gray-300 mx-auto mb-4" />
-                <p className="text-gray-500">Nenhum arquivo encontrado</p>
+                <FileText className="w-12 h-12 text-muted-foreground/60 mx-auto mb-4" />
+                <p className="text-muted-foreground">Nenhum arquivo encontrado</p>
               </CardContent>
             </Card>
           ) : (
@@ -274,23 +282,23 @@ const TechFileManager = () => {
                   <CardContent className="p-4 sm:p-6">
                     <div className="flex items-center justify-between gap-4">
                       <div className="flex items-center gap-4 min-w-0">
-                        <div className="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center flex-shrink-0">
-                          <FileText className="w-5 h-5 text-blue-600" />
+                        <div className="w-10 h-10 bg-primary/15 rounded-lg flex items-center justify-center flex-shrink-0">
+                          <FileText className="w-5 h-5 text-d7-orange-t" />
                         </div>
                         <div className="min-w-0">
                           <div className="flex items-center gap-2 flex-wrap">
-                            <p className="font-semibold text-gray-900 truncate">{f.title}</p>
+                            <p className="font-semibold text-foreground truncate">{f.title}</p>
                             {f.is_external && (
-                              <span className="inline-flex items-center gap-1 text-[10px] font-medium bg-purple-100 text-purple-700 px-1.5 py-0.5 rounded">
+                              <span className="inline-flex items-center gap-1 text-[10px] font-medium bg-purple-500/15 text-purple-400 px-1.5 py-0.5 rounded">
                                 <Link2 className="w-3 h-3" /> {f.external_provider || 'Externo'}
                               </span>
                             )}
                           </div>
-                          <p className="text-xs text-gray-500 truncate">
+                          <p className="text-xs text-muted-foreground truncate">
                             {f.is_external ? f.external_url : `${f.file_name} · ${formatSize(f.file_size)}`}
                           </p>
-                          {f.description && <p className="text-sm text-gray-500 mt-1">{f.description}</p>}
-                          <span className="inline-block text-xs bg-blue-50 text-blue-600 px-2 py-0.5 rounded mt-1">
+                          {f.description && <p className="text-sm text-muted-foreground mt-1">{f.description}</p>}
+                          <span className="inline-block text-xs bg-primary/10 text-d7-orange-t px-2 py-0.5 rounded mt-1">
                             {f.category}
                           </span>
                         </div>
@@ -300,7 +308,7 @@ const TechFileManager = () => {
                           {f.is_external ? <ExternalLink className="w-4 h-4" /> : <Download className="w-4 h-4" />}
                         </Button>
                         {f.uploaded_by === user?.id && (
-                          <Button size="icon" variant="ghost" className="text-red-600" onClick={() => deleteMutation.mutate({ id: f.id, filePath: f.file_path, isExternal: f.is_external })}>
+                          <Button size="icon" variant="ghost" className="text-red-400" onClick={() => deleteMutation.mutate({ id: f.id, filePath: f.file_path, isExternal: f.is_external })}>
                             <Trash2 className="w-4 h-4" />
                           </Button>
                         )}

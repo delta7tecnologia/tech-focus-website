@@ -244,8 +244,8 @@ const AdminTechnicians = () => {
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="text-2xl font-bold text-gray-900">Gestão de Técnicos</h2>
-        <p className="text-gray-500">Aprove, edite ou redefina senhas dos técnicos</p>
+        <h2 className="text-2xl font-bold text-foreground">Gestão de Técnicos</h2>
+        <p className="text-muted-foreground">Aprove, edite ou redefina senhas dos técnicos</p>
       </div>
 
       {isLoading ? (
@@ -253,8 +253,8 @@ const AdminTechnicians = () => {
       ) : !profiles?.length ? (
         <Card>
           <CardContent className="py-12 text-center">
-            <Users className="w-12 h-12 text-gray-300 mx-auto mb-4" />
-            <p className="text-gray-500">Nenhum técnico cadastrado</p>
+            <Users className="w-12 h-12 text-muted-foreground/60 mx-auto mb-4" />
+            <p className="text-muted-foreground">Nenhum técnico cadastrado</p>
           </CardContent>
         </Card>
       ) : (
@@ -270,13 +270,13 @@ const AdminTechnicians = () => {
                         {p.is_approved ? 'Aprovado' : 'Pendente'}
                       </Badge>
                       {p.can_edit_reports && (
-                        <Badge variant="outline" className="border-blue-600 text-blue-700">
+                        <Badge variant="outline" className="border-primary text-d7-orange-t">
                           <FileEdit className="w-3 h-3 mr-1" /> Edita Laudos
                         </Badge>
                       )}
                     </div>
-                    <p className="text-sm text-gray-500">{p.email}</p>
-                    <p className="text-xs text-gray-400 mt-1">
+                    <p className="text-sm text-muted-foreground">{p.email}</p>
+                    <p className="text-xs text-muted-foreground/80 mt-1">
                       Cadastrado em {new Date(p.created_at).toLocaleDateString('pt-BR')}
                     </p>
                     <div className="flex items-center gap-2 mt-3">
@@ -288,7 +288,7 @@ const AdminTechnicians = () => {
                           toggleEditReports.mutate({ userId: p.user_id, canEdit: checked })
                         }
                       />
-                      <Label htmlFor={`edit-reports-${p.user_id}`} className="text-sm text-gray-600 cursor-pointer">
+                      <Label htmlFor={`edit-reports-${p.user_id}`} className="text-sm text-muted-foreground cursor-pointer">
                         Permitir editar laudos de outros técnicos
                       </Label>
                     </div>
@@ -312,7 +312,7 @@ const AdminTechnicians = () => {
                       <Button
                         variant="outline"
                         size="sm"
-                        className="text-red-600"
+                        className="text-red-400"
                         onClick={() => toggleApproval.mutate({ userId: p.user_id, approved: false })}
                         disabled={toggleApproval.isPending}
                       >
@@ -393,7 +393,7 @@ const AdminTechnicians = () => {
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground/80"
               >
                 {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
               </button>

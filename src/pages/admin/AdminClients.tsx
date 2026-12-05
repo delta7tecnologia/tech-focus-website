@@ -168,8 +168,8 @@ const AdminClients = () => {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-2xl font-bold text-gray-900">Clientes</h2>
-          <p className="text-gray-500">Gerencie os clientes exibidos no site</p>
+          <h2 className="text-2xl font-bold text-foreground">Clientes</h2>
+          <p className="text-muted-foreground">Gerencie os clientes exibidos no site</p>
         </div>
         <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
           <DialogTrigger asChild>
@@ -295,7 +295,7 @@ const AdminClients = () => {
           {isLoading ? (
             <div className="text-center py-8">Carregando...</div>
           ) : clients?.length === 0 ? (
-            <div className="text-center py-8 text-gray-500">
+            <div className="text-center py-8 text-muted-foreground">
               Nenhum cliente cadastrado ainda.
             </div>
           ) : (
@@ -318,8 +318,8 @@ const AdminClients = () => {
                         {client.logo_url ? (
                           <img src={client.logo_url} alt={client.name} className="w-8 h-8 object-contain rounded" />
                         ) : (
-                          <div className="w-8 h-8 bg-blue-100 rounded flex items-center justify-center">
-                            <Building2 className="w-4 h-4 text-blue-600" />
+                          <div className="w-8 h-8 bg-primary/15 rounded flex items-center justify-center">
+                            <Building2 className="w-4 h-4 text-d7-orange-t" />
                           </div>
                         )}
                         {client.name}
@@ -327,15 +327,15 @@ const AdminClients = () => {
                     </TableCell>
                     <TableCell>
                       {client.website_url ? (
-                        <a href={client.website_url} target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">
+                        <a href={client.website_url} target="_blank" rel="noopener noreferrer" className="text-d7-orange-t hover:underline">
                           {client.website_url}
                         </a>
                       ) : (
-                        <span className="text-gray-400">-</span>
+                        <span className="text-muted-foreground/80">-</span>
                       )}
                     </TableCell>
                     <TableCell>
-                      <span className={`px-2 py-1 rounded-full text-xs ${client.is_active ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-700'}`}>
+                      <span className={`px-2 py-1 rounded-full text-xs ${client.is_active ? 'bg-emerald-500/15 text-emerald-400' : 'bg-muted text-d7-soft'}`}>
                         {client.is_active ? 'Ativo' : 'Inativo'}
                       </span>
                     </TableCell>
@@ -347,7 +347,7 @@ const AdminClients = () => {
                         <Button 
                           variant="ghost" 
                           size="icon" 
-                          className="text-red-600 hover:text-red-700"
+                          className="text-red-400 hover:text-red-300"
                           onClick={() => deleteMutation.mutate(client.id)}
                         >
                           <Trash2 className="w-4 h-4" />

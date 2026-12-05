@@ -52,6 +52,7 @@ import AdminSeo from "./pages/admin/AdminSeo";
 import ValidateProposal from "./pages/ValidateProposal";
 import SignItSupportProposal from "./pages/SignItSupportProposal";
 import ValidateItSupportProposal from "./pages/ValidateItSupportProposal";
+import RestrictedTheme from "./components/restrito/RestrictedTheme";
 
 const queryClient = new QueryClient();
 
@@ -62,6 +63,7 @@ const App = () => (
         <Toaster />
         <Sonner />
         <BrowserRouter>
+          <RestrictedTheme />
           <StructuredData />
           <Routes>
             <Route path="/" element={<Index />} />

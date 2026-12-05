@@ -15,10 +15,10 @@ import { normalizeProposalContent } from '@/lib/proposalContent';
 import type { EditableItem } from './ProposalItemsEditor';
 
 const STATUS_LABELS: Record<string, { label: string; color: string }> = {
-  rascunho: { label: 'Rascunho', color: 'bg-gray-100 text-gray-700' },
-  enviada: { label: 'Enviada', color: 'bg-blue-100 text-blue-800' },
-  aceita: { label: 'Aceita', color: 'bg-green-100 text-green-800' },
-  recusada: { label: 'Recusada', color: 'bg-red-100 text-red-800' },
+  rascunho: { label: 'Rascunho', color: 'bg-muted text-d7-soft' },
+  enviada: { label: 'Enviada', color: 'bg-primary/15 text-d7-orange-t' },
+  aceita: { label: 'Aceita', color: 'bg-emerald-500/15 text-emerald-300' },
+  recusada: { label: 'Recusada', color: 'bg-red-500/15 text-red-300' },
 };
 
 const CommercialProposals: React.FC = () => {
@@ -94,21 +94,21 @@ const CommercialProposals: React.FC = () => {
     <div className="space-y-4">
       <div className="flex items-center justify-between">
         <div>
-          <h3 className="text-xl font-bold text-gray-900">Propostas Comerciais — Backup Online</h3>
-          <p className="text-sm text-gray-500">Gere propostas profissionais para clientes em poucos cliques.</p>
+          <h3 className="text-xl font-bold text-foreground">Propostas Comerciais — Backup Online</h3>
+          <p className="text-sm text-muted-foreground">Gere propostas profissionais para clientes em poucos cliques.</p>
         </div>
-        <Button onClick={openNew} className="bg-blue-900 hover:bg-blue-800">
+        <Button onClick={openNew} className="bg-primary hover:bg-d7-orange-d">
           <FilePlus className="w-4 h-4 mr-2" /> Nova Proposta
         </Button>
       </div>
 
       {isLoading ? (
-        <div className="flex justify-center py-12"><Loader2 className="w-8 h-8 animate-spin text-blue-900" /></div>
+        <div className="flex justify-center py-12"><Loader2 className="w-8 h-8 animate-spin text-d7-orange-t" /></div>
       ) : !proposals?.length ? (
         <Card>
           <CardContent className="py-16 text-center">
-            <FileText className="w-12 h-12 text-gray-300 mx-auto mb-3" />
-            <p className="text-gray-500">Nenhuma proposta criada ainda</p>
+            <FileText className="w-12 h-12 text-muted-foreground/60 mx-auto mb-3" />
+            <p className="text-muted-foreground">Nenhuma proposta criada ainda</p>
           </CardContent>
         </Card>
       ) : (
@@ -120,12 +120,12 @@ const CommercialProposals: React.FC = () => {
                 <CardContent className="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center gap-4 justify-between">
                   <div className="min-w-0">
                     <div className="flex items-center gap-2 flex-wrap">
-                      <span className="font-bold text-blue-900">{p.proposal_number}</span>
+                      <span className="font-bold text-d7-orange-t">{p.proposal_number}</span>
                       <span className={`text-[11px] px-2 py-0.5 rounded ${st.color}`}>{st.label}</span>
-                      {p.locked && <span className="text-[11px] inline-flex items-center gap-1 text-amber-700"><Lock className="w-3 h-3" /> travada</span>}
+                      {p.locked && <span className="text-[11px] inline-flex items-center gap-1 text-amber-400"><Lock className="w-3 h-3" /> travada</span>}
                     </div>
-                    <p className="font-semibold text-gray-900 truncate">{p.client_name}</p>
-                    <p className="text-xs text-gray-500">
+                    <p className="font-semibold text-foreground truncate">{p.client_name}</p>
+                    <p className="text-xs text-muted-foreground">
                       Mensal: <strong>{formatBRL(Number(p.monthly_total) || 0)}</strong> · Ativação: {formatBRL(Number(p.activation_fee) || 0)} ·{' '}
                       {new Date(p.created_at).toLocaleDateString('pt-BR')}
                     </p>
@@ -154,7 +154,7 @@ const CommercialProposals: React.FC = () => {
                       </Button>
                     )}
                     {p.created_by === user?.id && (
-                      <Button size="icon" variant="ghost" className="text-red-600" onClick={() => {
+                      <Button size="icon" variant="ghost" className="text-red-400" onClick={() => {
                         if (confirm('Excluir esta proposta?')) deleteMutation.mutate(p.id);
                       }} title="Excluir">
                         <Trash2 className="w-4 h-4" />

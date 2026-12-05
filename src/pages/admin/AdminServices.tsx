@@ -111,8 +111,8 @@ const AdminServices = () => {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-2xl font-bold text-gray-900">Serviços</h2>
-          <p className="text-gray-500">Gerencie os serviços oferecidos</p>
+          <h2 className="text-2xl font-bold text-foreground">Serviços</h2>
+          <p className="text-muted-foreground">Gerencie os serviços oferecidos</p>
         </div>
         <Dialog open={isOpen} onOpenChange={setIsOpen}>
           <DialogTrigger asChild>
@@ -172,8 +172,8 @@ const AdminServices = () => {
       ) : services?.length === 0 ? (
         <Card>
           <CardContent className="py-12 text-center">
-            <Settings className="w-12 h-12 text-gray-300 mx-auto mb-4" />
-            <p className="text-gray-500">Nenhum serviço cadastrado</p>
+            <Settings className="w-12 h-12 text-muted-foreground/60 mx-auto mb-4" />
+            <p className="text-muted-foreground">Nenhum serviço cadastrado</p>
           </CardContent>
         </Card>
       ) : (
@@ -183,22 +183,22 @@ const AdminServices = () => {
               <CardContent className="p-6">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-4">
-                    <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
-                      <Settings className="w-6 h-6 text-blue-600" />
+                    <div className="w-12 h-12 bg-primary/15 rounded-lg flex items-center justify-center">
+                      <Settings className="w-6 h-6 text-d7-orange-t" />
                     </div>
                     <div>
                       <div className="flex items-center gap-2">
                         <span className="font-semibold">{item.name}</span>
-                        {!item.is_active && <span className="text-xs bg-gray-200 px-2 py-1 rounded">Inativo</span>}
+                        {!item.is_active && <span className="text-xs bg-muted px-2 py-1 rounded">Inativo</span>}
                       </div>
-                      {item.short_description && <p className="text-sm text-gray-500">{item.short_description}</p>}
+                      {item.short_description && <p className="text-sm text-muted-foreground">{item.short_description}</p>}
                     </div>
                   </div>
                   <div className="flex gap-2">
                     <Button variant="ghost" size="icon" onClick={() => handleEdit(item)}>
                       <Pencil className="w-4 h-4" />
                     </Button>
-                    <Button variant="ghost" size="icon" className="text-red-600" onClick={() => deleteMutation.mutate(item.id)}>
+                    <Button variant="ghost" size="icon" className="text-red-400" onClick={() => deleteMutation.mutate(item.id)}>
                       <Trash2 className="w-4 h-4" />
                     </Button>
                   </div>
