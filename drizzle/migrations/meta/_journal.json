@@ -36,6 +36,13 @@
       "when": 1796003718205,
       "tag": "0004_drop_email_assets_listing",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796433726465,
+      "tag": "0005_deprecate_service_orders_tables",
+      "breakpoints": true
     }
   ]
 }

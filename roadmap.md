@@ -31,3 +31,10 @@
 - [x] Validar PDFs curtos e extensos e testar quebras entre linhas
 - [x] Conferir o PDF SUP-2026-0007 enviado como referência
 - [x] Aplicar o padrão de geração da proposta de locação de servidores ao suporte de TI
+
+## Eliminar Ordens de Serviço
+- [x] Remover aba na Área Técnica, item do menu admin, rotas e PDF
+- [x] Conferir que não havia ordens nem links de assinatura registrados
+- [x] Marcar as tabelas como fora de uso sem apagar a versão publicada
+- [ ] Excluir fisicamente as tabelas após publicar a nova versão (requer permissão de migração destrutiva)
+

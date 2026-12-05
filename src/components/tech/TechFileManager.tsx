@@ -9,10 +9,9 @@ import { Label } from '@/components/ui/label';
 import { Card, CardContent } from '@/components/ui/card';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Upload, Download, Trash2, FileText, LogOut, Search, Monitor, FileSignature, ExternalLink, Link2, ClipboardList, Briefcase, Server, HardDrive } from 'lucide-react';
+import { Upload, Download, Trash2, FileText, LogOut, Search, Monitor, FileSignature, ExternalLink, Link2, Briefcase, Server, HardDrive } from 'lucide-react';
 import TechAssetViewer from './TechAssetViewer';
 import TechReports from './reports/TechReports';
-import ServiceOrders from './service-orders/ServiceOrders';
 import CommercialProposals from './proposals/CommercialProposals';
 import ItSupportProposals from './it-support/ItSupportProposals';
 import AdminServerProposals from '@/pages/admin/AdminServerProposals';
@@ -190,9 +189,6 @@ const TechFileManager = () => {
           <TabsTrigger className={ABA} value="reports">
             <FileSignature className="w-4 h-4" /> Laudos
           </TabsTrigger>
-          <TabsTrigger className={ABA} value="service-orders">
-            <ClipboardList className="w-4 h-4" /> Ordens de Serviço
-          </TabsTrigger>
           <TabsTrigger className={ABA} value="proposals">
             <Briefcase className="w-4 h-4" /> Propostas Backup
           </TabsTrigger>
@@ -327,10 +323,6 @@ const TechFileManager = () => {
 
         <TabsContent value="reports" className="mt-4">
           <TechReports />
-        </TabsContent>
-
-        <TabsContent value="service-orders" className="mt-4">
-          <ServiceOrders />
         </TabsContent>
 
         <TabsContent value="proposals" className="mt-4">

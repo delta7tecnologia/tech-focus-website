@@ -1,0 +1,3 @@
+COMMENT ON TABLE public.service_orders IS 'DEPRECATED: módulo de Ordens de Serviço removido do app; tabela mantida apenas para não quebrar a versão publicada';
+COMMENT ON TABLE public.service_order_signature_links IS 'DEPRECATED: módulo de Ordens de Serviço removido do app; tabela mantida apenas para não quebrar a versão publicada';
+COMMENT ON SEQUENCE public.service_orders_seq IS 'DEPRECATED: numeração de Ordens de Serviço não é mais usada';

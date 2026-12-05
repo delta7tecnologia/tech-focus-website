@@ -16,7 +16,7 @@ import {
   Users,
   Monitor,
   FileSignature,
-  ClipboardList,
+
   HardDriveUpload,
   LifeBuoy,
   Server,
@@ -53,7 +53,6 @@ const sections: MenuSection[] = [
       { name: 'Patrimônios', icon: Monitor, path: '/admin/patrimonios' },
       { name: 'Arquivos Técnicos', icon: Package, path: '/admin/arquivos' },
       { name: 'Laudos', icon: FileSignature, path: '/admin/laudos' },
-      { name: 'Ordens de Serviço', icon: ClipboardList, path: '/admin/ordens-servico' },
     ],
   },
   {

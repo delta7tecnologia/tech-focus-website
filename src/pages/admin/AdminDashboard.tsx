@@ -1,14 +1,14 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import {
-  Star, Settings, Link as LinkIcon, HelpCircle, Building2, FileSignature, ClipboardList, Monitor, Users,
+  Star, Settings, Link as LinkIcon, HelpCircle, Building2, FileSignature, Monitor, Users,
   HardDriveUpload, LifeBuoy, Server, Database, ArrowRight, ExternalLink, Plus,
 } from 'lucide-react';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 
 type Tabela =
-  | 'technical_reports' | 'service_orders' | 'assets' | 'profiles' | 'commercial_proposals' | 'it_support_proposals'
+  | 'technical_reports' | 'assets' | 'profiles' | 'commercial_proposals' | 'it_support_proposals'
   | 'vm_proposals' | 'server_proposals' | 'testimonials' | 'services' | 'clients' | 'useful_links' | 'faqs';
 
 /** Conta os registros de uma tabela (com filtro opcional de técnicos pendentes). */
@@ -53,7 +53,6 @@ const Grupo = ({ titulo, itens }: { titulo: string; itens: Indicador[] }) => (
 
 const AdminDashboard = () => {
   const laudos = useContagem('technical_reports');
-  const os = useContagem('service_orders');
   const patrimonios = useContagem('assets');
   const pendentes = useContagem('profiles', true);
   const pBackup = useContagem('commercial_proposals');
@@ -68,7 +67,6 @@ const AdminDashboard = () => {
 
   const atalhos = [
     { nome: 'Novo laudo', desc: 'Laudo técnico com fotos, PDF e assinatura', icon: FileSignature, path: '/admin/laudos' },
-    { nome: 'Nova ordem de serviço', desc: 'OS com fotos e assinatura por link', icon: ClipboardList, path: '/admin/ordens-servico' },
     { nome: 'Nova proposta de backup', desc: 'Proposta de backup em nuvem em PDF', icon: HardDriveUpload, path: '/admin/propostas' },
     { nome: 'Aprovar técnicos', desc: 'Liberar acesso à Área Técnica', icon: Users, path: '/admin/tecnicos' },
   ];
@@ -96,7 +94,6 @@ const AdminDashboard = () => {
         titulo="Operação"
         itens={[
           { nome: 'Laudos', valor: laudos, icon: FileSignature, path: '/admin/laudos' },
-          { nome: 'Ordens de serviço', valor: os, icon: ClipboardList, path: '/admin/ordens-servico' },
           { nome: 'Patrimônios', valor: patrimonios, icon: Monitor, path: '/admin/patrimonios' },
           { nome: 'Técnicos aguardando aprovação', valor: pendentes, icon: Users, path: '/admin/tecnicos', destaque: !!pendentes },
         ]}
