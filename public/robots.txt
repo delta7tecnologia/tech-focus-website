@@ -49,3 +49,4 @@ User-agent: facebookexternalhit
 Allow: /
 
 Sitemap: https://delta7tecnologia.com.br/sitemap.xml
+Disallow: /beta/
