@@ -143,7 +143,7 @@ export const AShape = ({ className }: { className?: string }) => (
   <div
     aria-hidden="true"
     className={cn('pointer-events-none absolute bg-d7-orange', className)}
-    style={{ clipPath: 'polygon(50% 0,100% 82%,100% 100%,80% 100%,50% 48%,20% 100%,0 100%,0 82%)' }}
+    style={{ clipPath: 'polygon(50% 0,100% 100%,78% 100%,50% 46%,22% 100%,0 100%)' }}
   />
 );
 
