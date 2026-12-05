@@ -8,15 +8,17 @@ const StructuredData = () => {
     "url": "https://delta7tecnologia.com.br",
     "logo": "https://delta7tecnologia.com.br/logo.png",
     "image": "https://delta7tecnologia.com.br/logo.png",
-    "description": "MSP em Paragominas-PA especializada em suporte técnico de TI, cloud, segurança e backup em nuvem para empresas no Pará e em todo o Brasil.",
+    "description": "Empresa de TI em Paragominas-PA: backup em nuvem, servidores VPS, locação e venda de servidores Dell, suporte de TI, segurança e sistemas para empresas no Pará e em todo o Brasil.",
+    "email": "contato@delta7tecnologia.com.br",
     "foundingDate": "2014",
     "telephone": "+55-91-98237-0332",
     "priceRange": "$$",
     "address": {
       "@type": "PostalAddress",
+      "streetAddress": "Rua Benedito Rocha, 406, Promissão 1",
       "addressLocality": "Paragominas",
       "addressRegion": "PA",
-      "postalCode": "68625-000",
+      "postalCode": "68628-180",
       "addressCountry": "BR"
     },
     "geo": {

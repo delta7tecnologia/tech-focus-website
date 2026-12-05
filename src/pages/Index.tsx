@@ -1,43 +1,31 @@
 import React from 'react';
-import Navigation from '@/components/Navigation';
-import HeroSection from '@/components/HeroSection';
 import SEOHead from '@/components/SEOHead';
-
-import ClientsSection from '@/components/ClientsSection';
+import HeroSection from '@/components/HeroSection';
 import ServicesSection from '@/components/ServicesSection';
-
-import About from '@/components/About';
 import Differentials from '@/components/Differentials';
+import About from '@/components/About';
+import ClientsSection from '@/components/ClientsSection';
 import Testimonials from '@/components/Testimonials';
 import FAQSection from '@/components/FAQSection';
 import Contact from '@/components/Contact';
-import Footer from '@/components/Footer';
-import WhatsAppButton from '@/components/WhatsAppButton';
-import PageTransition from '@/components/PageTransition';
+import { DiagnosticoCta, PublicPage } from '@/components/site/ui';
 
-const Index = () => {
-  return (
-    <PageTransition>
-      <div className="min-h-screen">
-        <SEOHead 
-          title="Delta7 Tecnologia em Paragominas-PA | Suporte de TI e Cloud"
-          description="Empresa de TI em Paragominas-PA: suporte técnico, monitoramento 24x7, cloud, segurança e backup em nuvem para empresas no Pará e em todo o Brasil."
-        />
-        
-        <Navigation />
-        <HeroSection />
-        <ClientsSection />
-        <ServicesSection />
-        <About />
-        <Differentials />
-        <Testimonials />
-        <FAQSection />
-        <Contact />
-        <Footer />
-        <WhatsAppButton />
-      </div>
-    </PageTransition>
-  );
-};
+const Index = () => (
+  <PublicPage>
+    <SEOHead
+      title="Delta7 Tecnologia em Paragominas-PA | Suporte de TI, Backup e Servidores"
+      description="Backup em nuvem, servidores VPS, servidores Dell para locação ou compra, suporte de TI mensal, segurança e sistemas. A única Dell Expert Elite de Paragominas. Diagnóstico de TI gratuito."
+    />
+    <HeroSection />
+    <ServicesSection />
+    <Differentials />
+    <About />
+    <ClientsSection />
+    <Testimonials />
+    <DiagnosticoCta />
+    <FAQSection />
+    <Contact />
+  </PublicPage>
+);
 
 export default Index;

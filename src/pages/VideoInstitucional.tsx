@@ -1,94 +1,66 @@
 import React from 'react';
-import { Button } from "@/components/ui/button";
 import { Play } from 'lucide-react';
-import Navigation from '@/components/Navigation';
-import Footer from '@/components/Footer';
-import WhatsAppButton from '@/components/WhatsAppButton';
 import SEOHead from '@/components/SEOHead';
-import Breadcrumbs from '@/components/Breadcrumbs';
-import PageTransition from '@/components/PageTransition';
+import { Btn, CheckList, DiagnosticoCta, PageHero, PublicPage, Reveal, Section } from '@/components/site/ui';
+import { LINKS } from '@/components/site/constants';
 
-const VideoInstitucional = () => {
-  return (
-    <PageTransition>
-      <div className="min-h-screen">
-        <SEOHead
-          title="Conheça a Delta7 Tecnologia | Vídeo Institucional"
-          description="Assista ao vídeo institucional da Delta7 Tecnologia e conheça nossa história, missão, valores e diferenciais em soluções de TI."
-        />
-        <Navigation />
+const CARDS = [
+  { t: 'Missão', texto: 'Fornecer soluções tecnológicas e suporte técnico de excelência, contribuindo para o crescimento e o sucesso dos nossos clientes.' },
+  { t: 'Visão', texto: 'Ser reconhecida como a principal referência em soluções de TI da região, pela qualidade, confiabilidade e inovação.' },
+  { t: 'Valores', itens: ['Excelência no atendimento', 'Confidencialidade e segurança', 'Inovação constante', 'Relacionamento duradouro'] },
+  { t: 'Diferenciais', itens: ['Suporte técnico especializado', 'Atendimento personalizado', 'Soluções sob medida', 'Equipe qualificada'] },
+];
 
-        <section className="pt-24 pb-12 bg-gradient-to-br from-blue-600 to-blue-800">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white">
-            <h1 className="text-4xl font-bold mb-4">Conheça a Delta7 Tecnologia</h1>
-            <p className="text-xl text-blue-100 max-w-3xl mx-auto">
-              Nossa história, valores e como podemos transformar a tecnologia da sua empresa
-            </p>
+const VideoInstitucional = () => (
+  <PublicPage>
+    <SEOHead
+      title="Conheça a Delta7 Tecnologia | Vídeo Institucional"
+      description="Assista ao vídeo institucional da Delta7 Tecnologia e conheça nossa história, missão, valores e diferenciais em soluções de TI."
+    />
+    <PageHero
+      compact
+      crumbs={[{ label: 'Vídeo Institucional' }]}
+      eyebrow="Vídeo institucional"
+      title={<>Conheça a <em>Delta7</em>.</>}
+      lead="Nossa trajetória, nossa equipe e como cuidamos da TI das empresas de Paragominas e região."
+    />
+    <Section alt>
+      <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,360px)_1fr]">
+        <Reveal className="mx-auto w-full max-w-[360px]">
+          <div className="aspect-[9/16] overflow-hidden rounded-2xl border border-d7-line bg-d7-card2 shadow-[0_20px_60px_rgba(0,0,0,0.35)]">
+            <iframe
+              src={LINKS.videoEmbed}
+              title="Vídeo institucional Delta7 Tecnologia"
+              className="h-full w-full"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowFullScreen
+            />
           </div>
-        </section>
-
-        <Breadcrumbs items={[{ label: 'Vídeo Institucional' }]} />
-
-        <section className="py-20 bg-white">
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="bg-white rounded-2xl p-8 shadow-lg">
-              <div className="aspect-video bg-gradient-to-br from-blue-600/10 to-blue-800/10 rounded-lg mb-8 flex items-center justify-center relative overflow-hidden">
-                <div className="absolute inset-0 bg-gradient-to-br from-blue-600/20 to-blue-800/20 rounded-lg"></div>
-                <div className="text-center relative z-10">
-                  <div className="p-8 bg-white/20 backdrop-blur-sm rounded-full mb-6">
-                    <Play className="h-16 w-16 text-blue-600" />
-                  </div>
-                  <Button size="lg" className="bg-red-600 hover:bg-red-700" asChild>
-                    <a href="https://youtube.com/shorts/t7GlACKyUno?feature=share" target="_blank" rel="noopener noreferrer">
-                      <Play className="mr-2 h-6 w-6" />
-                      Assistir no YouTube
-                    </a>
-                  </Button>
-                </div>
-              </div>
-              <div className="text-center">
-                <h2 className="text-2xl font-bold text-gray-900 mb-4">Delta7 Tecnologia</h2>
-                <p className="text-gray-600 text-lg leading-relaxed">
-                  Conheça nossa trajetória, missão e valores. Veja como nossa expertise em tecnologia pode 
-                  transformar os processos da sua empresa.
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section className="py-20 bg-gray-50">
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold text-gray-900 mb-4">Nossa Missão</h2>
-            </div>
-            <div className="grid md:grid-cols-2 gap-12">
-              {[
-                { title: "Missão", text: "Fornecer soluções tecnológicas inovadoras e suporte técnico de excelência, contribuindo para o crescimento e sucesso dos nossos clientes." },
-                { title: "Visão", text: "Ser reconhecida como a principal referência em soluções de TI na região, destacando-se pela qualidade, confiabilidade e inovação." },
-                { title: "Valores", items: ["Excelência no atendimento", "Confidencialidade e segurança", "Inovação constante", "Relacionamento duradouro"] },
-                { title: "Diferenciais", items: ["Suporte técnico especializado", "Atendimento personalizado", "Soluções sob medida", "Equipe qualificada"] }
-              ].map((card, i) => (
-                <div key={i} className="bg-white rounded-xl p-8 shadow-lg">
-                  <h3 className="text-xl font-semibold text-gray-900 mb-4">{card.title}</h3>
-                  {'text' in card ? (
-                    <p className="text-gray-600 leading-relaxed">{card.text}</p>
-                  ) : (
-                    <ul className="text-gray-600 space-y-2">
-                      {card.items?.map((item, j) => <li key={j}>• {item}</li>)}
-                    </ul>
-                  )}
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <Footer />
-        <WhatsAppButton />
+        </Reveal>
+        <div>
+          <h2 className="mb-3 text-[28px] font-extrabold leading-tight sm:text-4xl">Mais de 10 anos cuidando da TI de empresas</h2>
+          <p className="mb-6 text-[17px] text-d7-soft">
+            Conheça nossa trajetória, missão e valores, e veja como a experiência da Delta7 pode transformar os processos da sua empresa.
+          </p>
+          <Btn variant="line" href={LINKS.video}><Play /> Assistir no YouTube</Btn>
+        </div>
       </div>
-    </PageTransition>
-  );
-};
+    </Section>
+    <Section>
+      <div className="grid gap-5 sm:grid-cols-2">
+        {CARDS.map((c, i) => (
+          <Reveal key={c.t} delay={(i % 2) * 0.05} className="h-full">
+            <div className="h-full rounded-2xl border border-d7-line bg-d7-card p-7">
+              <h3 className="mb-3 text-xl font-bold text-d7-orange-t">{c.t}</h3>
+              {c.texto ? <p className="text-d7-soft">{c.texto}</p> : <CheckList items={c.itens!} tone="orange" />}
+            </div>
+          </Reveal>
+        ))}
+      </div>
+    </Section>
+    <DiagnosticoCta />
+  </PublicPage>
+);
 
 export default VideoInstitucional;

@@ -1,36 +1,28 @@
 import React from 'react';
-import { motion } from 'framer-motion';
 import { ExternalLink, Link as LinkIcon, Headset, FileText, Monitor, Cloud } from 'lucide-react';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
+import { Reveal, Section } from '@/components/site/ui';
+import { LINKS } from '@/components/site/constants';
 
 const iconMap: Record<string, React.ReactNode> = {
-  link: <LinkIcon className="w-5 h-5" />,
-  headset: <Headset className="w-5 h-5" />,
-  file: <FileText className="w-5 h-5" />,
-  monitor: <Monitor className="w-5 h-5" />,
-  cloud: <Cloud className="w-5 h-5" />,
+  link: <LinkIcon />,
+  headset: <Headset />,
+  file: <FileText />,
+  monitor: <Monitor />,
+  cloud: <Cloud />,
 };
 
-const defaultLinks = [
-  {
-    id: '1',
-    title: 'Portal de Chamados',
-    url: 'https://www.app.delta7tecnologia.com.br/front/login.php',
-    description: 'Acesse nosso sistema de suporte técnico',
-    icon: 'headset',
-    category: 'Suporte'
-  },
-  {
-    id: '2',
-    title: 'Acesso Remoto',
-    url: 'https://anydesk.com/pt/downloads',
-    description: 'Download do software de acesso remoto',
-    icon: 'monitor',
-    category: 'Ferramentas'
-  }
+type UsefulLink = { id: string; title: string; url: string; description?: string | null; icon?: string | null; category?: string | null };
+
+/** Usados só se o painel ainda não tiver links cadastrados. */
+const defaultLinks: UsefulLink[] = [
+  { id: '1', title: 'Portal de Chamados', url: LINKS.portalChamados, description: 'Abra e acompanhe seus chamados de suporte', icon: 'headset', category: 'Suporte' },
+  { id: '2', title: 'Backup em Nuvem', url: LINKS.backup, description: 'Acompanhe os backups da sua empresa', icon: 'cloud', category: 'Sistemas Delta7' },
+  { id: '3', title: 'Ponto Eletrônico', url: LINKS.ponto, description: 'Acesso ao sistema de ponto', icon: 'file', category: 'Sistemas Delta7' },
 ];
 
+/** Links cadastrados no painel (Admin > Links), agrupados por categoria. */
 const UsefulLinksSection = () => {
   const { data: links } = useQuery({
     queryKey: ['useful-links'],
@@ -40,77 +32,51 @@ const UsefulLinksSection = () => {
         .select('*')
         .eq('is_active', true)
         .order('order_index', { ascending: true });
-      
       if (error) throw error;
-      return data;
-    }
+      return data as UsefulLink[];
+    },
   });
 
-  const displayLinks = links && links.length > 0 ? links : defaultLinks;
-
-  // Group links by category
-  const groupedLinks = displayLinks.reduce((acc, link) => {
-    const category = link.category || 'Geral';
-    if (!acc[category]) acc[category] = [];
-    acc[category].push(link);
+  const lista = links && links.length > 0 ? links : defaultLinks;
+  const grupos = lista.reduce<Record<string, UsefulLink[]>>((acc, l) => {
+    const c = l.category || 'Geral';
+    (acc[c] ||= []).push(l);
     return acc;
-  }, {} as Record<string, typeof displayLinks>);
+  }, {});
 
   return (
-    <section id="links" className="py-16 bg-gray-50">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div 
-          className="text-center mb-10"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-        >
-          <span className="text-blue-600 font-semibold text-sm uppercase tracking-wider">
-            Acesso Rápido
-          </span>
-          <h2 className="text-2xl lg:text-3xl font-bold text-gray-900 mt-2">
-            Links Úteis
-          </h2>
-        </motion.div>
-
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {displayLinks.map((link, index) => (
-            <motion.a
-              key={link.id}
-              href={link.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="bg-white rounded-xl p-6 shadow-sm border border-gray-100 hover:shadow-md hover:border-blue-200 transition-all group"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.1 }}
-              whileHover={{ y: -3 }}
-            >
-              <div className="flex items-start gap-4">
-                <div className="w-12 h-12 rounded-lg bg-blue-100 text-blue-600 flex items-center justify-center flex-shrink-0 group-hover:bg-blue-600 group-hover:text-white transition-colors">
-                  {iconMap[link.icon || 'link'] || iconMap.link}
-                </div>
-                <div className="flex-1">
-                  <div className="flex items-center gap-2">
-                    <h3 className="font-semibold text-gray-900 group-hover:text-blue-600 transition-colors">
-                      {link.title}
-                    </h3>
-                    <ExternalLink className="w-4 h-4 text-gray-600 group-hover:text-blue-600 transition-colors" />
-                  </div>
-                  {link.description && (
-                    <p className="text-sm text-gray-600 mt-1">{link.description}</p>
-                  )}
-                  <span className="inline-block text-xs text-blue-600 bg-blue-50 px-2 py-1 rounded mt-2">
-                    {link.category}
-                  </span>
-                </div>
-              </div>
-            </motion.a>
-          ))}
-        </div>
+    <Section id="links" alt>
+      <div className="grid gap-10">
+        {Object.entries(grupos).map(([cat, itens]) => (
+          <div key={cat}>
+            <h2 className="mb-4 text-sm font-semibold uppercase tracking-[0.08em] text-d7-orange-t">{cat}</h2>
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {itens.map((l, i) => (
+                <Reveal key={l.id} delay={(i % 3) * 0.04} className="h-full">
+                  <a
+                    href={l.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group flex h-full items-start gap-4 rounded-2xl border border-d7-line bg-d7-card p-5 transition-colors hover:border-d7-orange/45"
+                  >
+                    <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-d7-ember text-d7-orange-t transition-colors group-hover:bg-d7-orange group-hover:text-white [&_svg]:h-[22px] [&_svg]:w-[22px]">
+                      {iconMap[l.icon || 'link'] || iconMap.link}
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="flex items-center gap-2 font-semibold">
+                        {l.title}
+                        <ExternalLink className="h-4 w-4 text-d7-muted group-hover:text-d7-orange-t" />
+                      </span>
+                      {l.description && <span className="mt-1 block text-sm text-d7-soft">{l.description}</span>}
+                    </span>
+                  </a>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        ))}
       </div>
-    </section>
+    </Section>
   );
 };
 

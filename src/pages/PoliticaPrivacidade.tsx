@@ -1,26 +1,22 @@
 import React from 'react';
-import Navigation from '@/components/Navigation';
-import Footer from '@/components/Footer';
 import SEOHead from '@/components/SEOHead';
-import PageTransition from '@/components/PageTransition';
-import Breadcrumbs from '@/components/Breadcrumbs';
+import { Container, PageHero, PublicPage } from '@/components/site/ui';
 
 const PoliticaPrivacidade = () => (
-  <PageTransition>
-    <div className="min-h-screen bg-white">
+  <PublicPage>
       <SEOHead
         title="Política de Privacidade | Delta7 Tecnologia"
         description="Política de Privacidade da Delta7 Tecnologia. Saiba como coletamos, usamos e protegemos seus dados pessoais em conformidade com a LGPD."
       />
-      <Navigation />
-      <section className="pt-24 pb-10 bg-gradient-to-br from-slate-900 via-blue-900 to-slate-900 text-white">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h1 className="text-4xl font-bold mb-3">Política de Privacidade</h1>
-          <p className="text-blue-100">Última atualização: {new Date().toLocaleDateString('pt-BR')}</p>
-        </div>
-      </section>
-      <Breadcrumbs items={[{ label: 'Política de Privacidade' }]} />
-      <article className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 prose prose-slate">
+      <PageHero
+        compact
+        crumbs={[{ label: 'Política de Privacidade' }]}
+        title="Política de Privacidade"
+        lead={<>Última atualização: {new Date().toLocaleDateString('pt-BR')}</>}
+      />
+      <section className="border-t border-d7-line bg-d7-bg2 py-12 sm:py-16">
+        <Container>
+      <article className="d7-legal mx-auto max-w-3xl">
         <h2>1. Quem somos</h2>
         <p>A <strong>Delta7 Tecnologia</strong> é uma empresa especializada em soluções de TI gerenciada,
         com sede em Paragominas-PA. Esta política descreve como tratamos dados pessoais coletados em
@@ -58,9 +54,9 @@ const PoliticaPrivacidade = () => (
         E-mail: <a href="mailto:contato@delta7tecnologia.com.br">contato@delta7tecnologia.com.br</a><br/>
         WhatsApp: (91) 98237-0332</p>
       </article>
-      <Footer />
-    </div>
-  </PageTransition>
+        </Container>
+      </section>
+    </PublicPage>
 );
 
 export default PoliticaPrivacidade;

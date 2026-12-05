@@ -1,280 +1,106 @@
 import React, { useState } from 'react';
-import { motion } from 'framer-motion';
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { 
-  Phone, 
-  Mail, 
-  MapPin, 
-  Clock, 
-  MessageCircle,
-  Send,
-  Instagram
-} from 'lucide-react';
-import { useToast } from "@/hooks/use-toast";
+import { MapPin, MessageCircle, Mail, Navigation as NavIcon, Clock, Send } from 'lucide-react';
+import mapa from '@/assets/site/mapa.webp';
+import { Btn, Eyebrow, Reveal, Section } from '@/components/site/ui';
+import { GoogleRating } from '@/components/Testimonials';
+import { CONTATO, LINKS, wa } from '@/components/site/constants';
 
+const inputCls =
+  'w-full rounded-[10px] border border-d7-line2 bg-d7-card2 px-3.5 py-3 text-[15px] text-white placeholder:text-slate-500 focus:border-transparent focus:outline-none focus:ring-2 focus:ring-d7-orange';
+
+/** Contato: endereço, mapa e um formulário que abre o WhatsApp com a mensagem pronta. */
 const Contact = () => {
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    company: '',
-    phone: '',
-    message: ''
-  });
-  const { toast } = useToast();
+  const [f, setF] = useState({ nome: '', empresa: '', telefone: '', mensagem: '' });
+  const set = (k: keyof typeof f) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
+    setF({ ...f, [k]: e.target.value });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const enviar = (e: React.FormEvent) => {
     e.preventDefault();
-    toast({
-      title: "Mensagem enviada!",
-      description: "Entraremos em contato em breve. Obrigado pelo interesse!",
-    });
-    setFormData({ name: '', email: '', company: '', phone: '', message: '' });
+    const texto = [
+      'Olá! Vim pelo site da Delta7.',
+      `Nome: ${f.nome}`,
+      f.empresa ? `Empresa: ${f.empresa}` : null,
+      f.telefone ? `Telefone: ${f.telefone}` : null,
+      '',
+      f.mensagem,
+    ].filter((l): l is string => typeof l === 'string').join('\n');
+    window.open(wa(texto), '_blank', 'noopener');
   };
-
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value
-    });
-  };
-
-  const contactInfo = [
-    {
-      icon: <Phone className="w-5 h-5" />,
-      title: "Telefone",
-      value: "(91) 98237-0332",
-      link: "tel:+5591982370332"
-    },
-    {
-      icon: <Mail className="w-5 h-5" />,
-      title: "E-mail",
-      value: "contato@delta7tecnologia.com.br",
-      link: "mailto:contato@delta7tecnologia.com.br"
-    },
-    {
-      icon: <MapPin className="w-5 h-5" />,
-      title: "Localização",
-      value: "Paragominas, Pará - Brasil",
-      link: null
-    },
-    {
-      icon: <Clock className="w-5 h-5" />,
-      title: "Horário",
-      value: "Seg-Sex: 8h às 18h | Suporte 24/7",
-      link: null
-    }
-  ];
 
   return (
-    <section id="contact" className="py-20 bg-gray-50">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header */}
-        <motion.div 
-          className="text-center mb-16"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-        >
-          <span className="text-blue-600 font-semibold text-sm uppercase tracking-wider">
-            Entre em Contato
-          </span>
-          <h2 className="text-3xl lg:text-4xl font-bold text-gray-900 mt-2 mb-4">
-            Fale com nosso <span className="text-blue-600">time</span>
+    <Section id="contact" alt>
+      <div className="grid gap-10 lg:grid-cols-[1fr_1.15fr] lg:items-start">
+        <Reveal>
+          <Eyebrow>Onde estamos</Eyebrow>
+          <h2 className="mb-6 text-[28px] font-extrabold leading-tight tracking-tight sm:text-4xl lg:text-[40px]">
+            Venha conhecer a Delta7
           </h2>
-          <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-            Estamos prontos para ajudar sua empresa a alcançar novos patamares 
-            com soluções tecnológicas sob medida.
-          </p>
-        </motion.div>
-
-        <div className="grid lg:grid-cols-2 gap-12">
-          {/* Contact Form */}
-          <motion.div
-            className="bg-white rounded-2xl p-8 shadow-lg border border-gray-100"
-            initial={{ opacity: 0, x: -50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
+          <ul className="mb-7 grid gap-4 text-base text-d7-soft [&_svg]:mt-0.5 [&_svg]:h-5 [&_svg]:w-5 [&_svg]:shrink-0 [&_svg]:text-d7-orange-t">
+            <li className="flex gap-3">
+              <MapPin />
+              <span>{CONTATO.rua}<br />{CONTATO.bairro}<br />CEP {CONTATO.cep}</span>
+            </li>
+            <li className="flex gap-3">
+              <MessageCircle />
+              <a href={wa()} target="_blank" rel="noopener noreferrer" className="hover:text-white">WhatsApp {CONTATO.whatsapp}</a>
+            </li>
+            <li className="flex gap-3">
+              <Mail />
+              <a href={`mailto:${CONTATO.email}`} className="break-all hover:text-white">{CONTATO.email}</a>
+            </li>
+            <li className="flex gap-3">
+              <Clock />
+              <span>Segunda a sexta, 8h às 18h · Monitoramento 24/7</span>
+            </li>
+          </ul>
+          <div className="mb-7 flex flex-wrap items-stretch gap-3">
+            <GoogleRating />
+            <Btn href={LINKS.rota}><NavIcon /> Como chegar</Btn>
+          </div>
+          <a
+            href={LINKS.rota}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="relative block overflow-hidden rounded-2xl border border-d7-line"
+            aria-label="Abrir a localização da Delta7 no Google Maps"
           >
-            <h3 className="text-xl font-bold text-gray-900 mb-6">
-              Solicite um orçamento
-            </h3>
-            <form onSubmit={handleSubmit} className="space-y-4">
-              <div className="grid md:grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">
-                    Nome completo *
-                  </label>
-                  <Input 
-                    placeholder="Seu nome"
-                    name="name"
-                    value={formData.name}
-                    onChange={handleChange}
-                    required
-                    className="border-gray-200 focus:border-blue-500"
-                  />
-                </div>
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">
-                    Empresa
-                  </label>
-                  <Input 
-                    placeholder="Nome da empresa"
-                    name="company"
-                    value={formData.company}
-                    onChange={handleChange}
-                    className="border-gray-200 focus:border-blue-500"
-                  />
-                </div>
-              </div>
-              <div className="grid md:grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">
-                    E-mail *
-                  </label>
-                  <Input 
-                    type="email" 
-                    placeholder="seu@email.com"
-                    name="email"
-                    value={formData.email}
-                    onChange={handleChange}
-                    required
-                    className="border-gray-200 focus:border-blue-500"
-                  />
-                </div>
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">
-                    Telefone
-                  </label>
-                  <Input 
-                    placeholder="(00) 00000-0000"
-                    name="phone"
-                    value={formData.phone}
-                    onChange={handleChange}
-                    className="border-gray-200 focus:border-blue-500"
-                  />
-                </div>
-              </div>
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
-                  Como podemos ajudar? *
-                </label>
-                <Textarea 
-                  placeholder="Descreva brevemente sua necessidade..."
-                  name="message"
-                  value={formData.message}
-                  onChange={handleChange}
-                  required
-                  rows={4}
-                  className="border-gray-200 focus:border-blue-500 resize-none"
-                />
-              </div>
-              <Button 
-                type="submit" 
-                className="w-full bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 py-6 text-lg"
-              >
-                <Send className="w-5 h-5 mr-2" />
-                Enviar Mensagem
-              </Button>
-            </form>
-          </motion.div>
+            <img src={mapa} alt="Mapa com a localização da Delta7 em Paragominas" loading="lazy" width={1400} height={800} className="block w-full" />
+            <span className="absolute bottom-3.5 left-3.5 rounded-lg bg-d7-orange px-3.5 py-2 text-sm font-semibold">
+              Toque para abrir no Google Maps
+            </span>
+          </a>
+        </Reveal>
 
-          {/* Contact Info */}
-          <motion.div
-            className="space-y-6"
-            initial={{ opacity: 0, x: 50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-          >
-            {/* Contact Cards - Grid 2x2 */}
-            <div className="grid grid-cols-2 gap-4">
-              {contactInfo.map((info, index) => (
-                <motion.div
-                  key={index}
-                  className="bg-white rounded-xl p-5 shadow-sm border border-gray-100 hover:shadow-md hover:border-blue-200 transition-all"
-                  whileHover={{ y: -3 }}
-                >
-                  <div className="flex items-start gap-3">
-                    <div className="w-10 h-10 rounded-lg bg-blue-100 text-blue-600 flex items-center justify-center flex-shrink-0">
-                      {info.icon}
-                    </div>
-                    <div className="min-w-0">
-                      <div className="text-xs text-gray-500 mb-0.5">{info.title}</div>
-                      {info.link ? (
-                        <a href={info.link} className="font-medium text-gray-900 hover:text-blue-600 transition-colors text-sm break-all">
-                          {info.value}
-                        </a>
-                      ) : (
-                        <div className="font-medium text-gray-900 text-sm">{info.value}</div>
-                      )}
-                    </div>
-                  </div>
-                </motion.div>
-              ))}
-            </div>
-
-            {/* WhatsApp CTA */}
-            <motion.div
-              className="bg-gradient-to-br from-green-500 to-green-600 rounded-2xl p-6 text-white"
-              whileHover={{ scale: 1.02 }}
+        <Reveal delay={0.08} className="rounded-2xl border border-d7-orange/45 bg-d7-card p-6 sm:p-7">
+          <h3 className="mb-1 text-xl font-bold">Solicite um orçamento</h3>
+          <p className="mb-5 text-[15px] text-d7-muted">Preencha e a conversa abre no WhatsApp com tudo escrito.</p>
+          <form onSubmit={enviar} className="grid gap-3.5 sm:grid-cols-2">
+            <label className="block">
+              <span className="mb-1.5 block text-sm font-semibold text-d7-soft">Nome *</span>
+              <input className={inputCls} required value={f.nome} onChange={set('nome')} placeholder="Seu nome" autoComplete="name" />
+            </label>
+            <label className="block">
+              <span className="mb-1.5 block text-sm font-semibold text-d7-soft">Empresa</span>
+              <input className={inputCls} value={f.empresa} onChange={set('empresa')} placeholder="Nome da empresa" autoComplete="organization" />
+            </label>
+            <label className="block sm:col-span-2">
+              <span className="mb-1.5 block text-sm font-semibold text-d7-soft">Telefone</span>
+              <input className={inputCls} value={f.telefone} onChange={set('telefone')} placeholder="(91) 90000-0000" inputMode="tel" autoComplete="tel" />
+            </label>
+            <label className="block sm:col-span-2">
+              <span className="mb-1.5 block text-sm font-semibold text-d7-soft">Como podemos ajudar? *</span>
+              <textarea className={`${inputCls} min-h-[120px] resize-y`} required value={f.mensagem} onChange={set('mensagem')} placeholder="Ex.: preciso de backup para o servidor e suporte para 8 computadores" />
+            </label>
+            <button
+              type="submit"
+              className="inline-flex items-center justify-center gap-2.5 rounded-[10px] bg-d7-wa px-6 py-3.5 font-semibold text-white transition-colors hover:bg-green-700 sm:col-span-2"
             >
-              <div className="flex items-center gap-4 mb-4">
-                <div className="w-14 h-14 bg-white/20 rounded-full flex items-center justify-center">
-                  <MessageCircle className="w-7 h-7" />
-                </div>
-                <div>
-                  <h4 className="font-bold text-lg">Atendimento via WhatsApp</h4>
-                  <p className="text-green-100 text-sm">Resposta rápida e direta</p>
-                </div>
-              </div>
-              <p className="text-green-50 mb-4 text-sm">
-                Prefere conversar diretamente? Nosso time está pronto para 
-                atender você pelo WhatsApp.
-              </p>
-              <Button 
-                className="w-full bg-white text-green-600 hover:bg-green-50 font-semibold"
-                size="lg"
-                asChild
-              >
-                <a href="https://wa.me/5591982370332?text=Olá! Gostaria de mais informações sobre os serviços da Delta7.">
-                  <MessageCircle className="w-5 h-5 mr-2" />
-                  Iniciar Conversa
-                </a>
-              </Button>
-            </motion.div>
-
-            {/* Map */}
-            <div className="bg-white rounded-2xl shadow-lg overflow-hidden">
-              <iframe
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3984.4080858009606!2d-47.3582811!3d-2.9841332000000005!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x92b75df6c286c857%3A0xdb62e4ebaaf76857!2sDelta7%20Solu%C3%A7%C3%B5es%20em%20Tecnologia!5e0!3m2!1spt-BR!2sbr!4v1752178438389!5m2!1spt-BR!2sbr"
-                width="100%"
-                height="180"
-                style={{ border: 0 }}
-                allowFullScreen
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                title="Localização Delta7 Tecnologia"
-              ></iframe>
-              <div className="p-4 flex items-center justify-between">
-                <div className="flex items-center gap-2 text-gray-600">
-                  <MapPin className="w-4 h-4" />
-                  <span className="text-sm">Paragominas, PA</span>
-                </div>
-                <a 
-                  href="https://maps.app.goo.gl/5RbmwEGGWdrSRcqVA" 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  className="text-blue-600 text-sm font-medium hover:underline"
-                >
-                  Ver no Maps →
-                </a>
-              </div>
-            </div>
-          </motion.div>
-        </div>
+              <Send className="h-[18px] w-[18px]" /> Enviar pelo WhatsApp
+            </button>
+          </form>
+        </Reveal>
       </div>
-    </section>
+    </Section>
   );
 };
 

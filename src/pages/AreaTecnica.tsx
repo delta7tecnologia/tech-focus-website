@@ -51,18 +51,13 @@ const AreaTecnica = () => {
         />
         <Navigation />
 
-        <section className="pt-24 pb-12 bg-gradient-to-br from-blue-600 to-blue-800">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center text-white">
-              <h1 className="text-4xl font-bold mb-4">Área Técnica</h1>
-              <p className="text-xl text-blue-100 max-w-2xl mx-auto">
-                Acesso restrito para técnicos autorizados.
-              </p>
-            </div>
+        <section className="bg-d7-bg pb-10 pt-[104px] font-inter text-white">
+          <div className="mx-auto max-w-[1180px] px-4 sm:px-6">
+            <Breadcrumbs items={[{ label: 'Área Técnica' }]} />
+            <h1 className="mb-2 text-4xl font-extrabold tracking-tight">Área <span className="text-d7-orange">Técnica</span></h1>
+            <p className="text-lg text-d7-soft">Acesso restrito para técnicos autorizados.</p>
           </div>
         </section>
-
-        <Breadcrumbs items={[{ label: 'Área Técnica' }]} />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
           {isLoading ? (

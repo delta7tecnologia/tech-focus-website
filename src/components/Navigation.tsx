@@ -1,278 +1,172 @@
-import React, { useState, useEffect } from 'react';
-import { Button } from "@/components/ui/button";
-import {
-  NavigationMenu,
-  NavigationMenuContent,
-  NavigationMenuItem,
-  NavigationMenuLink,
-  NavigationMenuList,
-  NavigationMenuTrigger,
-} from "@/components/ui/navigation-menu";
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
-import {
-  Menu, X, Phone, Headset, Home, Cloud, Clock, Server, Wrench, BookOpen,
-  HelpCircle, Image as ImageIcon, MessageSquare, ShieldCheck, Users, Mail,
-  Link2, LayoutGrid
-} from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import {
+  Menu, X, ChevronDown, MessageCircle, Headset, LayoutGrid, Cloud, Clock, Server, Wrench,
+} from 'lucide-react';
 import { cn } from '@/lib/utils';
-import logoDark from '@/assets/logo.png';
-import logoWhite from '@/assets/logo-branco.png';
+import logo from '@/assets/site/logo-delta7-dell.png';
+import { LINKS, wa } from '@/components/site/constants';
 
-type LeafItem = { name: string; href: string; icon?: React.ReactNode; desc?: string; external?: boolean };
-type MenuNode = { name: string; href?: string; children?: LeafItem[] };
+type Leaf = { name: string; href: string; desc: string; icon: React.ReactNode };
 
-const menu: MenuNode[] = [
-  { name: 'Início', href: '/' },
-  {
-    name: 'Soluções',
-    children: [
-      { name: 'Visão Geral', href: '/solucoes', icon: <LayoutGrid className="w-4 h-4" />, desc: 'Todas as soluções Delta7' },
-      { name: 'Backup em Nuvem', href: '/backup-nuvem', icon: <Cloud className="w-4 h-4" />, desc: 'Backup gerenciado e disaster recovery' },
-      { name: 'Ponto Eletrônico', href: '/ponto-eletronico', icon: <Clock className="w-4 h-4" />, desc: 'Controle de jornada digital' },
-      { name: 'Locação de Servidores', href: '/locacao-servidores', icon: <Server className="w-4 h-4" />, desc: 'Servidores Dell sob locação' },
-      { name: 'Suporte Gerenciado', href: '/#services', icon: <Wrench className="w-4 h-4" />, desc: 'Suporte, segurança e monitoramento' },
-    ],
-  },
-  {
-    name: 'Recursos',
-    children: [
-      { name: 'Links Úteis', href: '/links-uteis', icon: <Link2 className="w-4 h-4" />, desc: 'Ferramentas e acessos rápidos' },
-      { name: 'FAQ', href: '/faq', icon: <HelpCircle className="w-4 h-4" />, desc: 'Perguntas frequentes' },
-      { name: 'Portfólio', href: '/portfolio', icon: <ImageIcon className="w-4 h-4" />, desc: 'Cases e projetos realizados' },
-      { name: 'Depoimentos', href: '/depoimentos', icon: <MessageSquare className="w-4 h-4" />, desc: 'O que dizem nossos clientes' },
-    ],
-  },
-  {
-    name: 'Empresa',
-    children: [
-      { name: 'Quem Somos', href: '/#about', icon: <Users className="w-4 h-4" />, desc: 'Conheça a Delta7' },
-      { name: 'Vídeo Institucional', href: '/video-institucional', icon: <ImageIcon className="w-4 h-4" />, desc: 'Apresentação institucional' },
-      { name: 'Contato', href: '/#contact', icon: <Mail className="w-4 h-4" />, desc: 'Fale conosco' },
-    ],
-  },
-  { name: 'Área Técnica', href: '/area-tecnica' },
+const solucoes: Leaf[] = [
+  { name: 'Visão geral', href: '/solucoes', desc: 'Todas as soluções Delta7', icon: <LayoutGrid /> },
+  { name: 'Suporte Gerenciado', href: '/solucoes#suporte', desc: 'Suporte, monitoramento e segurança', icon: <Wrench /> },
+  { name: 'Backup em Nuvem', href: '/backup-nuvem', desc: 'Seus dados protegidos todos os dias', icon: <Cloud /> },
+  { name: 'Ponto Eletrônico', href: '/ponto-eletronico', desc: 'Jornada pelo celular, dentro da lei', icon: <Clock /> },
+  { name: 'Locação de Servidores', href: '/locacao-servidores', desc: 'Servidores Dell por mensalidade', icon: <Server /> },
 ];
 
-const Navigation = () => {
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
-  const location = useLocation();
-  const isHome = location.pathname === '/';
-  const onLight = isScrolled || !isHome;
+const links: { name: string; href: string }[] = [
+  { name: 'Links Úteis', href: '/links-uteis' },
+  { name: 'Área Técnica', href: '/area-tecnica' },
+  { name: 'Contato', href: '/#contact' },
+];
 
-  useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 50);
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  const linkBase = onLight
-    ? 'text-gray-700 hover:text-blue-600'
-    : 'text-white/90 hover:text-white';
-
-  const triggerCls = cn(
-    'bg-transparent font-medium h-auto px-3 py-2 hover:bg-transparent focus:bg-transparent data-[state=open]:bg-transparent',
-    linkBase
+/** Link interno (rota) ou âncora com # (recarrega e rola até a seção). */
+const NavLink = ({ href, className, children, onClick }: { href: string; className?: string; children: React.ReactNode; onClick?: () => void }) =>
+  href.includes('#') ? (
+    <a href={href} className={className} onClick={onClick}>{children}</a>
+  ) : (
+    <Link to={href} className={className} onClick={onClick}>{children}</Link>
   );
 
-  const renderLeaf = (item: LeafItem) => {
-    const isInternal = item.href.startsWith('/') && !item.href.includes('#');
-    const content = (
-      <div className="flex items-start gap-3 p-3 rounded-lg hover:bg-blue-50 transition-colors">
-        <div className="mt-0.5 w-8 h-8 rounded-md bg-blue-100 text-blue-600 flex items-center justify-center flex-shrink-0">
-          {item.icon}
-        </div>
-        <div>
-          <p className="font-semibold text-sm text-gray-900">{item.name}</p>
-          {item.desc && <p className="text-xs text-gray-500 mt-0.5">{item.desc}</p>}
-        </div>
-      </div>
-    );
-    return isInternal ? (
-      <Link to={item.href} className="block">{content}</Link>
-    ) : (
-      <a href={item.href} className="block">{content}</a>
-    );
-  };
+const Navigation = () => {
+  const [open, setOpen] = useState(false);
+  const [drop, setDrop] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const location = useLocation();
+  const dropRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  useEffect(() => { setOpen(false); setDrop(false); }, [location.pathname]);
+
+  useEffect(() => {
+    if (!drop) return;
+    const onDoc = (e: MouseEvent) => { if (!dropRef.current?.contains(e.target as Node)) setDrop(false); };
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setDrop(false); };
+    document.addEventListener('mousedown', onDoc);
+    document.addEventListener('keydown', onKey);
+    return () => { document.removeEventListener('mousedown', onDoc); document.removeEventListener('keydown', onKey); };
+  }, [drop]);
+
+  const isActive = (href: string) => !href.includes('#') && location.pathname === href;
+  const solActive = solucoes.some((s) => location.pathname === s.href.split('#')[0]);
+  const item = 'rounded-lg px-3 py-2 text-[15px] font-medium text-d7-soft transition-colors hover:bg-d7-card hover:text-white';
 
   return (
-    <nav
-      aria-label="Navegação principal"
-      className={`fixed top-0 w-full z-50 transition-all duration-300 ${
-        onLight ? 'bg-white shadow-md' : 'bg-transparent'
-      }`}
+    <header
+      className={cn(
+        'fixed inset-x-0 top-0 z-50 border-b font-inter backdrop-blur-md transition-colors',
+        scrolled || open ? 'border-d7-line bg-d7-bg/95' : 'border-transparent bg-d7-bg/80',
+      )}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-16">
-          {/* Logo */}
-          <Link to="/" className="flex-shrink-0">
-            <img
-              src={onLight ? logoDark : logoWhite}
-              alt="Delta7 Tecnologia"
-              className="h-10 w-auto"
-            />
-          </Link>
+      <a href="#conteudo" className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:rounded-lg focus:bg-d7-orange focus:px-3 focus:py-2 focus:text-white">
+        Pular para o conteúdo
+      </a>
+      <nav aria-label="Navegação principal" className="mx-auto flex h-[72px] max-w-[1180px] items-center gap-4 px-4 sm:px-6">
+        <Link to="/" className="shrink-0" aria-label="Delta7 Tecnologia, início">
+          <img src={logo} alt="Delta7 Soluções em Tecnologia" width={420} height={160} className="h-10 w-auto sm:h-11" />
+        </Link>
 
-          {/* Desktop Navigation */}
-          <div className="hidden lg:flex items-center">
-            <NavigationMenu>
-              <NavigationMenuList className="gap-1">
-                {menu.map((node) => (
-                  <NavigationMenuItem key={node.name}>
-                    {node.children ? (
-                      <>
-                        <NavigationMenuTrigger className={triggerCls}>
-                          {node.name}
-                        </NavigationMenuTrigger>
-                        <NavigationMenuContent>
-                          <div className="w-[420px] p-2 grid grid-cols-1 gap-1">
-                            {node.children.map((c) => (
-                              <NavigationMenuLink asChild key={c.name}>
-                                {renderLeaf(c)}
-                              </NavigationMenuLink>
-                            ))}
-                          </div>
-                        </NavigationMenuContent>
-                      </>
-                    ) : node.href?.startsWith('/') && !node.href.includes('#') ? (
-                      <Link
-                        to={node.href!}
-                        className={cn('font-medium px-3 py-2 inline-block transition-colors', linkBase)}
-                      >
-                        {node.name}
-                      </Link>
-                    ) : (
-                      <a
-                        href={node.href}
-                        className={cn('font-medium px-3 py-2 inline-block transition-colors', linkBase)}
-                      >
-                        {node.name}
-                      </a>
-                    )}
-                  </NavigationMenuItem>
-                ))}
-              </NavigationMenuList>
-            </NavigationMenu>
-          </div>
-
-          {/* Desktop CTA Buttons */}
-          <div className="hidden lg:flex items-center space-x-3">
-            <Button
-              variant={onLight ? 'outline' : 'ghost'}
-              size="sm"
-              className={!onLight ? 'text-white border-white/30 hover:bg-white/10' : ''}
-              asChild
-            >
-              <a href="https://www.app.delta7tecnologia.com.br/front/login.php" target="_blank" rel="noopener noreferrer">
-                <Headset className="w-4 h-4 mr-2" />
-                Portal
-              </a>
-            </Button>
-            <Button size="sm" className="bg-blue-600 hover:bg-blue-700 text-white" asChild>
-              <a href="https://wa.me/5591982370332?text=Olá! Gostaria de falar com um especialista.">
-                <Phone className="w-4 h-4 mr-2" />
-                Fale Conosco
-              </a>
-            </Button>
-          </div>
-
-          {/* Mobile menu button */}
-          <div className="lg:hidden">
+        {/* Desktop */}
+        <div className="ml-auto hidden items-center gap-1 lg:flex">
+          <Link to="/" className={cn(item, isActive('/') && 'text-white')}>Início</Link>
+          <div className="relative" ref={dropRef} onMouseLeave={() => setDrop(false)}>
             <button
-              onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className={onLight ? 'text-gray-700' : 'text-white'}
-              aria-label="Abrir menu"
+              type="button"
+              className={cn(item, 'inline-flex items-center gap-1', (solActive || drop) && 'text-white')}
+              aria-expanded={drop}
+              aria-haspopup="true"
+              onClick={() => setDrop((v) => !v)}
+              onMouseEnter={() => setDrop(true)}
             >
-              {isMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+              Soluções <ChevronDown className={cn('h-4 w-4 transition-transform', drop && 'rotate-180')} />
             </button>
+            {drop && (
+              <div className="absolute left-1/2 top-full w-[400px] -translate-x-1/2 pt-2">
+                <div className="rounded-2xl border border-d7-line bg-d7-card p-2 shadow-[0_20px_50px_rgba(0,0,0,0.45)]">
+                  {solucoes.map((s) => (
+                    <NavLink key={s.name} href={s.href} className="flex items-start gap-3 rounded-xl p-3 transition-colors hover:bg-d7-card2" onClick={() => setDrop(false)}>
+                      <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-d7-ember text-d7-orange-t [&_svg]:h-[18px] [&_svg]:w-[18px]">{s.icon}</span>
+                      <span>
+                        <span className="block text-sm font-semibold text-white">{s.name}</span>
+                        <span className="block text-[13px] text-d7-muted">{s.desc}</span>
+                      </span>
+                    </NavLink>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
+          {links.map((l) => (
+            <NavLink key={l.name} href={l.href} className={cn(item, isActive(l.href) && 'text-white')}>{l.name}</NavLink>
+          ))}
         </div>
 
-        {/* Mobile Menu */}
-        {isMenuOpen && (
-          <div className="lg:hidden bg-white border-t shadow-lg rounded-b-xl">
-            <div className="px-4 py-4">
-              <Accordion type="multiple" className="w-full">
-                {menu.map((node, idx) => {
-                  if (!node.children) {
-                    const isInternal = node.href!.startsWith('/') && !node.href!.includes('#');
-                    return isInternal ? (
-                      <Link
-                        key={node.name}
-                        to={node.href!}
-                        onClick={() => setIsMenuOpen(false)}
-                        className="block px-3 py-3 text-gray-800 font-medium border-b border-gray-100"
-                      >
-                        {node.name}
-                      </Link>
-                    ) : (
-                      <a
-                        key={node.name}
-                        href={node.href}
-                        onClick={() => setIsMenuOpen(false)}
-                        className="block px-3 py-3 text-gray-800 font-medium border-b border-gray-100"
-                      >
-                        {node.name}
-                      </a>
-                    );
-                  }
-                  return (
-                    <AccordionItem key={node.name} value={`item-${idx}`} className="border-gray-100">
-                      <AccordionTrigger className="px-3 py-3 text-gray-800 font-medium hover:no-underline">
-                        {node.name}
-                      </AccordionTrigger>
-                      <AccordionContent>
-                        <div className="pl-3 space-y-1 pb-2">
-                          {node.children.map((c) => {
-                            const isInternal = c.href.startsWith('/') && !c.href.includes('#');
-                            const inner = (
-                              <div className="flex items-center gap-2 px-3 py-2 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-700 rounded-md">
-                                {c.icon}
-                                <span>{c.name}</span>
-                              </div>
-                            );
-                            return isInternal ? (
-                              <Link key={c.name} to={c.href} onClick={() => setIsMenuOpen(false)} className="block">
-                                {inner}
-                              </Link>
-                            ) : (
-                              <a key={c.name} href={c.href} onClick={() => setIsMenuOpen(false)} className="block">
-                                {inner}
-                              </a>
-                            );
-                          })}
-                        </div>
-                      </AccordionContent>
-                    </AccordionItem>
-                  );
-                })}
-              </Accordion>
+        <div className="ml-auto flex items-center gap-2 lg:ml-3">
+          <a
+            href={LINKS.portalChamados}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden items-center gap-2 rounded-[10px] border border-d7-orange/40 px-3.5 py-2 text-sm font-semibold text-d7-orange-t transition-colors hover:bg-d7-orange/10 xl:inline-flex"
+          >
+            <Headset className="h-4 w-4" /> Portal
+          </a>
+          <a
+            href={wa('Olá! Vim pelo site da Delta7 e gostaria de falar com um especialista.')}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-[10px] bg-d7-orange px-3 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-d7-orange-d sm:px-4"
+            aria-label="Fale conosco pelo WhatsApp"
+          >
+            <MessageCircle className="h-[18px] w-[18px]" />
+            <span className="hidden sm:inline">Fale conosco</span>
+          </a>
+          <button
+            type="button"
+            className="grid h-[42px] w-[42px] place-items-center rounded-[10px] border border-d7-line2 bg-d7-card2 text-white lg:hidden"
+            aria-label={open ? 'Fechar menu' : 'Abrir menu'}
+            aria-expanded={open}
+            aria-controls="menu-mobile"
+            onClick={() => setOpen((v) => !v)}
+          >
+            {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+        </div>
+      </nav>
 
-              <div className="border-t pt-4 mt-4 space-y-2">
-                <Button variant="outline" className="w-full" asChild>
-                  <a href="https://www.app.delta7tecnologia.com.br/front/login.php" target="_blank" rel="noopener noreferrer">
-                    <Headset className="w-4 h-4 mr-2" />
-                    Portal de Chamados
-                  </a>
-                </Button>
-                <Button className="w-full bg-blue-600 hover:bg-blue-700" asChild>
-                  <a href="https://wa.me/5591982370332">
-                    <Phone className="w-4 h-4 mr-2" />
-                    Fale Conosco
-                  </a>
-                </Button>
-              </div>
-            </div>
-          </div>
-        )}
-      </div>
-    </nav>
+      {/* Mobile */}
+      {open && (
+        <div id="menu-mobile" className="max-h-[calc(100vh-72px)] overflow-y-auto border-t border-d7-line bg-d7-bg px-4 pb-6 pt-3 lg:hidden">
+          <Link to="/" className="block rounded-lg px-3 py-3 text-base font-medium text-white hover:bg-d7-card" onClick={() => setOpen(false)}>Início</Link>
+          <p className="px-3 pb-1 pt-3 text-xs font-semibold uppercase tracking-[0.08em] text-d7-orange-t">Soluções</p>
+          {solucoes.map((s) => (
+            <NavLink key={s.name} href={s.href} className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-[15px] text-d7-soft hover:bg-d7-card hover:text-white [&_svg]:h-[18px] [&_svg]:w-[18px] [&_svg]:text-d7-orange-t" onClick={() => setOpen(false)}>
+              {s.icon}{s.name}
+            </NavLink>
+          ))}
+          <div className="my-2 border-t border-d7-line" />
+          {links.map((l) => (
+            <NavLink key={l.name} href={l.href} className="block rounded-lg px-3 py-3 text-base font-medium text-white hover:bg-d7-card" onClick={() => setOpen(false)}>{l.name}</NavLink>
+          ))}
+          <a
+            href={LINKS.portalChamados}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-3 flex items-center justify-center gap-2 rounded-[10px] border border-d7-orange/40 px-4 py-3 font-semibold text-d7-orange-t"
+          >
+            <Headset className="h-[18px] w-[18px]" /> Portal de Chamados
+          </a>
+        </div>
+      )}
+    </header>
   );
 };
 

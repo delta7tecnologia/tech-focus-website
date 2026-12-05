@@ -1,26 +1,22 @@
 import React from 'react';
-import Navigation from '@/components/Navigation';
-import Footer from '@/components/Footer';
 import SEOHead from '@/components/SEOHead';
-import PageTransition from '@/components/PageTransition';
-import Breadcrumbs from '@/components/Breadcrumbs';
+import { Container, PageHero, PublicPage } from '@/components/site/ui';
 
 const TermosUso = () => (
-  <PageTransition>
-    <div className="min-h-screen bg-white">
+  <PublicPage>
       <SEOHead
         title="Termos de Uso | Delta7 Tecnologia"
         description="Termos e condições de uso do site e dos serviços da Delta7 Tecnologia."
       />
-      <Navigation />
-      <section className="pt-24 pb-10 bg-gradient-to-br from-slate-900 via-blue-900 to-slate-900 text-white">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h1 className="text-4xl font-bold mb-3">Termos de Uso</h1>
-          <p className="text-blue-100">Última atualização: {new Date().toLocaleDateString('pt-BR')}</p>
-        </div>
-      </section>
-      <Breadcrumbs items={[{ label: 'Termos de Uso' }]} />
-      <article className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 prose prose-slate">
+      <PageHero
+        compact
+        crumbs={[{ label: 'Termos de Uso' }]}
+        title="Termos de Uso"
+        lead={<>Última atualização: {new Date().toLocaleDateString('pt-BR')}</>}
+      />
+      <section className="border-t border-d7-line bg-d7-bg2 py-12 sm:py-16">
+        <Container>
+      <article className="d7-legal mx-auto max-w-3xl">
         <h2>1. Aceitação</h2>
         <p>Ao acessar o site da <strong>Delta7 Tecnologia</strong> (delta7tecnologia.com.br) você concorda
         com estes Termos de Uso. Caso não concorde, por favor não utilize o site.</p>
@@ -55,9 +51,9 @@ const TermosUso = () => (
         <p>E-mail: <a href="mailto:contato@delta7tecnologia.com.br">contato@delta7tecnologia.com.br</a><br/>
         WhatsApp: (91) 98237-0332</p>
       </article>
-      <Footer />
-    </div>
-  </PageTransition>
+        </Container>
+      </section>
+    </PublicPage>
 );
 
 export default TermosUso;
