@@ -1,3 +1,4 @@
+import CnpjInput from '@/components/CnpjInput';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertTriangle, ArrowLeft, Camera, CheckCircle2, ChevronLeft, ChevronRight, Circle, Eye, FileDown, Link2, Loader2,
@@ -171,6 +172,10 @@ export default function EditorLaudo({ linha: linhaInicial, tipo, eu, onVoltar }:
     <div className="grid gap-5">
       <Secao titulo="Cliente e técnico">
         <div className="grid gap-4 sm:grid-cols-2">
+          <Campo id="ld-cnpj" rotulo="CNPJ / CPF">
+            <CnpjInput id="ld-cnpj" disabled={!podeConteudo} value={L.companyDocument || ''} onChange={(e) => set({ companyDocument: e.target.value })}
+              onEmpresa={(c) => set({ companyName: c.empresa, contato: c.telefone || L.contato })} />
+          </Campo>
           <Campo id="ld-empresa" rotulo="Cliente / empresa">
             <Input id="ld-empresa" list="ld-empresas" value={L.companyName} onChange={(e) => set({ companyName: e.target.value })} placeholder="Nome do cliente" />
             <datalist id="ld-empresas">{empresas.map((e) => <option key={e} value={e} />)}</datalist>

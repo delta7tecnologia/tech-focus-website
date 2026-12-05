@@ -1,3 +1,4 @@
+import CnpjInput from '@/components/CnpjInput';
 import React, { useEffect, useMemo, useState } from 'react';
 import { ArrowLeft, Download, Loader2, MessageCircle, Save } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
@@ -193,13 +194,15 @@ export default function EditorProposta({ tipo, proposta, pedido, onVoltar }: Pro
                 {CAMPOS.map((c) => (
                   <label key={c.k} className={c.col ? 'sm:col-span-2' : ''}>
                     <span className="mb-1.5 block text-sm font-semibold text-foreground">{c.l}</span>
-                    <Input
+                    {c.k === 'cnpj' ? <CnpjInput id="cli-cnpj" value={cliente.cnpj} placeholder={c.ph}
+                      onChange={(e) => setCliente((x) => ({ ...x, cnpj: e.target.value }))}
+                      onEmpresa={(dados) => setCliente((x) => ({ ...x, empresa: dados.empresa, cidade: dados.cidade || x.cidade, email: dados.email || x.email, whatsapp: dados.telefone || x.whatsapp }))} /> : <Input
                       id={`cli-${c.k}`}
                       type={c.tipo || 'text'}
                       value={cliente[c.k]}
                       placeholder={c.ph}
                       onChange={(e) => setCliente((x) => ({ ...x, [c.k]: e.target.value }))}
-                    />
+                    />}
                   </label>
                 ))}
               </div>

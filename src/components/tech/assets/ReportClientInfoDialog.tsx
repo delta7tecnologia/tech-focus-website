@@ -1,3 +1,4 @@
+import CnpjInput from '@/components/CnpjInput';
 import { useEffect, useState } from 'react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
@@ -206,7 +207,8 @@ const ReportClientInfoDialog = ({ open, onOpenChange, defaultCompany, onConfirm 
               </div>
               <div>
                 <Label htmlFor="rc-doc">CNPJ / CPF</Label>
-                <Input
+                <CnpjInput
+                  onEmpresa={(c) => { setInfo((s) => ({ ...s, company_name: c.empresa, address: c.endereco || s.address })); setSource('manual'); }}
                   id="rc-doc"
                   value={info.document}
                   onChange={(e) => setInfo((s) => ({ ...s, document: e.target.value }))}

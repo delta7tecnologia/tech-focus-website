@@ -1,3 +1,4 @@
+import CnpjInput from '@/components/CnpjInput';
 import React, { useEffect, useMemo, useState } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import { ArrowDown, CheckCircle2, Loader2, MessageCircle, Send, ShieldCheck } from 'lucide-react';
@@ -275,7 +276,7 @@ function Simulador({ rota }: { rota: Rota }) {
                     <input id="o-email" className={campo} value={dados.email} onChange={mudar('email')} type="email" autoComplete="email" maxLength={160} aria-invalid={!!erros.email} />
                   </Entrada>
                   <Entrada id="cnpj" rotulo="CNPJ">
-                    <input id="o-cnpj" className={campo} value={dados.cnpj} onChange={mudar('cnpj')} inputMode="numeric" placeholder="00.000.000/0000-00" maxLength={30} />
+                    <div className="dark text-foreground"><CnpjInput onEmpresa={(c) => setDados((d) => ({ ...d, empresa: c.empresa, cidade: c.cidade || d.cidade, email: c.email || d.email, whatsapp: c.telefone || d.whatsapp }))} id="o-cnpj" className={campo} value={dados.cnpj} onChange={mudar('cnpj')} inputMode="numeric" placeholder="00.000.000/0000-00" maxLength={30} /></div>
                   </Entrada>
                   <Entrada id="cidade" rotulo="Cidade">
                     <input id="o-cidade" className={campo} value={dados.cidade} onChange={mudar('cidade')} autoComplete="address-level2" placeholder="Paragominas-PA" maxLength={120} />

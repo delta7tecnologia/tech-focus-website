@@ -1,3 +1,4 @@
+import CnpjInput from '@/components/CnpjInput';
 import React, { useEffect, useState } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
@@ -248,7 +249,7 @@ const ItSupportProposalForm: React.FC<Props> = ({ proposal, onClose }) => {
             </div>
             <div>
               <Label>CNPJ / CPF</Label>
-              <Input
+              <CnpjInput onEmpresa={(c) => { setClientName(c.empresa); if (c.email) setClientEmail(c.email); if (c.endereco) setClientAddress(c.endereco); }}
                 value={clientDocument}
                 onChange={(e) => setClientDocument(e.target.value)}
                 placeholder="00.000.000/0001-00"

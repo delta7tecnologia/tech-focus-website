@@ -1,5 +1,9 @@
 # Roadmap
 
+## Consulta de CNPJ
+- [x] Integrar busca automática aos quatro simuladores, propostas atuais e históricas, laudos e relatório de patrimônio
+- [x] Testar consulta real, preenchimento, falhas e cancelamento de respostas antigas
+
 - [x] Adicionar conteúdo editável por proposta no banco
 - [x] Criar estrutura padrão e editor reutilizável
 - [x] Integrar editor ao formulário e PDF de Backup

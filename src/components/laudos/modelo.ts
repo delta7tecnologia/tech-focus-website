@@ -55,6 +55,7 @@ export interface Revisao { em: string; por: string; motivo?: string }
 export interface Laudo {
   tipo: TipoLaudo;
   companyName: string;
+  companyDocument?: string;
   technicianName: string;
   // Atendimento
   equipment: string;
@@ -95,7 +96,7 @@ export const recVazia = (): Recomendacao => ({ texto: '', responsavel: '', prazo
 
 export function laudoVazio(tipo: TipoLaudo, tecnico = ''): Laudo {
   return {
-    tipo, companyName: '', technicianName: tecnico,
+    tipo, companyName: '', companyDocument: '', technicianName: tecnico,
     equipment: '', estadoAtend: '', lacre: '', acessorios: '', testes: '', causaRaiz: '', pecas: '', recomendacoesTexto: '', statusFinal: '',
     patrimonio: '', marca: '', modelo: '', tipoEquip: '', setor: '', unidade: '', usuario: '', contato: '', dataAquisicao: '', garantia: '',
     finalidades: [], finalidadeOutro: '',
@@ -151,6 +152,7 @@ export function deLinha(r: LinhaLaudo): Laudo {
   const ass = { ...(conc.assinaturas || {}), ...(fd.signatures || {}) };
   const base = laudoVazio(tipo);
   const comum = {
+    companyDocument: s(fd.companyDocument),
     companyName: r.company_name && r.company_name !== 'Rascunho' ? r.company_name : s(fd.companyName),
     technicianName: r.technician_name && r.technician_name !== 'Não informado' ? r.technician_name : s(fd.technicianName),
     assinaturaTecnico: primeiro(fd.assinaturaTecnico, ass.assinaturaTecnico),
@@ -221,6 +223,7 @@ export function formData(l: Laudo, extras: Record<string, any> = {}) {
   if (l.tipo === 'atendimento') {
     return {
       ...extras,
+      companyDocument: l.companyDocument || '',
       companyName: l.companyName, equipment: l.equipment, technicianName: l.technicianName,
       estado: l.estadoAtend, lacre: l.lacre, acessorios: l.acessorios, testes: l.testes, causaRaiz: l.causaRaiz,
       pecas: l.pecas, recomendacoes: l.recomendacoesTexto, statusFinal: l.statusFinal,
@@ -229,6 +232,7 @@ export function formData(l: Laudo, extras: Record<string, any> = {}) {
   }
   return {
     ...extras,
+    companyDocument: l.companyDocument || '',
     patrimonio: l.patrimonio, marca: l.marca, modelo: l.modelo, tipo: l.tipoEquip, setor: l.setor, unidade: l.unidade,
     usuario: l.usuario, contato: l.contato, dataAquisicao: l.dataAquisicao, garantia: l.garantia,
     finalidades: l.finalidades, finalidadeOutro: l.finalidadeOutro, companyName: l.companyName, technicianName: l.technicianName,

@@ -1,3 +1,4 @@
+import CnpjInput from '@/components/CnpjInput';
 // src/components/proposals/VmProposalForm.tsx
 import React, { useEffect, useState, useMemo } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
@@ -257,7 +258,7 @@ const VmProposalForm: React.FC<Props> = ({ proposal, onClose }) => {
             </div>
             <div>
               <Label>CNPJ / CPF</Label>
-              <Input value={clientDocument} onChange={(e) => setClientDocument(e.target.value)} placeholder="00.000.000/0000-00" />
+              <CnpjInput onEmpresa={(c) => { setClientName(c.empresa); if (c.email) setClientEmail(c.email); }} value={clientDocument} onChange={(e) => setClientDocument(e.target.value)} placeholder="00.000.000/0000-00" />
               {clientDocument && docValidation.valid && (
                 <p className="text-xs text-emerald-400 mt-1">{docValidation.type.toUpperCase()} valido</p>
               )}

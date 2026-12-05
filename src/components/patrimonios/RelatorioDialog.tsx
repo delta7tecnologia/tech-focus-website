@@ -1,3 +1,4 @@
+import CnpjInput from '@/components/CnpjInput';
 import React, { useEffect, useMemo, useState } from 'react';
 import { FileDown, Loader2 } from 'lucide-react';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
@@ -80,7 +81,7 @@ export default function RelatorioDialog({
             </select>
           </label>
           <div className="grid gap-3 sm:grid-cols-2">
-            <label className="text-sm font-semibold text-foreground" htmlFor="rel-doc">CNPJ/CPF<Input id="rel-doc" className="mt-1.5" value={doc} onChange={(e) => setDoc(e.target.value)} placeholder="Opcional" /></label>
+            <label className="text-sm font-semibold text-foreground" htmlFor="rel-doc">CNPJ/CPF<CnpjInput onEmpresa={(c) => { setEndereco(c.endereco); }} id="rel-doc" className="mt-1.5" value={doc} onChange={(e) => setDoc(e.target.value)} placeholder="Opcional" /></label>
             <label className="text-sm font-semibold text-foreground" htmlFor="rel-contato">Contato<Input id="rel-contato" className="mt-1.5" value={contato} onChange={(e) => setContato(e.target.value)} placeholder="Opcional" /></label>
           </div>
           <label className="text-sm font-semibold text-foreground" htmlFor="rel-end">Endereço<Input id="rel-end" className="mt-1.5" value={endereco} onChange={(e) => setEndereco(e.target.value)} placeholder="Opcional" /></label>
