@@ -148,6 +148,10 @@ export function usePedidosSite(ativo: boolean) {
     queryKey: ['pedidos-site'],
     enabled: ativo,
     retry: false,
+    // Confere sozinho a cada minuto (e ao voltar para a aba) para avisar pedidos novos.
+    refetchInterval: 60_000,
+    refetchIntervalInBackground: true,
+    refetchOnWindowFocus: true,
     queryFn: async (): Promise<PedidosResposta> => {
       const [internos, externos] = await Promise.all([
         db.from('pedidos_site').select('*').order('created_at', { ascending: false }).limit(300),
