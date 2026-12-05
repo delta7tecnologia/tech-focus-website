@@ -67,6 +67,8 @@ export type Database = {
       }
       assets: {
         Row: {
+          arquivado_em: string | null
+          arquivado_por: string | null
           company_name: string
           created_at: string
           created_by: string
@@ -83,6 +85,8 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          arquivado_em?: string | null
+          arquivado_por?: string | null
           company_name: string
           created_at?: string
           created_by: string
@@ -98,6 +102,8 @@ export type Database = {
           windows_license?: string | null
         }
         Update: {
+          arquivado_em?: string | null
+          arquivado_por?: string | null
           company_name?: string
           created_at?: string
           created_by?: string
@@ -564,6 +570,104 @@ export type Database = {
           total?: number
           updated_at?: string
           user_id?: string | null
+        }
+        Relationships: []
+      }
+      patrimonio_lixeira: {
+        Row: {
+          asset_id: string | null
+          dados: NonNullable<Json>
+          descricao: string | null
+          id: string
+          ref_id: string
+          removido_em: string
+          removido_por: string | null
+          restaurado_em: string | null
+          tipo: string
+        }
+        ComputedFields: never
+        Insert: {
+          asset_id?: string | null
+          dados: NonNullable<Json>
+          descricao?: string | null
+          id?: string
+          ref_id: string
+          removido_em?: string
+          removido_por?: string | null
+          restaurado_em?: string | null
+          tipo: string
+        }
+        Update: {
+          asset_id?: string | null
+          dados?: NonNullable<Json>
+          descricao?: string | null
+          id?: string
+          ref_id?: string
+          removido_em?: string
+          removido_por?: string | null
+          restaurado_em?: string | null
+          tipo?: string
+        }
+        Relationships: []
+      }
+      pedidos_site: {
+        Row: {
+          cidade: string | null
+          cnpj: string | null
+          config: NonNullable<Json>
+          created_at: string
+          email: string | null
+          empresa: string
+          id: string
+          mensal: number
+          nome: string
+          numero: string
+          obs: string | null
+          resumo: NonNullable<Json>
+          setup: number
+          status: string
+          tipo: string
+          updated_at: string
+          whatsapp: string
+        }
+        ComputedFields: never
+        Insert: {
+          cidade?: string | null
+          cnpj?: string | null
+          config?: NonNullable<Json>
+          created_at?: string
+          email?: string | null
+          empresa: string
+          id?: string
+          mensal?: number
+          nome: string
+          numero: string
+          obs?: string | null
+          resumo?: NonNullable<Json>
+          setup?: number
+          status?: string
+          tipo: string
+          updated_at?: string
+          whatsapp: string
+        }
+        Update: {
+          cidade?: string | null
+          cnpj?: string | null
+          config?: NonNullable<Json>
+          created_at?: string
+          email?: string | null
+          empresa?: string
+          id?: string
+          mensal?: number
+          nome?: string
+          numero?: string
+          obs?: string | null
+          resumo?: NonNullable<Json>
+          setup?: number
+          status?: string
+          tipo?: string
+          updated_at?: string
+          whatsapp?: string
         }
         Relationships: []
       }
@@ -1630,6 +1734,10 @@ export type Database = {
       }
     }
     Functions: {
+      catalogo_servidores_publico: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
       get_commercial_proposal_by_hash: {
         Args: { p_hash: string }
         Returns: {

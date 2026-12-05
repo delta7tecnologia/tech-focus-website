@@ -7,8 +7,8 @@ import { Loader2, ShieldCheck, ShieldAlert, Download, FileSignature, CheckCircle
 import { useState } from 'react';
 import { useToast } from '@/hooks/use-toast';
 import delta7Logo from '@/assets/delta7-logo.png';
-import { generateAdvancedReportPdf, type AdvancedReportData } from '@/utils/reportPdfAdvanced';
-import { generateReportPdf, type ReportData } from '@/utils/reportPdf';
+import { pdfDaLinha } from '@/components/laudos/api';
+import { nomeArquivoLaudo } from '@/components/laudos/pdf';
 import { useSEO } from '@/hooks/useSEO';
 
 const formatDateTime = (iso?: string | null) =>
@@ -45,83 +45,9 @@ const ValidateReport = () => {
     if (!report) return;
     setDownloading(true);
     try {
-      const fd: any = report.form_data || {};
-      // Heurística: laudos avançados têm campos como "patrimonio", "hardware", "parecer"
-      const isAdvanced = !!(fd.patrimonio || fd.hardware || fd.parecer);
-
-      if (isAdvanced) {
-        const advData: AdvancedReportData = {
-          reportNumber: report.report_number,
-          generatedAt: report.generated_at,
-          technicianName: report.technician_name,
-          patrimonio: fd.patrimonio || '',
-          marca: fd.marca || '',
-          modelo: fd.modelo || '',
-          tipo: fd.tipo || '',
-          setor: fd.setor || '',
-          unidade: fd.unidade || '',
-          usuario: fd.usuario || '',
-          contato: fd.contato || '',
-          dataAquisicao: fd.dataAquisicao || '',
-          garantia: fd.garantia || '',
-          finalidades: fd.finalidades || [],
-          finalidadeOutro: fd.finalidadeOutro || '',
-          hardware: fd.hardware || [],
-          software: fd.software || {
-            so: { descricao: '', situacao: '', obs: '' },
-            office: { descricao: '', situacao: '', obs: '' },
-            antivirus: { descricao: '', situacao: '', obs: '' },
-            especifico: { descricao: '', situacao: '', obs: '' },
-            drivers: { descricao: '', situacao: '', obs: '' },
-          },
-          problemas: fd.problemas || [],
-          estado: fd.estado || { conservacao: '', desempenho: '', seguranca: '', conectividade: '' },
-          parecer: fd.parecer || '',
-          parecerTexto: fd.parecerTexto || '',
-          recomendacoes: fd.recomendacoes || [],
-          photos: (report.photos as any) || [],
-          observacoesFinais: fd.observacoesFinais || '',
-          assinaturaTecnico: fd.signatures?.assinaturaTecnico || fd.assinaturaTecnico || '',
-          assinaturaGestor: fd.signatures?.assinaturaGestor || fd.assinaturaGestor || '',
-          assinaturaUsuario: fd.signatures?.assinaturaUsuario || fd.assinaturaUsuario || '',
-          gestorNome: fd.signatures?.gestorNome || fd.gestorNome || '',
-          gestorCargo: fd.signatures?.gestorCargo || fd.gestorCargo || '',
-          usuarioNome: fd.signatures?.usuarioNome || fd.usuarioNome || '',
-          usuarioMatricula: fd.signatures?.usuarioMatricula || fd.usuarioMatricula || '',
-          integrityHash: report.integrity_hash,
-        };
-        const pdf = await generateAdvancedReportPdf(advData);
-        pdf.save(`${report.report_number}.pdf`);
-      } else {
-        const triagem: any = report.triagem || {};
-        const diag: any = report.diagnostico || {};
-        const conc: any = report.conclusao || {};
-        const data: ReportData = {
-          reportNumber: report.report_number,
-          technicianName: report.technician_name,
-          companyName: report.company_name,
-          equipment: report.equipment,
-          generatedAt: report.generated_at,
-          triagem: {
-            estado: triagem.estado || '',
-            lacre: triagem.lacre || '',
-            acessorios: triagem.acessorios || '',
-          },
-          diagnostico: {
-            testes: diag.testes || '',
-            causaRaiz: diag.causaRaiz || '',
-            pecas: diag.pecas || '',
-          },
-          conclusao: {
-            recomendacoes: conc.recomendacoes || '',
-            statusFinal: report.status_final,
-          },
-          photos: (report.photos as any) || [],
-          integrityHash: report.integrity_hash,
-        };
-        const pdf = await generateReportPdf(data);
-        pdf.save(`${report.report_number}.pdf`);
-      }
+      // PDF no padrão novo, montado a partir dos dados gravados (mesmo hash e QR do laudo emitido).
+      const doc = await pdfDaLinha(report as any);
+      doc.save(nomeArquivoLaudo(report.report_number, report.company_name));
       toast({ title: 'Download iniciado', description: 'O PDF original foi regerado.' });
     } catch (e: any) {
       toast({ title: 'Erro ao gerar PDF', description: e.message, variant: 'destructive' });

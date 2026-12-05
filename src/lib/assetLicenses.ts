@@ -29,34 +29,30 @@ export const licensesToDrafts = (licenses: AssetLicense[]): LicenseDraft[] =>
   }));
 
 /**
- * Sincroniza licenças de um asset: deleta todas e reinsere.
- * Simples e seguro para um cadastro com poucas linhas por máquina.
+ * Sincroniza licenças de um asset sem apagar em bloco: relê o banco, insere as novas,
+ * atualiza as alteradas e remove só as que o usuário tirou da lista.
  */
 export const syncAssetLicenses = async (
   assetId: string,
   drafts: LicenseDraft[],
   userId: string
 ): Promise<void> => {
-  const { error: delErr } = await supabase
-    .from('asset_licenses')
-    .delete()
-    .eq('asset_id', assetId);
-  if (delErr) throw delErr;
-
-  const valid = drafts.filter((d) => d.category && d.product.trim());
-  if (valid.length === 0) return;
-
-  const payload = valid.map((d) => ({
-    asset_id: assetId,
-    category: d.category,
-    product: d.product.trim(),
-    edition: d.edition.trim() || null,
-    license_key: d.license_key.trim() || null,
-    activation_date: d.activation_date || null,
-    notes: d.notes.trim() || null,
-    created_by: userId,
-  }));
-
-  const { error: insErr } = await supabase.from('asset_licenses').insert(payload);
-  if (insErr) throw insErr;
+  const { diferencas, validarLicencas } = await import('@/components/patrimonios/licencas');
+  const erros = validarLicencas(drafts);
+  if (erros.length) throw new Error(erros.join(' '));
+  const { data: atuais, error } = await supabase.from('asset_licenses').select('*').eq('asset_id', assetId);
+  if (error) throw error;
+  const d = diferencas(assetId, (atuais || []) as AssetLicense[], drafts);
+  if (d.inserir.length) {
+    const { error: e } = await supabase.from('asset_licenses').insert(d.inserir.map((l) => ({ ...l, created_by: userId })));
+    if (e) throw e;
+  }
+  for (const u of d.atualizar) {
+    const { error: e } = await supabase.from('asset_licenses').update(u.dados).eq('id', u.id);
+    if (e) throw e;
+  }
+  if (d.remover.length) {
+    const { error: e } = await supabase.from('asset_licenses').delete().in('id', d.remover);
+    if (e) throw e;
+  }
 };

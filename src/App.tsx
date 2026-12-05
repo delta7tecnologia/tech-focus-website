@@ -37,7 +37,8 @@ import AdminClients from "./pages/admin/AdminClients";
 import AdminLinks from "./pages/admin/AdminLinks";
 import AdminTechnicians from "./pages/admin/AdminTechnicians";
 import AdminFaq from "./pages/admin/AdminFaq";
-import AdminAssets from "./pages/admin/AdminAssets";
+import PatrimoniosModulo from "./components/patrimonios/PatrimoniosModulo";
+import Orcamento from "./pages/Orcamento";
 import AdminFiles from "./pages/admin/AdminFiles";
 import AdminReports from "./pages/admin/AdminReports";
 import PropostasModulo from "./components/propostas/PropostasModulo";
@@ -82,6 +83,8 @@ const App = () => (
             <Route path="/validar-laudo/:hash" element={<ValidateReport />} />
             <Route path="/validar-proposta/:hash" element={<ValidateProposal />} />
             <Route path="/propostas/vm" element={<PropostaVm />} />
+            <Route path="/orcamento" element={<Navigate to="/orcamento/backup" replace />} />
+            <Route path="/orcamento/:tipo" element={<Orcamento />} />
             <Route path="/propostas/locacao/catalogo" element={<Navigate to="/admin/catalogo-servidores" replace />} />
             
             {/* Admin Routes */}
@@ -95,7 +98,7 @@ const App = () => (
               <Route path="links" element={<AdminLinks />} />
               <Route path="tecnicos" element={<AdminTechnicians />} />
               <Route path="faq" element={<AdminFaq />} />
-              <Route path="patrimonios" element={<AdminAssets />} />
+              <Route path="patrimonios" element={<PatrimoniosModulo />} />
               <Route path="arquivos" element={<AdminFiles />} />
               <Route path="laudos" element={<AdminReports />} />
               <Route path="propostas" element={<PropostasModulo key="backup" tipo="backup" />} />

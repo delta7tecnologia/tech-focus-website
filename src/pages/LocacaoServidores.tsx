@@ -1,12 +1,12 @@
 import React from 'react';
 import {
-  MessageCircle, Cpu, ShieldCheck, Wrench, HardDrive, Network, Activity, Layers, Database, Boxes, FolderTree, ShoppingCart,
+  Calculator, MessageCircle, Cpu, ShieldCheck, Wrench, HardDrive, Network, Activity, Layers, Database, Boxes, FolderTree, ShoppingCart,
 } from 'lucide-react';
 import SEOHead from '@/components/SEOHead';
 import dellLogo from '@/assets/dell-expert-network.png';
 import { Btn, CheckList, DiagnosticoCta, PageHero, PublicPage, Reveal, Section, SectionHead } from '@/components/site/ui';
 import { FeatureGrid, FeatureCard } from '@/components/site/cards';
-import { wa } from '@/components/site/constants';
+import { LINKS, wa } from '@/components/site/constants';
 
 const WHATS = wa('Olá! Tenho interesse na Locação de Servidores Dell da Delta7.');
 
@@ -23,7 +23,8 @@ const LocacaoServidores = () => (
       lead={<>Servidores Dell PowerEdge configurados e gerenciados pela Delta7. <b>Sem investimento inicial</b>, com garantia oficial Dell, peças e suporte inclusos.</>}
       actions={
         <>
-          <Btn href={WHATS}><MessageCircle /> Quero alugar um servidor</Btn>
+          <Btn to={LINKS.orcamentoServidores}><Calculator /> Simular locação</Btn>
+          <Btn variant="line" href={WHATS}><MessageCircle /> Quero alugar um servidor</Btn>
           <Btn variant="line" href="#comprar" external={false}>Prefiro comprar</Btn>
         </>
       }
@@ -84,7 +85,7 @@ const LocacaoServidores = () => (
               'Opção de hospedar no datacenter Delta7',
             ]}
           />
-          <Btn href={WHATS}><MessageCircle /> Montar minha configuração</Btn>
+          <Btn to={LINKS.orcamentoServidores}><Calculator /> Montar minha configuração</Btn>
         </Reveal>
         <div id="comprar" className="scroll-mt-24">
           <FeatureCard

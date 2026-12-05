@@ -8,9 +8,11 @@ Disallow: /admin/
 Disallow: /area-tecnica
 Disallow: /reset-password
 Disallow: /assinar/
+Disallow: /assinar-os/
 Disallow: /assinar-proposta/
 Disallow: /assinar-suporte/
 Disallow: /validar-laudo/
+Disallow: /validar-os/
 Disallow: /validar-proposta/
 Disallow: /validar-suporte/
 
@@ -21,9 +23,11 @@ Disallow: /admin/
 Disallow: /area-tecnica
 Disallow: /reset-password
 Disallow: /assinar/
+Disallow: /assinar-os/
 Disallow: /assinar-proposta/
 Disallow: /assinar-suporte/
 Disallow: /validar-laudo/
+Disallow: /validar-os/
 Disallow: /validar-proposta/
 Disallow: /validar-suporte/
 
@@ -34,6 +38,7 @@ Disallow: /admin/
 Disallow: /area-tecnica
 Disallow: /reset-password
 Disallow: /assinar/
+Disallow: /assinar-os/
 Disallow: /assinar-proposta/
 Disallow: /assinar-suporte/
 

@@ -36,7 +36,7 @@ export const CarrosChefe = ({ id = 'nuvem' }: { id?: string }) => (
           ideal={<><b>Portal do cliente:</b> acompanhe seus backups online em <a href={LINKS.backup} target="_blank" rel="noopener noreferrer" className="text-d7-orange-t underline">backup.delta7tecnologia.com.br</a></>}
           actions={
             <>
-              <Btn href={LINKS.orcamentoBackup} external={false}><Calculator /> Simular orçamento</Btn>
+              <Btn to={LINKS.orcamentoBackup}><Calculator /> Simular orçamento</Btn>
               <Btn variant="line" to="/backup-nuvem">Conhecer o backup</Btn>
             </>
           }
@@ -62,7 +62,7 @@ export const CarrosChefe = ({ id = 'nuvem' }: { id?: string }) => (
           ideal={<><b>Ideal para:</b> ERP, sistemas de gestão, banco de dados, acesso remoto de filiais e fazendas.</>}
           actions={
             <>
-              <Btn variant="sky" href={LINKS.orcamentoVps} external={false}><Calculator /> Simular orçamento</Btn>
+              <Btn variant="sky" to={LINKS.orcamentoVps}><Calculator /> Simular orçamento</Btn>
               <Btn variant="line" href={wa('Olá! Quero colocar meu servidor na nuvem com a Delta7.')}>Quero meu servidor na nuvem</Btn>
             </>
           }
@@ -99,7 +99,8 @@ export const ServidoresDell = ({ alt = true }: { alt?: boolean }) => (
           ideal={<><b>Por que locar:</b> custo mensal previsível, sem compra de equipamento e com peças e suporte inclusos.</>}
           actions={
             <>
-              <Btn href={wa('Olá! Quero alugar um servidor Dell.')}><MessageCircle /> Quero alugar</Btn>
+              <Btn to={LINKS.orcamentoServidores}><Calculator /> Simular locação</Btn>
+              <Btn variant="line" href={wa('Olá! Quero alugar um servidor Dell.')}><MessageCircle /> Quero alugar</Btn>
               <Btn variant="line" to="/locacao-servidores">Como funciona a locação</Btn>
             </>
           }
@@ -174,7 +175,10 @@ export const PlanosSuporte = ({ alt = true, id = 'planos' }: { alt?: boolean; id
         </Reveal>
       ))}
     </div>
-    <p className="mt-7 text-center text-d7-muted">
+    <div className="mt-8 flex justify-center">
+      <Btn to={LINKS.orcamentoSuporte}><Calculator /> Simular o valor para minha empresa</Btn>
+    </div>
+    <p className="mt-5 text-center text-d7-muted">
       Mais de 10 equipamentos, servidores ou filiais?{' '}
       <a href={wa('Olá! Tenho mais de 10 equipamentos e quero uma proposta personalizada de suporte.')} target="_blank" rel="noopener noreferrer" className="font-semibold text-d7-orange-t">
         Peça uma proposta personalizada.

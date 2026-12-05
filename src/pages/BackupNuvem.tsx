@@ -23,7 +23,7 @@ const BackupNuvem = () => (
       lead={<>Se o servidor queimar, for roubado ou pegar <b>ransomware</b>, sua empresa volta a funcionar. Backup profissional, automático, criptografado e monitorado 24/7 pela equipe Delta7.</>}
       actions={
         <>
-          <Btn href={LINKS.orcamentoBackup} external={false}><Calculator /> Simular meu plano</Btn>
+          <Btn to={LINKS.orcamentoBackup}><Calculator /> Simular meu plano</Btn>
           <Btn variant="line" href={LINKS.backup}><ExternalLink /> Acessar Sistema</Btn>
         </>
       }
@@ -127,7 +127,7 @@ const BackupNuvem = () => (
         ))}
       </ol>
       <div className="mt-10 flex justify-center">
-        <Btn href={LINKS.orcamentoBackup} external={false}><Calculator /> Simular meu plano agora</Btn>
+        <Btn to={LINKS.orcamentoBackup}><Calculator /> Simular meu plano agora</Btn>
       </div>
     </Section>
 
