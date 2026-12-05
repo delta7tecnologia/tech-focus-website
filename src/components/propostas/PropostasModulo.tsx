@@ -1,4 +1,4 @@
-import React, { Suspense, lazy, useMemo, useState } from 'react';
+import React, { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Copy, Download, FilePlus, Inbox, Loader2, Pencil, RefreshCw, Search, Settings2, Trash2, History, FileText,
 } from 'lucide-react';
@@ -11,6 +11,7 @@ import { baixarPdf } from './pdf';
 import EditorProposta from './EditorProposta';
 import Precos from './Precos';
 import { Selo } from './ui';
+import { ContadorPedidos, pedidoNovo, usePedidosNovos } from './AvisoPedidos';
 
 // Telas antigas, mantidas como histórico (carregadas só quando abertas)
 const HISTORICO: Record<Tipo, React.LazyExoticComponent<React.ComponentType<any>>> = {
@@ -29,15 +30,24 @@ export default function PropostasModulo({ tipo }: { tipo: Tipo }) {
   const temPedidos = true;
   const { data: eu } = useEu();
   const [aba, setAba] = useState<Aba>('propostas');
+  const { porTipo, carregado } = usePedidosNovos();
+  const novos = porTipo[tipo];
+  // Se há pedido novo do site deste tipo, já abre direto na aba de pedidos.
+  const abriuSozinho = useRef(false);
+  useEffect(() => {
+    if (!carregado || abriuSozinho.current) return;
+    abriuSozinho.current = true;
+    if (novos > 0) setAba('pedidos');
+  }, [carregado, novos]);
   const [editor, setEditor] = useState<{ proposta?: PropostaRow | null; pedido?: PedidoSite | null } | null>(null);
 
   if (editor) {
     return <EditorProposta key={editor.proposta?.id ?? editor.pedido?.id ?? 'nova'} tipo={tipo} proposta={editor.proposta} pedido={editor.pedido} onVoltar={() => setEditor(null)} />;
   }
 
-  const abas: { v: Aba; l: string; icon: React.ElementType }[] = [
+  const abas: { v: Aba; l: string; icon: React.ElementType; n?: number }[] = [
     { v: 'propostas', l: 'Propostas', icon: FileText },
-    ...(temPedidos ? [{ v: 'pedidos' as Aba, l: 'Pedidos do site', icon: Inbox }] : []),
+    ...(temPedidos ? [{ v: 'pedidos' as Aba, l: 'Pedidos do site', icon: Inbox, n: novos }] : []),
     { v: 'historico', l: 'Histórico (modelo antigo)', icon: History },
     ...(eu?.admin ? [{ v: 'precos' as Aba, l: 'Preços', icon: Settings2 }] : []),
   ];
@@ -72,6 +82,7 @@ export default function PropostasModulo({ tipo }: { tipo: Tipo }) {
             )}
           >
             <a.icon className="h-4 w-4" /> {a.l}
+            <ContadorPedidos n={a.n ?? 0} />
           </button>
         ))}
       </div>
@@ -325,11 +336,21 @@ function Pedidos({ tipo, onCriar }: { tipo: Tipo; onCriar: (p: PedidoSite) => vo
         <div className="overflow-hidden rounded-2xl border border-border bg-card">
           <ul className="divide-y divide-border">
             {lista.map((p) => (
-              <li key={p.id} className="flex flex-wrap items-center gap-x-4 gap-y-3 px-4 py-3.5 sm:px-5">
+              <li
+                key={p.id}
+                className={cn(
+                  'flex flex-wrap items-center gap-x-4 gap-y-3 px-4 py-3.5 sm:px-5',
+                  pedidoNovo(p) && 'border-l-4 border-l-primary bg-primary/[0.07]',
+                )}
+              >
                 <div className="min-w-[200px] flex-1">
                   <span className="flex flex-wrap items-center gap-2">
                     <b className="text-d7-orange-t">{p.numero}</b>
-                    <Selo s={p.status}>{p.status}</Selo>
+                    {pedidoNovo(p) ? (
+                      <span className="rounded-full bg-red-500 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-white">novo · atender</span>
+                    ) : (
+                      <Selo s={p.status}>{p.status}</Selo>
+                    )}
                     {p.origem === 'externo' && <span className="rounded-full border border-border px-2 py-0.5 text-[11px] font-semibold text-muted-foreground">página antiga</span>}
                   </span>
                   <b className="block text-foreground">{p.empresa}</b>

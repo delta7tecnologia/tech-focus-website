@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import logoDark from '@/assets/site/logo-delta7-dell.png';
 import { Outlet, useNavigate, Link, useLocation } from 'react-router-dom';
 import {
@@ -26,6 +26,16 @@ import {
 } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
+import { AvisoPedidos, ContadorPedidos, usePedidosNovos } from '@/components/propostas/AvisoPedidos';
+import type { Tipo } from '@/components/propostas/modelo';
+
+const ROTA_DO_TIPO: Record<Tipo, string> = {
+  backup: '/admin/propostas',
+  suporte: '/admin/propostas-suporte',
+  vm: '/admin/propostas-vm',
+  servidor: '/admin/propostas-servidores',
+};
+const TIPO_DA_ROTA = Object.fromEntries(Object.entries(ROTA_DO_TIPO).map(([t, r]) => [r, t])) as Record<string, Tipo>;
 
 type MenuItem = { name: string; icon: any; path: string };
 type MenuSection = { label: string; items: MenuItem[] };
@@ -116,6 +126,11 @@ const AdminLayout = () => {
     setMobileOpen(false);
   }, [location.pathname]);
 
+  const abrirPedidos = useCallback((t: Tipo) => {
+    navigate(ROTA_DO_TIPO[t]);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, [navigate]);
+
   const handleLogout = async () => {
     await supabase.auth.signOut();
     toast({ title: 'Logout realizado', description: 'Você foi desconectado com sucesso.' });
@@ -196,6 +211,7 @@ const AdminLayout = () => {
                     >
                       <item.icon className="w-[18px] h-[18px] flex-shrink-0" />
                       {(!collapsed || mobileOpen) && <span className="font-medium truncate">{item.name}</span>}
+                      <ContadorMenu path={item.path} encolhido={collapsed && !mobileOpen} />
                     </Link>
                   );
                 })}
@@ -253,7 +269,8 @@ const AdminLayout = () => {
         </header>
 
         {/* Page Content */}
-        <div className="p-4 sm:p-6 lg:p-8 max-w-[1600px]">
+        <div className="p-4 sm:p-6 lg:p-8 max-w-[1600px] space-y-5">
+          <PedidosAdmin onAbrir={abrirPedidos} />
           <Outlet />
         </div>
       </main>
@@ -263,3 +280,16 @@ const AdminLayout = () => {
 
 export default AdminLayout;
 
+
+/** Banner de pedidos novos — fica no topo de todas as telas do admin. */
+function PedidosAdmin({ onAbrir }: { onAbrir: (t: Tipo) => void }) {
+  return <AvisoPedidos onAbrir={onAbrir} />;
+}
+
+/** Contador de pedidos novos ao lado do item do menu de propostas. */
+function ContadorMenu({ path, encolhido }: { path: string; encolhido: boolean }) {
+  const { porTipo } = usePedidosNovos();
+  const tipo = TIPO_DA_ROTA[path];
+  if (!tipo) return null;
+  return <ContadorPedidos n={porTipo[tipo]} className={encolhido ? 'absolute -right-1 -top-1' : 'ml-auto'} />;
+}

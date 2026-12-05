@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useCallback, useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/contexts/AuthContext';
@@ -13,6 +13,10 @@ import { Upload, Download, Trash2, FileText, LogOut, Search, Monitor, FileSignat
 import PatrimoniosModulo from '@/components/patrimonios/PatrimoniosModulo';
 import TechReports from './reports/TechReports';
 import PropostasModulo from '@/components/propostas/PropostasModulo';
+import { AvisoPedidos, ContadorPedidos, usePedidosNovos } from '@/components/propostas/AvisoPedidos';
+import type { Tipo } from '@/components/propostas/modelo';
+
+const ABA_DO_TIPO: Record<Tipo, string> = { backup: 'proposals', suporte: 'it-support', servidor: 'server-rental', vm: 'vm-proposals' };
 import UploadOrLinkInput, { detectExternalProvider, type SourceMode } from './UploadOrLinkInput';
 
 const ABA =
@@ -30,6 +34,12 @@ const TechFileManager = () => {
   const [sourceMode, setSourceMode] = useState<SourceMode>('upload');
   const [externalUrl, setExternalUrl] = useState('');
   const [searchTerm, setSearchTerm] = useState('');
+  const [abaAtual, setAbaAtual] = useState('files');
+  const { porTipo } = usePedidosNovos();
+  const abrirPedidos = useCallback((t: Tipo) => {
+    setAbaAtual(ABA_DO_TIPO[t]);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
 
   const { data: files, isLoading } = useQuery({
     queryKey: ['technical-files'],
@@ -175,7 +185,9 @@ const TechFileManager = () => {
         </div>
       </div>
 
-      <Tabs defaultValue="files" className="w-full">
+      <AvisoPedidos onAbrir={abrirPedidos} />
+
+      <Tabs value={abaAtual} onValueChange={setAbaAtual} className="w-full">
         <TabsList className="h-auto w-full flex-wrap justify-start gap-1 rounded-xl border border-border bg-card p-1.5">
           <TabsTrigger className={ABA} value="files">
             <FileText className="w-4 h-4" /> Arquivos
@@ -187,16 +199,16 @@ const TechFileManager = () => {
             <FileSignature className="w-4 h-4" /> Laudos
           </TabsTrigger>
           <TabsTrigger className={ABA} value="proposals">
-            <Briefcase className="w-4 h-4" /> Propostas Backup
+            <Briefcase className="w-4 h-4" /> Propostas Backup <ContadorPedidos n={porTipo.backup} />
           </TabsTrigger>
           <TabsTrigger className={ABA} value="it-support">
-            <Briefcase className="w-4 h-4" /> Propostas Suporte TI
+            <Briefcase className="w-4 h-4" /> Propostas Suporte TI <ContadorPedidos n={porTipo.suporte} />
           </TabsTrigger>
           <TabsTrigger className={ABA} value="server-rental">
-            <Server className="w-4 h-4" /> Locação de Servidores
+            <Server className="w-4 h-4" /> Locação de Servidores <ContadorPedidos n={porTipo.servidor} />
           </TabsTrigger>
           <TabsTrigger className={ABA} value="vm-proposals">
-            <HardDrive className="w-4 h-4" /> Propostas VMs
+            <HardDrive className="w-4 h-4" /> Propostas VMs <ContadorPedidos n={porTipo.vm} />
           </TabsTrigger>
         </TabsList>
 
