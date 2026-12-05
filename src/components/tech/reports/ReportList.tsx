@@ -15,9 +15,9 @@ import { downloadReportPdf, type ReportPhoto } from '@/utils/reportPdf';
 import { downloadAdvancedReportPdf } from '@/utils/reportPdfAdvanced';
 
 const statusColor = (s: string) =>
-  s === 'Resolvido' ? 'bg-green-100 text-green-700'
-  : s === 'Condenado' ? 'bg-red-100 text-red-700'
-  : 'bg-amber-100 text-amber-700';
+  s === 'Resolvido' ? 'bg-emerald-500/15 text-emerald-400'
+  : s === 'Condenado' ? 'bg-red-500/15 text-red-400'
+  : 'bg-amber-500/15 text-amber-400';
 
 interface Props {
   onEditDraft?: (draft: any) => void;
@@ -211,7 +211,7 @@ const ReportList: React.FC<Props> = ({ onEditDraft }) => {
   return (
     <div className="space-y-4">
       <div className="relative">
-        <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+        <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground/80" />
         <Input
           className="pl-10"
           placeholder="Buscar por número, cliente ou equipamento..."
@@ -221,12 +221,12 @@ const ReportList: React.FC<Props> = ({ onEditDraft }) => {
       </div>
 
       {isLoading ? (
-        <div className="text-center py-12 text-gray-500">Carregando...</div>
+        <div className="text-center py-12 text-muted-foreground">Carregando...</div>
       ) : filtered.length === 0 ? (
         <Card>
           <CardContent className="py-12 text-center">
-            <FileText className="w-12 h-12 text-gray-300 mx-auto mb-4" />
-            <p className="text-gray-500">Nenhum laudo encontrado.</p>
+            <FileText className="w-12 h-12 text-muted-foreground/60 mx-auto mb-4" />
+            <p className="text-muted-foreground">Nenhum laudo encontrado.</p>
           </CardContent>
         </Card>
       ) : (
@@ -236,29 +236,29 @@ const ReportList: React.FC<Props> = ({ onEditDraft }) => {
               <CardContent className="p-4 flex flex-col sm:flex-row sm:items-center gap-3">
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2 flex-wrap">
-                    <span className="font-mono text-sm font-bold text-blue-900">{r.report_number}</span>
-                    <span className={`text-xs px-2 py-0.5 rounded inline-flex items-center gap-1 ${r.report_type === 'equipamento' ? 'bg-blue-100 text-blue-700' : 'bg-gray-100 text-gray-700'}`}>
+                    <span className="font-mono text-sm font-bold text-d7-orange-t">{r.report_number}</span>
+                    <span className={`text-xs px-2 py-0.5 rounded inline-flex items-center gap-1 ${r.report_type === 'equipamento' ? 'bg-primary/15 text-d7-orange-t' : 'bg-muted text-d7-soft'}`}>
                       {r.report_type === 'equipamento'
                         ? <><Monitor className="w-3 h-3" /> Equipamento</>
                         : <><FileText className="w-3 h-3" /> Atendimento</>}
                     </span>
                     {r.is_draft ? (
-                      <span className="text-xs px-2 py-0.5 rounded bg-yellow-100 text-yellow-800 font-semibold">RASCUNHO</span>
+                      <span className="text-xs px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 font-semibold">RASCUNHO</span>
                     ) : (
                       <span className={`text-xs px-2 py-0.5 rounded ${statusColor(r.status_final)}`}>
                         {r.status_final}
                       </span>
                     )}
                   </div>
-                  <p className="font-semibold text-gray-900 truncate mt-1">{r.company_name}</p>
-                  <p className="text-sm text-gray-500 truncate">{r.equipment}</p>
-                  <p className="text-xs text-gray-400 mt-1">
+                  <p className="font-semibold text-foreground truncate mt-1">{r.company_name}</p>
+                  <p className="text-sm text-muted-foreground truncate">{r.equipment}</p>
+                  <p className="text-xs text-muted-foreground/80 mt-1">
                     {new Date(r.generated_at).toLocaleString('pt-BR')} · {r.technician_name}
                   </p>
                 </div>
                 <div className="flex gap-1 flex-shrink-0">
                   {onEditDraft && (r.created_by === user?.id || isAdmin || canEditReports) && (
-                    <Button size="sm" variant="outline" className="text-blue-900" onClick={() => onEditDraft(r)}>
+                    <Button size="sm" variant="outline" className="text-d7-orange-t" onClick={() => onEditDraft(r)}>
                       <Pencil className="w-4 h-4 mr-1" /> {r.is_draft ? 'Continuar' : 'Editar'}
                     </Button>
                   )}
@@ -278,7 +278,7 @@ const ReportList: React.FC<Props> = ({ onEditDraft }) => {
                     <Button
                       size="sm"
                       variant="ghost"
-                      className="text-red-600"
+                      className="text-red-400"
                       onClick={() => setDeleteId(r.id)}
                     >
                       <Trash2 className="w-4 h-4" />

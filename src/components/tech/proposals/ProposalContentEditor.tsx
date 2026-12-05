@@ -50,7 +50,7 @@ function ProposalContentEditor<T extends EditableProposalContent>({ value, onCha
   );
 
   return <div className="rounded-md border p-4">
-    <div className="flex items-center justify-between gap-3"><div><h4 className="font-semibold text-gray-900">Editar textos do documento</h4><p className="text-xs text-gray-500">As alterações valem somente para esta proposta.</p></div><Button type="button" size="sm" variant="outline" onClick={onReset}><RotateCcw className="mr-2 h-4 w-4" />Restaurar padrão</Button></div>
+    <div className="flex items-center justify-between gap-3"><div><h4 className="font-semibold text-foreground">Editar textos do documento</h4><p className="text-xs text-muted-foreground">As alterações valem somente para esta proposta.</p></div><Button type="button" size="sm" variant="outline" onClick={onReset}><RotateCcw className="mr-2 h-4 w-4" />Restaurar padrão</Button></div>
     <Accordion type="multiple" className="mt-3">
       <AccordionItem value="about"><AccordionTrigger>Sobre a Delta7 e indicadores</AccordionTrigger><AccordionContent className="space-y-3"><Textarea rows={7} value={value.about} onChange={(e) => set('about', e.target.value)} /><div className="grid gap-2 md:grid-cols-3">{value.kpis.map((item, index) => <div key={index} className="space-y-2"><Input aria-label={`Valor do indicador ${index + 1}`} value={item.value} onChange={(e) => updateKpi(index, 'value', e.target.value)} /><Input aria-label={`Nome do indicador ${index + 1}`} value={item.label} onChange={(e) => updateKpi(index, 'label', e.target.value)} /></div>)}</div></AccordionContent></AccordionItem>
       <AccordionItem value="benefits"><AccordionTrigger>Benefícios</AccordionTrigger><AccordionContent>{namedSection('benefits')}</AccordionContent></AccordionItem>

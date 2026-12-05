@@ -35,11 +35,11 @@ const TechReports: React.FC = () => {
     <div className="space-y-4">
       <div className="flex items-center justify-between">
         <div>
-          <h3 className="text-lg font-semibold text-gray-900">{current.t}</h3>
-          <p className="text-sm text-gray-500">{current.s}</p>
+          <h3 className="text-lg font-semibold text-foreground">{current.t}</h3>
+          <p className="text-sm text-muted-foreground">{current.s}</p>
         </div>
         {view === 'list' ? (
-          <Button onClick={() => { setDraft(null); setView('choose'); }} className="bg-blue-900 hover:bg-blue-800">
+          <Button onClick={() => { setDraft(null); setView('choose'); }} className="bg-primary hover:bg-d7-orange-d">
             + Novo Laudo
           </Button>
         ) : (
@@ -53,20 +53,20 @@ const TechReports: React.FC = () => {
 
       {view === 'choose' && (
         <div className="grid sm:grid-cols-2 gap-4">
-          <Card className="cursor-pointer hover:border-blue-900 transition-colors" onClick={() => setView('atendimento')}>
+          <Card className="cursor-pointer hover:border-primary transition-colors" onClick={() => setView('atendimento')}>
             <CardContent className="p-6 flex flex-col items-center text-center gap-3">
-              <FileText className="w-12 h-12 text-blue-900" />
-              <h4 className="font-semibold text-gray-900">Laudo de Atendimento</h4>
-              <p className="text-sm text-gray-500">
+              <FileText className="w-12 h-12 text-d7-orange-t" />
+              <h4 className="font-semibold text-foreground">Laudo de Atendimento</h4>
+              <p className="text-sm text-muted-foreground">
                 Modelo simples e rápido — triagem, diagnóstico e conclusão para chamados pontuais.
               </p>
             </CardContent>
           </Card>
-          <Card className="cursor-pointer hover:border-blue-900 transition-colors" onClick={() => setView('equipamento')}>
+          <Card className="cursor-pointer hover:border-primary transition-colors" onClick={() => setView('equipamento')}>
             <CardContent className="p-6 flex flex-col items-center text-center gap-3">
-              <Monitor className="w-12 h-12 text-blue-900" />
-              <h4 className="font-semibold text-gray-900">Laudo de Equipamento</h4>
-              <p className="text-sm text-gray-500">
+              <Monitor className="w-12 h-12 text-d7-orange-t" />
+              <h4 className="font-semibold text-foreground">Laudo de Equipamento</h4>
+              <p className="text-sm text-muted-foreground">
                 Modelo completo Delta7 — inspeção de hardware, software, parecer e assinaturas digitais.
               </p>
             </CardContent>

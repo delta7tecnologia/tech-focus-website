@@ -759,6 +759,7 @@ async function buildPdf(data: CommercialProposalPdfData): Promise<jsPDF> {
     ? buildHtmlMinimal({ ...data, qrCodeDataUrl, validationUrl })
     : buildHtml({ ...data, qrCodeDataUrl, validationUrl });
   const wrap = document.createElement('div');
+  wrap.className = 'pdf-light';
   wrap.style.position = 'fixed';
   wrap.style.left = '-10000px';
   wrap.style.top = '0';
@@ -866,6 +867,7 @@ export async function previewCommercialProposalPdf(data: CommercialProposalPdfDa
     ? buildHtmlMinimal({ ...data, qrCodeDataUrl, validationUrl })
     : buildHtml({ ...data, qrCodeDataUrl, validationUrl });
   const wrap = document.createElement('div');
+  wrap.className = 'pdf-light';
   wrap.style.position = 'fixed';
   wrap.style.left = '-10000px';
   wrap.style.top = '0';

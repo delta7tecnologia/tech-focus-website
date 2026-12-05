@@ -111,8 +111,8 @@ const AdminTestimonials = () => {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-2xl font-bold text-gray-900">Avaliações</h2>
-          <p className="text-gray-500">Gerencie os depoimentos de clientes</p>
+          <h2 className="text-2xl font-bold text-foreground">Avaliações</h2>
+          <p className="text-muted-foreground">Gerencie os depoimentos de clientes</p>
         </div>
         <Dialog open={isOpen} onOpenChange={setIsOpen}>
           <DialogTrigger asChild>
@@ -174,8 +174,8 @@ const AdminTestimonials = () => {
       ) : testimonials?.length === 0 ? (
         <Card>
           <CardContent className="py-12 text-center">
-            <Star className="w-12 h-12 text-gray-300 mx-auto mb-4" />
-            <p className="text-gray-500">Nenhuma avaliação cadastrada</p>
+            <Star className="w-12 h-12 text-muted-foreground/60 mx-auto mb-4" />
+            <p className="text-muted-foreground">Nenhuma avaliação cadastrada</p>
           </CardContent>
         </Card>
       ) : (
@@ -187,21 +187,21 @@ const AdminTestimonials = () => {
                   <div className="flex-1">
                     <div className="flex items-center gap-2 mb-2">
                       <span className="font-semibold">{item.client_name}</span>
-                      {item.company && <span className="text-gray-500">• {item.company}</span>}
-                      {!item.is_active && <span className="text-xs bg-gray-200 px-2 py-1 rounded">Inativo</span>}
+                      {item.company && <span className="text-muted-foreground">• {item.company}</span>}
+                      {!item.is_active && <span className="text-xs bg-muted px-2 py-1 rounded">Inativo</span>}
                     </div>
                     <div className="flex items-center gap-1 mb-2">
                       {[...Array(5)].map((_, i) => (
-                        <Star key={i} className={`w-4 h-4 ${i < item.rating ? 'text-yellow-400 fill-yellow-400' : 'text-gray-300'}`} />
+                        <Star key={i} className={`w-4 h-4 ${i < item.rating ? 'text-yellow-400 fill-yellow-400' : 'text-muted-foreground/60'}`} />
                       ))}
                     </div>
-                    <p className="text-gray-600 line-clamp-2">{item.content}</p>
+                    <p className="text-muted-foreground line-clamp-2">{item.content}</p>
                   </div>
                   <div className="flex gap-2 ml-4">
                     <Button variant="ghost" size="icon" onClick={() => handleEdit(item)}>
                       <Pencil className="w-4 h-4" />
                     </Button>
-                    <Button variant="ghost" size="icon" className="text-red-600" onClick={() => deleteMutation.mutate(item.id)}>
+                    <Button variant="ghost" size="icon" className="text-red-400" onClick={() => deleteMutation.mutate(item.id)}>
                       <Trash2 className="w-4 h-4" />
                     </Button>
                   </div>

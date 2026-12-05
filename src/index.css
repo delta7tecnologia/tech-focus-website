@@ -56,46 +56,48 @@ All colors MUST be HSL.
   }
 
   .dark {
-    --background: 220 20% 8%;
+    /* Tema Delta7 das áreas restritas (Admin e Área Técnica) */
+    --background: 220 49% 8%;
     --foreground: 210 40% 98%;
 
-    --card: 220 18% 12%;
+    --card: 221 38% 13%;
     --card-foreground: 210 40% 98%;
 
-    --popover: 220 18% 12%;
+    --popover: 219 43% 12%;
     --popover-foreground: 210 40% 98%;
 
-    --primary: 24 95% 53%;
+    --primary: 25 95% 53%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 220 18% 16%;
+    --secondary: 221 30% 20%;
     --secondary-foreground: 210 40% 98%;
 
-    --muted: 220 15% 18%;
-    --muted-foreground: 215 20.2% 65.1%;
+    --muted: 221 30% 18%;
+    --muted-foreground: 215 20% 68%;
 
-    --accent: 24 95% 53%;
-    --accent-foreground: 0 0% 100%;
+    --accent: 221 30% 21%;
+    --accent-foreground: 210 40% 98%;
 
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
 
-    --border: 220 15% 20%;
-    --input: 220 15% 20%;
-    --ring: 24 95% 53%;
-    --sidebar-background: 220 20% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 24 95% 53%;
+    --border: 221 30% 22%;
+    --input: 218 26% 27%;
+    --ring: 25 95% 53%;
+    --sidebar-background: 222 50% 6%;
+    --sidebar-foreground: 213 27% 84%;
+    --sidebar-primary: 25 95% 53%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 220 15% 16%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 220 15% 18%;
-    --sidebar-ring: 24 95% 53%;
+    --sidebar-accent: 221 30% 16%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 221 30% 18%;
+    --sidebar-ring: 25 95% 53%;
 
-    --success: 142 76% 36%;
+    --success: 152 69% 45%;
     --success-foreground: 0 0% 100%;
     --warning: 38 92% 50%;
     --warning-foreground: 0 0% 0%;
+    color-scheme: dark;
   }
 }
 
@@ -120,4 +122,56 @@ All colors MUST be HSL.
   .d7-legal ul { @apply mb-4 list-disc space-y-1.5 pl-6 marker:text-d7-orange-t; }
   .d7-legal a { @apply font-semibold text-d7-orange-t underline-offset-2 hover:underline; }
   .d7-legal strong { @apply text-white; }
+}
+
+/* PDFs montados em HTML (laudos, OS, propostas) continuam claros mesmo com o tema escuro ativo */
+.pdf-light {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+
+    --primary: 222.2 47.4% 11.2%;
+    --primary-foreground: 210 40% 98%;
+
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 222.2 84% 4.9%;
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  color: hsl(222.2 84% 4.9%);
+  background: #fff;
+  color-scheme: light;
 }

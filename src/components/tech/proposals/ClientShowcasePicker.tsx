@@ -47,10 +47,10 @@ const ClientShowcasePicker: React.FC<Props> = ({ selectedIds, onChange }) => {
     <div className="space-y-3">
       <div className="flex items-start justify-between gap-3 flex-wrap">
         <div>
-          <div className="flex items-center gap-2 text-blue-900 font-bold text-base">
+          <div className="flex items-center gap-2 text-d7-orange-t font-bold text-base">
             <Users className="w-4 h-4" /> Clientes em destaque
           </div>
-          <p className="text-xs text-gray-500 mt-0.5">
+          <p className="text-xs text-muted-foreground mt-0.5">
             Selecione clientes ativos do site para incluir uma seção de prova social no PDF da proposta.
           </p>
         </div>
@@ -65,9 +65,9 @@ const ClientShowcasePicker: React.FC<Props> = ({ selectedIds, onChange }) => {
       </div>
 
       {isLoading ? (
-        <div className="flex items-center gap-2 text-sm text-gray-500 py-4"><Loader2 className="w-4 h-4 animate-spin" /> Carregando clientes…</div>
+        <div className="flex items-center gap-2 text-sm text-muted-foreground py-4"><Loader2 className="w-4 h-4 animate-spin" /> Carregando clientes…</div>
       ) : clients.length === 0 ? (
-        <p className="text-sm text-gray-500 italic">Nenhum cliente ativo cadastrado.</p>
+        <p className="text-sm text-muted-foreground italic">Nenhum cliente ativo cadastrado.</p>
       ) : (
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2">
           {clients.map((c) => {
@@ -75,18 +75,18 @@ const ClientShowcasePicker: React.FC<Props> = ({ selectedIds, onChange }) => {
             return (
               <label
                 key={c.id}
-                className={`flex items-center gap-2 p-2 rounded-md border cursor-pointer transition-colors ${checked ? 'border-blue-500 bg-blue-50' : 'border-gray-200 hover:border-blue-300'}`}
+                className={`flex items-center gap-2 p-2 rounded-md border cursor-pointer transition-colors ${checked ? 'border-primary bg-primary/10' : 'border-border hover:border-primary/60'}`}
               >
                 <Checkbox checked={checked} onCheckedChange={() => toggle(c.id)} />
                 <div className="flex-1 min-w-0 flex items-center gap-2">
                   {c.logo_url ? (
                     <img src={c.logo_url} alt={c.name} className="w-7 h-7 object-contain bg-white rounded border border-gray-100" />
                   ) : (
-                    <div className="w-7 h-7 rounded bg-blue-900/10 flex items-center justify-center text-[10px] font-bold text-blue-900">
+                    <div className="w-7 h-7 rounded bg-primary/10 flex items-center justify-center text-[10px] font-bold text-d7-orange-t">
                       {c.name.slice(0, 2).toUpperCase()}
                     </div>
                   )}
-                  <span className="text-xs text-gray-800 truncate">{c.name}</span>
+                  <span className="text-xs text-foreground truncate">{c.name}</span>
                 </div>
               </label>
             );
@@ -94,7 +94,7 @@ const ClientShowcasePicker: React.FC<Props> = ({ selectedIds, onChange }) => {
         </div>
       )}
 
-      <p className="text-xs text-gray-400">
+      <p className="text-xs text-muted-foreground/80">
         {selectedIds.length} de {clients.length} clientes selecionados
       </p>
     </div>

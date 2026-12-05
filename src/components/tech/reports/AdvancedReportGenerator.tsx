@@ -707,18 +707,18 @@ const AdvancedReportGenerator: React.FC<Props> = ({ onSaved, draft }) => {
   return (
     <div className="space-y-6">
       {/* Cabeçalho timbrado */}
-      <Card className="border-blue-900 border-t-4">
+      <Card className="border-primary border-t-4">
         <CardContent className="p-6 flex flex-col sm:flex-row sm:justify-between sm:items-end gap-3">
           <div className="flex items-center gap-3">
             <img src={delta7Logo} alt="Delta7" className="h-12 w-auto" />
             <div>
-              <h3 className="text-xl font-bold text-blue-900">DELTA7 SOLUÇÕES EM TECNOLOGIA</h3>
-              <p className="text-sm text-gray-500">
+              <h3 className="text-xl font-bold text-d7-orange-t">DELTA7 SOLUÇÕES EM TECNOLOGIA</h3>
+              <p className="text-sm text-muted-foreground">
                 {draftId ? `Editando rascunho ${reportNumber}` : 'Laudo Técnico de Equipamento — Computador / Estação de Trabalho'}
               </p>
             </div>
           </div>
-          <div className="text-sm text-gray-500"><span className="font-medium">Data/Hora:</span> {now}</div>
+          <div className="text-sm text-muted-foreground"><span className="font-medium">Data/Hora:</span> {now}</div>
         </CardContent>
       </Card>
 
@@ -778,7 +778,7 @@ const AdvancedReportGenerator: React.FC<Props> = ({ onSaved, draft }) => {
       {/* 1. Identificação */}
       <Card style={{ display: sectionVisible(1) ? undefined : 'none' }}>
         <CardContent className="p-6 space-y-4">
-          <h4 className="font-semibold text-blue-900 border-l-4 border-blue-900 pl-3">1. Identificação do equipamento</h4>
+          <h4 className="font-semibold text-d7-orange-t border-l-4 border-primary pl-3">1. Identificação do equipamento</h4>
           <div className="grid sm:grid-cols-2 gap-4">
             <div className="relative">
               <Label>Cliente / Empresa *</Label>
@@ -790,10 +790,10 @@ const AdvancedReportGenerator: React.FC<Props> = ({ onSaved, draft }) => {
                 placeholder="Digite ou selecione"
               />
               {showCompanyDropdown && filteredCompanies.length > 0 && (
-                <div className="absolute z-10 mt-1 w-full bg-white border rounded-md shadow-lg max-h-40 overflow-auto">
+                <div className="absolute z-10 mt-1 w-full bg-card border rounded-md shadow-lg max-h-40 overflow-auto">
                   {filteredCompanies.slice(0, 8).map((c) => (
                     <button key={c} type="button"
-                      className="w-full text-left px-3 py-2 hover:bg-blue-50 text-sm"
+                      className="w-full text-left px-3 py-2 hover:bg-primary/10 text-sm"
                       onClick={() => { update('companyName', c); setShowCompanyDropdown(false); }}>
                       {c}
                     </button>
@@ -808,7 +808,7 @@ const AdvancedReportGenerator: React.FC<Props> = ({ onSaved, draft }) => {
                 onChange={(e) => update('technicianName', e.target.value)}
                 disabled={isSavedReport}
               />
-              {isSavedReport && <p className="text-xs text-gray-500 mt-1">Laudo já emitido: o responsável original não pode ser alterado.</p>}
+              {isSavedReport && <p className="text-xs text-muted-foreground mt-1">Laudo já emitido: o responsável original não pode ser alterado.</p>}
             </div>
             <div>
               <Label>Patrimônio / Nº de Série</Label>
@@ -893,10 +893,10 @@ const AdvancedReportGenerator: React.FC<Props> = ({ onSaved, draft }) => {
       {/* 2. Hardware */}
       <Card style={{ display: sectionVisible(2) ? undefined : 'none' }}>
         <CardContent className="p-6 space-y-4">
-          <h4 className="font-semibold text-blue-900 border-l-4 border-blue-900 pl-3">2. Inspeção de hardware</h4>
+          <h4 className="font-semibold text-d7-orange-t border-l-4 border-primary pl-3">2. Inspeção de hardware</h4>
           <div className="overflow-x-auto">
             <table className="w-full text-sm border-collapse">
-              <thead className="bg-blue-50">
+              <thead className="bg-primary/10">
                 <tr>
                   <th className="text-left p-2 border">Componente</th>
                   <th className="text-left p-2 border">Descrição</th>
@@ -907,7 +907,7 @@ const AdvancedReportGenerator: React.FC<Props> = ({ onSaved, draft }) => {
               <tbody>
                 {s.hardware.map((h, i) => (
                   <tr key={i}>
-                    <td className="p-2 border font-medium text-gray-700">{h.componente}</td>
+                    <td className="p-2 border font-medium text-d7-soft">{h.componente}</td>
                     <td className="p-2 border">
                       <Input className="h-8" value={h.descricao} onChange={(e) => updateHW(i, 'descricao', e.target.value)} />
                     </td>
@@ -935,7 +935,7 @@ const AdvancedReportGenerator: React.FC<Props> = ({ onSaved, draft }) => {
       {/* 3. Software */}
       <Card style={{ display: sectionVisible(3) ? undefined : 'none' }}>
         <CardContent className="p-6 space-y-4">
-          <h4 className="font-semibold text-blue-900 border-l-4 border-blue-900 pl-3">3. Configuração de software</h4>
+          <h4 className="font-semibold text-d7-orange-t border-l-4 border-primary pl-3">3. Configuração de software</h4>
           {([
             { key: 'so', label: 'Sistema Operacional', opts: ['Original', 'Pirata'] },
             { key: 'office', label: 'Pacote Office / Produtividade', opts: ['Licenciado', 'Pirata', 'N/A'] },
@@ -972,13 +972,13 @@ const AdvancedReportGenerator: React.FC<Props> = ({ onSaved, draft }) => {
       <Card style={{ display: sectionVisible(4) ? undefined : 'none' }}>
         <CardContent className="p-6 space-y-4">
           <div className="flex items-center justify-between">
-            <h4 className="font-semibold text-blue-900 border-l-4 border-blue-900 pl-3">4. Diagnóstico de problemas</h4>
+            <h4 className="font-semibold text-d7-orange-t border-l-4 border-primary pl-3">4. Diagnóstico de problemas</h4>
             <Button type="button" size="sm" variant="outline" onClick={addProblema}>
               <Plus className="w-4 h-4 mr-1" /> Adicionar
             </Button>
           </div>
           {s.problemas.map((p, i) => (
-            <div key={i} className="grid sm:grid-cols-12 gap-2 items-start border-l-2 border-blue-100 pl-3">
+            <div key={i} className="grid sm:grid-cols-12 gap-2 items-start border-l-2 border-primary/20 pl-3">
               <div className="sm:col-span-3">
                 <Label className="text-xs">Componente / Área</Label>
                 <Input className="h-9" value={p.area} onChange={(e) => updateProblema(i, 'area', e.target.value)} />
@@ -1005,7 +1005,7 @@ const AdvancedReportGenerator: React.FC<Props> = ({ onSaved, draft }) => {
               </div>
               <div className="sm:col-span-1 flex justify-end pt-5">
                 {s.problemas.length > 1 && (
-                  <Button type="button" size="icon" variant="ghost" className="h-9 w-9 text-red-600"
+                  <Button type="button" size="icon" variant="ghost" className="h-9 w-9 text-red-400"
                     onClick={() => removeProblema(i)}>
                     <Trash2 className="w-4 h-4" />
                   </Button>
@@ -1019,7 +1019,7 @@ const AdvancedReportGenerator: React.FC<Props> = ({ onSaved, draft }) => {
       {/* 5. Estado geral */}
       <Card style={{ display: sectionVisible(5) ? undefined : 'none' }}>
         <CardContent className="p-6 space-y-4">
-          <h4 className="font-semibold text-blue-900 border-l-4 border-blue-900 pl-3">5. Estado geral do equipamento</h4>
+          <h4 className="font-semibold text-d7-orange-t border-l-4 border-primary pl-3">5. Estado geral do equipamento</h4>
           <div className="grid sm:grid-cols-2 gap-4">
             {([
               { key: 'conservacao', label: 'Conservação Física', opts: ESTADO_OPCOES },
@@ -1044,7 +1044,7 @@ const AdvancedReportGenerator: React.FC<Props> = ({ onSaved, draft }) => {
       {/* 6. Parecer */}
       <Card style={{ display: sectionVisible(6) ? undefined : 'none' }}>
         <CardContent className="p-6 space-y-4">
-          <h4 className="font-semibold text-blue-900 border-l-4 border-blue-900 pl-3">6. Parecer conclusivo</h4>
+          <h4 className="font-semibold text-d7-orange-t border-l-4 border-primary pl-3">6. Parecer conclusivo</h4>
           <div>
             <Label>Conclusão *</Label>
             <RadioGroup value={s.parecer} onValueChange={(v) => update('parecer', v)} className="grid sm:grid-cols-2 gap-2 mt-2">
@@ -1072,13 +1072,13 @@ const AdvancedReportGenerator: React.FC<Props> = ({ onSaved, draft }) => {
       <Card style={{ display: sectionVisible(7) ? undefined : 'none' }}>
         <CardContent className="p-6 space-y-4">
           <div className="flex items-center justify-between">
-            <h4 className="font-semibold text-blue-900 border-l-4 border-blue-900 pl-3">7. Recomendações e providências</h4>
+            <h4 className="font-semibold text-d7-orange-t border-l-4 border-primary pl-3">7. Recomendações e providências</h4>
             <Button type="button" size="sm" variant="outline" onClick={addRec}>
               <Plus className="w-4 h-4 mr-1" /> Adicionar
             </Button>
           </div>
           {s.recomendacoes.map((r, i) => (
-            <div key={i} className="grid sm:grid-cols-12 gap-2 items-start border-l-2 border-blue-100 pl-3">
+            <div key={i} className="grid sm:grid-cols-12 gap-2 items-start border-l-2 border-primary/20 pl-3">
               <div className="sm:col-span-6">
                 <Label className="text-xs">Providência / recomendação</Label>
                 <Input className="h-9" value={r.texto} onChange={(e) => updateRec(i, 'texto', e.target.value)} />
@@ -1093,7 +1093,7 @@ const AdvancedReportGenerator: React.FC<Props> = ({ onSaved, draft }) => {
               </div>
               <div className="sm:col-span-1 flex justify-end pt-5">
                 {s.recomendacoes.length > 1 && (
-                  <Button type="button" size="icon" variant="ghost" className="h-9 w-9 text-red-600"
+                  <Button type="button" size="icon" variant="ghost" className="h-9 w-9 text-red-400"
                     onClick={() => removeRec(i)}>
                     <Trash2 className="w-4 h-4" />
                   </Button>
@@ -1108,7 +1108,7 @@ const AdvancedReportGenerator: React.FC<Props> = ({ onSaved, draft }) => {
       <Card style={{ display: sectionVisible(8) ? undefined : 'none' }}>
         <CardContent className="p-6 space-y-4">
           <div className="flex items-center justify-between gap-2 flex-wrap">
-            <h4 className="font-semibold text-blue-900 border-l-4 border-blue-900 pl-3">8. Evidências fotográficas</h4>
+            <h4 className="font-semibold text-d7-orange-t border-l-4 border-primary pl-3">8. Evidências fotográficas</h4>
             <div className="flex gap-2">
               <Button type="button" variant="outline" size="sm" onClick={() => fileInputRef.current?.click()}>
                 <Camera className="w-4 h-4 mr-2" /> Adicionar fotos
@@ -1121,17 +1121,17 @@ const AdvancedReportGenerator: React.FC<Props> = ({ onSaved, draft }) => {
             </div>
           </div>
           {photos.length === 0 ? (
-            <p className="text-sm text-gray-500 text-center py-4">Nenhuma evidência adicionada.</p>
+            <p className="text-sm text-muted-foreground text-center py-4">Nenhuma evidência adicionada.</p>
           ) : (
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
               {photos.map((p) => (
                 <div key={p.id} className="space-y-2">
                   <div className="relative">
                     {p.external ? (
-                      <div className="w-full h-32 rounded border border-dashed bg-purple-50 flex flex-col items-center justify-center p-2 text-center">
-                        <Link2 className="w-5 h-5 text-purple-700 mb-1" />
-                        <span className="text-[10px] font-semibold text-purple-700 uppercase">{p.externalProvider}</span>
-                        <a href={p.externalUrl} target="_blank" rel="noopener noreferrer" className="text-[10px] text-blue-700 underline truncate w-full mt-1">
+                      <div className="w-full h-32 rounded border border-dashed bg-purple-500/10 flex flex-col items-center justify-center p-2 text-center">
+                        <Link2 className="w-5 h-5 text-purple-400 mb-1" />
+                        <span className="text-[10px] font-semibold text-purple-400 uppercase">{p.externalProvider}</span>
+                        <a href={p.externalUrl} target="_blank" rel="noopener noreferrer" className="text-[10px] text-d7-orange-t underline truncate w-full mt-1">
                           {p.externalUrl}
                         </a>
                       </div>
@@ -1157,22 +1157,22 @@ const AdvancedReportGenerator: React.FC<Props> = ({ onSaved, draft }) => {
       {/* 9. Assinaturas */}
       <Card style={{ display: sectionVisible(9) ? undefined : 'none' }}>
         <CardContent className="p-6 space-y-4">
-          <h4 className="font-semibold text-blue-900 border-l-4 border-blue-900 pl-3">9. Assinaturas digitais</h4>
+          <h4 className="font-semibold text-d7-orange-t border-l-4 border-primary pl-3">9. Assinaturas digitais</h4>
           {allSignaturesComplete && (
-            <div className="flex items-start gap-3 rounded-md border border-green-300 bg-green-50 p-3">
-              <FileCheck2 className="w-5 h-5 text-green-700 mt-0.5 shrink-0" />
+            <div className="flex items-start gap-3 rounded-md border border-emerald-500/40 bg-emerald-500/10 p-3">
+              <FileCheck2 className="w-5 h-5 text-emerald-400 mt-0.5 shrink-0" />
               <div className="space-y-0.5">
-                <p className="text-sm font-semibold text-green-900">
+                <p className="text-sm font-semibold text-emerald-300">
                   ✓ Todas as assinaturas foram concluídas
                 </p>
-                <p className="text-xs text-green-800">
+                <p className="text-xs text-emerald-300">
                   Técnico, Gestor e Cliente já assinaram o laudo {reportNumber}. O documento está pronto para emissão final.
                 </p>
               </div>
             </div>
           )}
           {isSavedReport && !allSignaturesComplete && (
-            <p className="text-sm text-amber-700 bg-amber-50 border border-amber-200 rounded p-3">
+            <p className="text-sm text-amber-400 bg-amber-500/10 border border-amber-500/30 rounded p-3">
               Laudo emitido: os dados do documento ficam preservados. Use esta área apenas para coletar assinaturas pendentes.
             </p>
           )}
@@ -1186,7 +1186,7 @@ const AdvancedReportGenerator: React.FC<Props> = ({ onSaved, draft }) => {
             />
             <Input value={s.technicianName} disabled className="text-xs h-8" />
             {isSavedReport && (
-              <p className="text-xs text-gray-500">
+              <p className="text-xs text-muted-foreground">
                 Se a assinatura do técnico estiver errada, toque em Limpar, assine novamente e salve o laudo.
               </p>
             )}
@@ -1240,22 +1240,22 @@ const AdvancedReportGenerator: React.FC<Props> = ({ onSaved, draft }) => {
             ].map((card) => {
               const entry = signatureHistory.find((h) => h.role === card.key);
               return (
-                <div key={card.key} className="border rounded-md p-3 space-y-2 bg-gray-50/50">
+                <div key={card.key} className="border rounded-md p-3 space-y-2 bg-muted/40">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-sm font-semibold text-gray-900">{card.title}</span>
+                    <span className="text-sm font-semibold text-foreground">{card.title}</span>
                     {card.signed ? (
-                      <span className="text-xs font-medium px-2 py-1 rounded bg-green-100 text-green-800 border border-green-200">
+                      <span className="text-xs font-medium px-2 py-1 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
                         ✓ Assinado{entry ? ` em ${formatSignatureDate(entry.signedAt)}` : ''}
                       </span>
                     ) : (
-                      <span className="text-xs font-medium px-2 py-1 rounded bg-amber-100 text-amber-800 border border-amber-200">
+                      <span className="text-xs font-medium px-2 py-1 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30">
                         Aguardando link
                       </span>
                     )}
                   </div>
                   <div className="space-y-2">{card.fields}</div>
                   {!card.signed && (
-                    <p className="text-[11px] text-gray-500 flex items-center gap-1">
+                    <p className="text-[11px] text-muted-foreground flex items-center gap-1">
                       <Link2 className="w-3 h-3" />
                       A assinatura será coletada pelo link enviado abaixo.
                     </p>
@@ -1266,20 +1266,20 @@ const AdvancedReportGenerator: React.FC<Props> = ({ onSaved, draft }) => {
           </div>
 
           <div className="border rounded-md overflow-hidden">
-            <div className="px-3 py-2 bg-gray-50 border-b flex items-center justify-between gap-2">
-              <span className="text-sm font-semibold text-gray-900">Histórico de assinaturas</span>
-              <span className="text-xs text-gray-500">Versão atual: v{documentVersion}</span>
+            <div className="px-3 py-2 bg-muted/40 border-b flex items-center justify-between gap-2">
+              <span className="text-sm font-semibold text-foreground">Histórico de assinaturas</span>
+              <span className="text-xs text-muted-foreground">Versão atual: v{documentVersion}</span>
             </div>
             {signatureHistory.length === 0 ? (
-              <p className="text-sm text-gray-500 p-3">Nenhuma assinatura registrada neste laudo.</p>
+              <p className="text-sm text-muted-foreground p-3">Nenhuma assinatura registrada neste laudo.</p>
             ) : (
               <div className="divide-y">
                 {signatureHistory.map((item) => (
                   <div key={item.id} className="p-3 text-sm grid sm:grid-cols-4 gap-2">
-                    <div className="font-medium text-gray-900">{item.signerName}</div>
-                    <div className="text-gray-600">{item.roleLabel}</div>
-                    <div className="text-gray-600">{formatSignatureDate(item.signedAt)}</div>
-                    <div className="text-gray-600">v{item.versionBefore} → v{item.versionAfter}</div>
+                    <div className="font-medium text-foreground">{item.signerName}</div>
+                    <div className="text-muted-foreground">{item.roleLabel}</div>
+                    <div className="text-muted-foreground">{formatSignatureDate(item.signedAt)}</div>
+                    <div className="text-muted-foreground">v{item.versionBefore} → v{item.versionAfter}</div>
                   </div>
                 ))}
               </div>
@@ -1287,23 +1287,23 @@ const AdvancedReportGenerator: React.FC<Props> = ({ onSaved, draft }) => {
           </div>
 
           {draft?.id && !remoteSignaturesComplete ? (
-            <div className="border-2 border-blue-200 rounded-md p-4 bg-blue-50/40 space-y-3">
+            <div className="border-2 border-primary/30 rounded-md p-4 bg-primary/5 space-y-3">
               <div>
-                <h5 className="font-semibold text-blue-900 flex items-center gap-2">
+                <h5 className="font-semibold text-d7-orange-t flex items-center gap-2">
                   <Link2 className="w-4 h-4" /> Enviar para assinatura remota
                 </h5>
-                <p className="text-xs text-gray-600 mt-1">
+                <p className="text-xs text-muted-foreground mt-1">
                   Gere e copie o link abaixo. Envie ao Gestor e ao Cliente para que assinem pelo celular ou computador. Os links expiram em 7 dias.
                 </p>
               </div>
               <SignatureLinksManager reportId={draft.id} />
             </div>
           ) : draft?.id ? (
-            <p className="text-sm text-green-800 bg-green-50 border border-green-200 rounded p-3">
+            <p className="text-sm text-emerald-300 bg-emerald-500/10 border border-emerald-500/30 rounded p-3">
               Gestor e Cliente já assinaram. Nenhum link pendente precisa ser gerado.
             </p>
           ) : (
-            <p className="text-xs text-amber-700 bg-amber-50 border border-amber-200 rounded p-3">
+            <p className="text-xs text-amber-400 bg-amber-500/10 border border-amber-500/30 rounded p-3">
               Salve o rascunho para liberar o envio de links de assinatura ao Gestor e ao Cliente.
             </p>
           )}
@@ -1325,12 +1325,12 @@ const AdvancedReportGenerator: React.FC<Props> = ({ onSaved, draft }) => {
           size="sm"
           onClick={reset}
           disabled={generateMutation.isPending || saveDraftMutation.isPending}
-          className="text-gray-500"
+          className="text-muted-foreground"
         >
           <RotateCcw className="w-3.5 h-3.5 mr-2" /> Limpar formulário e iniciar novo laudo
         </Button>
       </div>
-      <p className="text-xs text-gray-400 text-center flex items-center justify-center gap-1">
+      <p className="text-xs text-muted-foreground/80 text-center flex items-center justify-center gap-1">
         <FileSignature className="w-3 h-3" /> Hash SHA-256 único combinando técnico + Nº de série + diagnóstico.
       </p>
 

@@ -250,7 +250,7 @@ const TechAssetViewer = () => {
     <div className="space-y-4">
       <div className="flex flex-wrap gap-3 items-center">
         <div className="relative max-w-sm flex-1">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground/80" />
           <Input
             className="pl-10"
             placeholder="Buscar por máquina ou empresa..."
@@ -261,7 +261,7 @@ const TechAssetViewer = () => {
         <select
           value={companyFilter}
           onChange={(e) => setCompanyFilter(e.target.value)}
-          className="border rounded-md px-3 py-2 text-sm bg-white"
+          className="border rounded-md px-3 py-2 text-sm bg-card"
         >
           <option value="">Todas as empresas</option>
           {companies.map(c => (
@@ -282,12 +282,12 @@ const TechAssetViewer = () => {
       </div>
 
       {isLoading ? (
-        <div className="text-center py-12 text-gray-500">Carregando...</div>
+        <div className="text-center py-12 text-muted-foreground">Carregando...</div>
       ) : !filtered.length ? (
         <Card>
           <CardContent className="py-12 text-center">
-            <Monitor className="w-12 h-12 text-gray-300 mx-auto mb-4" />
-            <p className="text-gray-500">Nenhum patrimônio encontrado</p>
+            <Monitor className="w-12 h-12 text-muted-foreground/60 mx-auto mb-4" />
+            <p className="text-muted-foreground">Nenhum patrimônio encontrado</p>
           </CardContent>
         </Card>
       ) : (
@@ -297,8 +297,8 @@ const TechAssetViewer = () => {
               <CardContent className="p-4 space-y-3">
                 <div className="flex items-start justify-between gap-2">
                   <div>
-                    <p className="font-semibold text-gray-900">{asset.machine_name}</p>
-                    <p className="text-sm text-gray-500">{asset.company_name}</p>
+                    <p className="font-semibold text-foreground">{asset.machine_name}</p>
+                    <p className="text-sm text-muted-foreground">{asset.company_name}</p>
                   </div>
                   <div className="flex gap-1">
                     <Button size="icon" variant="ghost" onClick={() => openEdit(asset)}>
@@ -318,7 +318,7 @@ const TechAssetViewer = () => {
                 {(() => {
                   const list = licensesByAsset[asset.id] || [];
                   if (list.length === 0) {
-                    return <p className="text-xs text-gray-400 italic">Nenhuma licença cadastrada.</p>;
+                    return <p className="text-xs text-muted-foreground/80 italic">Nenhuma licença cadastrada.</p>;
                   }
                   return (
                     <div className="space-y-2">
@@ -326,16 +326,16 @@ const TechAssetViewer = () => {
                         const key = `lic-${lic.id}`;
                         const isVisible = visibleLicenses[key];
                         return (
-                          <div key={lic.id} className="border-l-2 border-blue-200 pl-2">
+                          <div key={lic.id} className="border-l-2 border-primary/30 pl-2">
                             <div className="flex items-center gap-2 flex-wrap">
                               <Badge variant="outline" className="text-[10px] px-1.5 py-0">
                                 {getCategoryLabel(lic.category)}
                               </Badge>
-                              <span className="text-xs font-medium text-gray-800">
+                              <span className="text-xs font-medium text-foreground">
                                 {formatLicenseTitle(lic)}
                               </span>
                               {lic.activation_date && (
-                                <span className="text-[10px] text-gray-400">
+                                <span className="text-[10px] text-muted-foreground/80">
                                   · ativ. {formatDate(lic.activation_date)}
                                 </span>
                               )}
@@ -344,19 +344,19 @@ const TechAssetViewer = () => {
                               <div className="flex items-center gap-1 mt-1">
                                 <button
                                   onClick={() => toggleLicense(key)}
-                                  className="text-xs font-mono bg-gray-100 px-2 py-0.5 rounded hover:bg-gray-200 transition-colors break-all text-left"
+                                  className="text-xs font-mono bg-muted px-2 py-0.5 rounded hover:bg-muted transition-colors break-all text-left"
                                 >
                                   {isVisible ? lic.license_key : '••••••••••••••'}
                                 </button>
                                 {isVisible && (
-                                  <button onClick={() => copyToClipboard(lic.license_key!)} className="text-gray-400 hover:text-gray-600">
+                                  <button onClick={() => copyToClipboard(lic.license_key!)} className="text-muted-foreground/80 hover:text-foreground">
                                     <Copy className="w-3 h-3" />
                                   </button>
                                 )}
                               </div>
                             )}
                             {lic.notes && (
-                              <p className="text-[10px] text-gray-500 mt-0.5">{lic.notes}</p>
+                              <p className="text-[10px] text-muted-foreground mt-0.5">{lic.notes}</p>
                             )}
                           </div>
                         );
@@ -366,7 +366,7 @@ const TechAssetViewer = () => {
                 })()}
 
                 {asset.notes && (
-                  <p className="text-xs text-gray-500 border-t pt-2">{asset.notes}</p>
+                  <p className="text-xs text-muted-foreground border-t pt-2">{asset.notes}</p>
                 )}
               </CardContent>
             </Card>

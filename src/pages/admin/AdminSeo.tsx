@@ -57,18 +57,18 @@ const AdminSeo = () => {
   useEffect(() => { load(); /* eslint-disable-next-line */ }, [days]);
 
   const kpis = [
-    { label: 'Cliques', value: data ? formatNum(data.totals.clicks) : '—', icon: MousePointerClick, color: 'text-blue-600 bg-blue-50' },
-    { label: 'Impressões', value: data ? formatNum(data.totals.impressions) : '—', icon: Eye, color: 'text-emerald-600 bg-emerald-50' },
-    { label: 'CTR', value: data ? formatPct(data.totals.ctr) : '—', icon: Percent, color: 'text-purple-600 bg-purple-50' },
-    { label: 'Posição média', value: data ? formatPos(data.totals.position) : '—', icon: TrendingUp, color: 'text-amber-600 bg-amber-50' },
+    { label: 'Cliques', value: data ? formatNum(data.totals.clicks) : '—', icon: MousePointerClick, color: 'text-d7-orange-t bg-primary/10' },
+    { label: 'Impressões', value: data ? formatNum(data.totals.impressions) : '—', icon: Eye, color: 'text-emerald-400 bg-emerald-500/10' },
+    { label: 'CTR', value: data ? formatPct(data.totals.ctr) : '—', icon: Percent, color: 'text-purple-400 bg-purple-500/10' },
+    { label: 'Posição média', value: data ? formatPos(data.totals.position) : '—', icon: TrendingUp, color: 'text-amber-400 bg-amber-500/10' },
   ];
 
   return (
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h2 className="text-2xl font-bold text-gray-900">Desempenho SEO</h2>
-          <p className="text-sm text-gray-500">Dados do Google Search Console — delta7tecnologia.com.br</p>
+          <h2 className="text-2xl font-bold text-foreground">Desempenho SEO</h2>
+          <p className="text-sm text-muted-foreground">Dados do Google Search Console — delta7tecnologia.com.br</p>
         </div>
         <div className="flex items-center gap-2">
           {PRESETS.map((p) => (
@@ -88,13 +88,13 @@ const AdminSeo = () => {
       </div>
 
       {error && (
-        <Card className="border-amber-200 bg-amber-50">
+        <Card className="border-amber-500/30 bg-amber-500/10">
           <CardContent className="p-4 flex items-start gap-3">
-            <AlertCircle className="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" />
-            <div className="text-sm text-amber-900">
+            <AlertCircle className="w-5 h-5 text-amber-400 flex-shrink-0 mt-0.5" />
+            <div className="text-sm text-amber-300">
               <p className="font-medium">Não foi possível carregar os dados</p>
-              <p className="text-amber-700 mt-1">{error}</p>
-              <p className="text-xs text-amber-600 mt-2">
+              <p className="text-amber-400 mt-1">{error}</p>
+              <p className="text-xs text-amber-400 mt-2">
                 Lembre-se: o Google Search Console pode levar alguns dias para coletar os primeiros dados após a verificação do domínio.
               </p>
             </div>
@@ -109,8 +109,8 @@ const AdminSeo = () => {
               <div className={`w-10 h-10 rounded-lg flex items-center justify-center ${k.color} mb-3`}>
                 <k.icon className="w-5 h-5" />
               </div>
-              <p className="text-xs text-gray-500 uppercase tracking-wide">{k.label}</p>
-              <p className="text-2xl font-bold text-gray-900 mt-1">{k.value}</p>
+              <p className="text-xs text-muted-foreground uppercase tracking-wide">{k.label}</p>
+              <p className="text-2xl font-bold text-foreground mt-1">{k.value}</p>
             </CardContent>
           </Card>
         ))}
@@ -141,7 +141,7 @@ const AdminSeo = () => {
           <CardContent className="p-0">
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
-                <thead className="bg-gray-50 text-gray-600 text-xs uppercase">
+                <thead className="bg-muted/40 text-muted-foreground text-xs uppercase">
                   <tr>
                     <th className="text-left px-4 py-2">Consulta</th>
                     <th className="text-right px-4 py-2">Cliques</th>
@@ -161,7 +161,7 @@ const AdminSeo = () => {
                     </tr>
                   ))}
                   {(!data || data.byQuery.length === 0) && (
-                    <tr><td colSpan={5} className="px-4 py-8 text-center text-gray-400">Sem dados ainda.</td></tr>
+                    <tr><td colSpan={5} className="px-4 py-8 text-center text-muted-foreground/80">Sem dados ainda.</td></tr>
                   )}
                 </tbody>
               </table>
@@ -174,7 +174,7 @@ const AdminSeo = () => {
           <CardContent className="p-0">
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
-                <thead className="bg-gray-50 text-gray-600 text-xs uppercase">
+                <thead className="bg-muted/40 text-muted-foreground text-xs uppercase">
                   <tr>
                     <th className="text-left px-4 py-2">Página</th>
                     <th className="text-right px-4 py-2">Cliques</th>
@@ -195,7 +195,7 @@ const AdminSeo = () => {
                     );
                   })}
                   {(!data || data.byPage.length === 0) && (
-                    <tr><td colSpan={4} className="px-4 py-8 text-center text-gray-400">Sem dados ainda.</td></tr>
+                    <tr><td colSpan={4} className="px-4 py-8 text-center text-muted-foreground/80">Sem dados ainda.</td></tr>
                   )}
                 </tbody>
               </table>

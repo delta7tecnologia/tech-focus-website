@@ -397,16 +397,16 @@ const ServiceOrderForm: React.FC<Props> = ({ draft, onSaved }) => {
         <CardContent className="p-4 space-y-3">
           <div className="flex items-center justify-between flex-wrap gap-2">
             <div>
-              <h3 className="text-lg font-bold text-blue-900">OS {osNumber}</h3>
-              <p className="text-xs text-gray-500 flex items-center gap-2">
-                {isLocked && <Lock className="w-3 h-3 text-green-700" />}
+              <h3 className="text-lg font-bold text-d7-orange-t">OS {osNumber}</h3>
+              <p className="text-xs text-muted-foreground flex items-center gap-2">
+                {isLocked && <Lock className="w-3 h-3 text-emerald-400" />}
                 {isLocked ? 'Documento emitido e travado.' : isDraft ? 'Rascunho — só é considerado emitido após finalizar.' : 'Documento emitido.'}
-                {autoSaveStatus === 'saving' && <span className="text-blue-600">• salvando…</span>}
-                {autoSaveStatus === 'saved' && <span className="text-green-600">• salvo</span>}
+                {autoSaveStatus === 'saving' && <span className="text-d7-orange-t">• salvando…</span>}
+                {autoSaveStatus === 'saved' && <span className="text-emerald-400">• salvo</span>}
               </p>
             </div>
             <div className="flex items-center gap-2">
-              <span className={`text-xs px-2 py-1 rounded font-semibold ${isDraft ? 'bg-yellow-100 text-yellow-800' : 'bg-green-100 text-green-800'}`}>
+              <span className={`text-xs px-2 py-1 rounded font-semibold ${isDraft ? 'bg-amber-500/15 text-amber-300' : 'bg-emerald-500/15 text-emerald-300'}`}>
                 {isDraft ? 'RASCUNHO' : 'EMITIDA'}
               </span>
             </div>
@@ -422,8 +422,8 @@ const ServiceOrderForm: React.FC<Props> = ({ draft, onSaved }) => {
                 <Square className="w-5 h-5 mr-2" /> Encerrar visita (check-out)
               </Button>
             ) : (
-              <div className="text-xs text-gray-600 bg-gray-50 border rounded px-3 py-2 flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-green-600" />
+              <div className="text-xs text-muted-foreground bg-muted/40 border rounded px-3 py-2 flex items-center gap-2">
+                <CheckCircle2 className="w-4 h-4 text-emerald-400" />
                 Visita registrada: {new Date(checkin.at).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })} → {new Date(checkout.at).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}
               </div>
             )}
@@ -487,7 +487,7 @@ const ServiceOrderForm: React.FC<Props> = ({ draft, onSaved }) => {
         <TabsContent value="visita" className="space-y-4 mt-4">
           <Card>
             <CardContent className="p-6 space-y-4">
-              <h4 className="font-semibold text-blue-900 flex items-center gap-2"><MapPin className="w-4 h-4" /> Geolocalização da visita</h4>
+              <h4 className="font-semibold text-d7-orange-t flex items-center gap-2"><MapPin className="w-4 h-4" /> Geolocalização da visita</h4>
               <div className="grid sm:grid-cols-2 gap-4">
                 <div className="border rounded p-3 space-y-2">
                   <div className="flex justify-between items-center">
@@ -497,11 +497,11 @@ const ServiceOrderForm: React.FC<Props> = ({ draft, onSaved }) => {
                     </Button>
                   </div>
                   {checkin.at ? (
-                    <p className="text-xs text-gray-600">
+                    <p className="text-xs text-muted-foreground">
                       {new Date(checkin.at).toLocaleString('pt-BR')}<br />
                       {checkin.lat?.toFixed(6)}, {checkin.lng?.toFixed(6)} (±{Math.round(checkin.accuracy)} m)
                     </p>
-                  ) : <p className="text-xs text-gray-400">Não registrado</p>}
+                  ) : <p className="text-xs text-muted-foreground/80">Não registrado</p>}
                 </div>
                 <div className="border rounded p-3 space-y-2">
                   <div className="flex justify-between items-center">
@@ -511,11 +511,11 @@ const ServiceOrderForm: React.FC<Props> = ({ draft, onSaved }) => {
                     </Button>
                   </div>
                   {checkout.at ? (
-                    <p className="text-xs text-gray-600">
+                    <p className="text-xs text-muted-foreground">
                       {new Date(checkout.at).toLocaleString('pt-BR')}<br />
                       {checkout.lat?.toFixed(6)}, {checkout.lng?.toFixed(6)} (±{Math.round(checkout.accuracy)} m)
                     </p>
-                  ) : <p className="text-xs text-gray-400">Não registrado</p>}
+                  ) : <p className="text-xs text-muted-foreground/80">Não registrado</p>}
                 </div>
               </div>
             </CardContent>
@@ -526,7 +526,7 @@ const ServiceOrderForm: React.FC<Props> = ({ draft, onSaved }) => {
         <TabsContent value="atendimento" className="space-y-4 mt-4">
           <Card>
             <CardContent className="p-6 space-y-4">
-              <h4 className="font-semibold text-blue-900">Resumo do atendimento</h4>
+              <h4 className="font-semibold text-d7-orange-t">Resumo do atendimento</h4>
               <Textarea
                 value={summary}
                 onChange={(e) => setSummary(e.target.value)}
@@ -540,7 +540,7 @@ const ServiceOrderForm: React.FC<Props> = ({ draft, onSaved }) => {
           <Card>
             <CardContent className="p-6 space-y-3">
               <div className="flex justify-between items-center">
-                <h4 className="font-semibold text-blue-900">Checklist da visita</h4>
+                <h4 className="font-semibold text-d7-orange-t">Checklist da visita</h4>
                 <Button size="sm" variant="outline" onClick={addChecklist} disabled={isLocked}><Plus className="w-3 h-3 mr-1" /> Item</Button>
               </div>
               {checklist.map((c, i) => (
@@ -551,7 +551,7 @@ const ServiceOrderForm: React.FC<Props> = ({ draft, onSaved }) => {
                     <SelectContent>{STATUS_OPTIONS.map((s) => <SelectItem key={s} value={s}>{s}</SelectItem>)}</SelectContent>
                   </Select>
                   <Input className="sm:col-span-4" placeholder="Observação" value={c.obs} onChange={(e) => updateChecklist(i, { obs: e.target.value })} disabled={isLocked} />
-                  <Button size="icon" variant="ghost" className="sm:col-span-1 text-red-600" onClick={() => rmChecklist(i)} disabled={isLocked}><X className="w-4 h-4" /></Button>
+                  <Button size="icon" variant="ghost" className="sm:col-span-1 text-red-400" onClick={() => rmChecklist(i)} disabled={isLocked}><X className="w-4 h-4" /></Button>
                 </div>
               ))}
             </CardContent>
@@ -560,23 +560,23 @@ const ServiceOrderForm: React.FC<Props> = ({ draft, onSaved }) => {
           <Card>
             <CardContent className="p-6 space-y-3">
               <div className="flex justify-between items-center">
-                <h4 className="font-semibold text-blue-900">Materiais utilizados</h4>
+                <h4 className="font-semibold text-d7-orange-t">Materiais utilizados</h4>
                 <Button size="sm" variant="outline" onClick={addMaterial} disabled={isLocked}><Plus className="w-3 h-3 mr-1" /> Material</Button>
               </div>
               {materials.length === 0 ? (
-                <p className="text-xs text-gray-400 italic">Nenhum material adicionado.</p>
+                <p className="text-xs text-muted-foreground/80 italic">Nenhum material adicionado.</p>
               ) : materials.map((m, i) => (
                 <div key={i} className="grid sm:grid-cols-12 gap-2 items-center">
                   <Input className="sm:col-span-5" placeholder="Item / peça" value={m.item} onChange={(e) => updateMaterial(i, { item: e.target.value })} disabled={isLocked} />
                   <Input className="sm:col-span-2" placeholder="Qtd" value={m.qtd} onChange={(e) => updateMaterial(i, { qtd: e.target.value })} disabled={isLocked} />
                   <Input className="sm:col-span-2" placeholder="Un" value={m.unidade} onChange={(e) => updateMaterial(i, { unidade: e.target.value })} disabled={isLocked} />
                   <Input className="sm:col-span-2" placeholder="Valor R$" value={m.valor} onChange={(e) => updateMaterial(i, { valor: e.target.value })} disabled={isLocked} />
-                  <Button size="icon" variant="ghost" className="sm:col-span-1 text-red-600" onClick={() => rmMaterial(i)} disabled={isLocked}><X className="w-4 h-4" /></Button>
+                  <Button size="icon" variant="ghost" className="sm:col-span-1 text-red-400" onClick={() => rmMaterial(i)} disabled={isLocked}><X className="w-4 h-4" /></Button>
                 </div>
               ))}
 
               <div className="border-t pt-3 mt-3">
-                <h5 className="text-sm font-semibold text-gray-700 mb-2">Deslocamento</h5>
+                <h5 className="text-sm font-semibold text-d7-soft mb-2">Deslocamento</h5>
                 <div className="grid sm:grid-cols-3 gap-2">
                   <Input placeholder="KM rodados" value={travelKm} onChange={(e) => setTravelKm(e.target.value)} disabled={isLocked} />
                   <Input placeholder="Valor por KM" value={travelValorKm} onChange={(e) => setTravelValorKm(e.target.value)} disabled={isLocked} />
@@ -592,7 +592,7 @@ const ServiceOrderForm: React.FC<Props> = ({ draft, onSaved }) => {
           <Card>
             <CardContent className="p-6 space-y-3">
               <div className="flex justify-between items-center flex-wrap gap-2">
-                <h4 className="font-semibold text-blue-900 flex items-center gap-2"><Camera className="w-4 h-4" /> Evidências (fotos, PDFs e vídeos)</h4>
+                <h4 className="font-semibold text-d7-orange-t flex items-center gap-2"><Camera className="w-4 h-4" /> Evidências (fotos, PDFs e vídeos)</h4>
                 <div className="flex gap-2">
                   <Label className="cursor-pointer">
                     <input
@@ -600,7 +600,7 @@ const ServiceOrderForm: React.FC<Props> = ({ draft, onSaved }) => {
                       disabled={uploadingPhoto || isLocked}
                       onChange={(e) => { handleFiles(e.target.files); e.target.value = ''; }}
                     />
-                    <span className="inline-flex items-center gap-1 text-xs bg-blue-900 text-white px-3 py-2 rounded">
+                    <span className="inline-flex items-center gap-1 text-xs bg-primary text-white px-3 py-2 rounded">
                       {uploadingPhoto ? <Loader2 className="w-3 h-3 animate-spin" /> : <Camera className="w-3 h-3" />}
                       Fotos
                     </span>
@@ -611,14 +611,14 @@ const ServiceOrderForm: React.FC<Props> = ({ draft, onSaved }) => {
                       disabled={uploadingPhoto || isLocked}
                       onChange={(e) => { handleFiles(e.target.files); e.target.value = ''; }}
                     />
-                    <span className="inline-flex items-center gap-1 text-xs bg-gray-700 text-white px-3 py-2 rounded">
+                    <span className="inline-flex items-center gap-1 text-xs bg-d7-line2 text-white px-3 py-2 rounded">
                       <Paperclip className="w-3 h-3" /> Anexos
                     </span>
                   </Label>
                 </div>
               </div>
               {evidences.length === 0 ? (
-                <p className="text-xs text-gray-400 italic">Adicione pelo menos uma foto para comprovar a presença no local. Aceita imagens, PDFs e vídeos MP4 (máx 20 MB cada).</p>
+                <p className="text-xs text-muted-foreground/80 italic">Adicione pelo menos uma foto para comprovar a presença no local. Aceita imagens, PDFs e vídeos MP4 (máx 20 MB cada).</p>
               ) : (
                 <div className="grid sm:grid-cols-3 gap-3">
                   {evidences.map((ev, i) => (
@@ -640,8 +640,8 @@ const ServiceOrderForm: React.FC<Props> = ({ draft, onSaved }) => {
         <TabsContent value="assinatura" className="space-y-4 mt-4">
           <Card>
             <CardContent className="p-6 space-y-3">
-              <h4 className="font-semibold text-blue-900 flex items-center gap-2"><FileSignature className="w-4 h-4" /> Aceite presencial</h4>
-              <p className="text-xs text-gray-500">Coleta da assinatura de quem recebeu o atendimento (gestor, encarregado, usuário, etc).</p>
+              <h4 className="font-semibold text-d7-orange-t flex items-center gap-2"><FileSignature className="w-4 h-4" /> Aceite presencial</h4>
+              <p className="text-xs text-muted-foreground">Coleta da assinatura de quem recebeu o atendimento (gestor, encarregado, usuário, etc).</p>
               <div className="grid sm:grid-cols-3 gap-3">
                 <Input placeholder="Nome completo" value={signerName} onChange={(e) => setSignerName(e.target.value)} disabled={isLocked} />
                 <Input placeholder="Cargo / Setor" value={signerRole} onChange={(e) => setSignerRole(e.target.value)} disabled={isLocked} />
@@ -655,19 +655,19 @@ const ServiceOrderForm: React.FC<Props> = ({ draft, onSaved }) => {
       </Tabs>
 
       {/* Checklist visual de finalização */}
-      <Card className={allowedToFinalize ? 'border-green-200 bg-green-50' : 'border-amber-200 bg-amber-50'}>
+      <Card className={allowedToFinalize ? 'border-emerald-500/30 bg-emerald-500/10' : 'border-amber-500/30 bg-amber-500/10'}>
         <CardContent className="p-4">
           <div className="flex items-start gap-2">
             {allowedToFinalize
-              ? <CheckCircle2 className="w-5 h-5 text-green-600 flex-shrink-0 mt-0.5" />
-              : <AlertCircle className="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" />}
+              ? <CheckCircle2 className="w-5 h-5 text-emerald-400 flex-shrink-0 mt-0.5" />
+              : <AlertCircle className="w-5 h-5 text-amber-400 flex-shrink-0 mt-0.5" />}
             <div className="flex-1">
-              <p className="text-sm font-semibold text-gray-900 mb-2">
+              <p className="text-sm font-semibold text-foreground mb-2">
                 {allowedToFinalize ? 'Pronto para finalizar!' : 'Para finalizar você precisa:'}
               </p>
               <ul className="text-xs space-y-1">
                 {finalizeChecklist.map((it, i) => (
-                  <li key={i} className={it.ok ? 'text-green-700' : 'text-gray-600'}>
+                  <li key={i} className={it.ok ? 'text-emerald-400' : 'text-muted-foreground'}>
                     {it.ok ? '✅' : '⬜'} {it.label}
                   </li>
                 ))}
@@ -678,7 +678,7 @@ const ServiceOrderForm: React.FC<Props> = ({ draft, onSaved }) => {
       </Card>
 
       {/* Botões de ação */}
-      <div className="flex flex-wrap gap-2 justify-end sticky bottom-0 bg-white py-3 border-t -mx-4 px-4">
+      <div className="flex flex-wrap gap-2 justify-end sticky bottom-0 bg-card py-3 border-t -mx-4 px-4">
         {!isLocked && (
           <Button variant="outline" onClick={() => saveMutation.mutate(false)} disabled={saveMutation.isPending}>
             {saveMutation.isPending ? <Loader2 className="w-4 h-4 animate-spin mr-1" /> : <Save className="w-4 h-4 mr-1" />}
@@ -692,7 +692,7 @@ const ServiceOrderForm: React.FC<Props> = ({ draft, onSaved }) => {
         )}
         {!isLocked && (
           <Button
-            className="bg-blue-900 hover:bg-blue-800"
+            className="bg-primary hover:bg-d7-orange-d"
             disabled={!allowedToFinalize || saveMutation.isPending}
             onClick={() => saveMutation.mutate(true)}
             title={!allowedToFinalize ? `Pendente: ${pendingItems.join(', ')}` : ''}
@@ -726,20 +726,20 @@ const EvidenceThumb: React.FC<{
   const isVideo = ev.kind === 'video';
 
   return (
-    <div className="border rounded overflow-hidden bg-gray-50">
+    <div className="border rounded overflow-hidden bg-muted/40">
       {isImage ? (
         url ? <img src={url} className="w-full h-32 object-cover" alt="evidência" /> : <div className="w-full h-32 bg-gray-200 animate-pulse" />
       ) : (
-        <div className="w-full h-32 bg-gray-100 flex flex-col items-center justify-center text-center px-2">
-          {isVideo ? <span className="text-3xl">🎥</span> : <Paperclip className="w-8 h-8 text-gray-400" />}
-          <span className="text-xs text-gray-700 mt-1 font-semibold truncate w-full">{ev.fileName || ev.path.split('/').pop()}</span>
-          {url && <a href={url} target="_blank" rel="noopener noreferrer" className="text-xs text-blue-700 underline mt-1">Abrir</a>}
+        <div className="w-full h-32 bg-muted flex flex-col items-center justify-center text-center px-2">
+          {isVideo ? <span className="text-3xl">🎥</span> : <Paperclip className="w-8 h-8 text-muted-foreground/80" />}
+          <span className="text-xs text-d7-soft mt-1 font-semibold truncate w-full">{ev.fileName || ev.path.split('/').pop()}</span>
+          {url && <a href={url} target="_blank" rel="noopener noreferrer" className="text-xs text-d7-orange-t underline mt-1">Abrir</a>}
         </div>
       )}
       <div className="p-2 space-y-1">
         <Input className="h-8 text-xs" placeholder="Legenda" value={ev.caption} onChange={(e) => onCaption(e.target.value)} disabled={disabled} />
         {!disabled && (
-          <Button size="sm" variant="ghost" className="text-red-600 w-full h-7" onClick={onRemove}>
+          <Button size="sm" variant="ghost" className="text-red-400 w-full h-7" onClick={onRemove}>
             <Trash2 className="w-3 h-3 mr-1" /> Remover
           </Button>
         )}

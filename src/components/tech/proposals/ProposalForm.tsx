@@ -270,7 +270,7 @@ const ProposalForm: React.FC<Props> = ({ proposal, onClose }) => {
     <div className="space-y-6">
       <Card>
         <CardContent className="p-6 space-y-4">
-          <h3 className="text-lg font-bold text-blue-900">Identificacao do Cliente</h3>
+          <h3 className="text-lg font-bold text-d7-orange-t">Identificacao do Cliente</h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             <div className="md:col-span-2">
               <Label>Nome / Razao Social *</Label>
@@ -289,10 +289,10 @@ const ProposalForm: React.FC<Props> = ({ proposal, onClose }) => {
                 }}
               />
               {clientDocument && !docValidation.valid && (
-                <p className="text-xs text-red-600 mt-1">{docValidation.message}</p>
+                <p className="text-xs text-red-400 mt-1">{docValidation.message}</p>
               )}
               {clientDocument && docValidation.valid && !docValidation.empty && (
-                <p className="text-xs text-green-700 mt-1">{docValidation.type.toUpperCase()} valido</p>
+                <p className="text-xs text-emerald-400 mt-1">{docValidation.type.toUpperCase()} valido</p>
               )}
             </div>
             <div>
@@ -313,7 +313,7 @@ const ProposalForm: React.FC<Props> = ({ proposal, onClose }) => {
 
       <Card>
         <CardContent className="p-6 space-y-4">
-          <h3 className="text-lg font-bold text-blue-900">Executivo de Vendas</h3>
+          <h3 className="text-lg font-bold text-d7-orange-t">Executivo de Vendas</h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             <div>
               <Label>Nome *</Label>
@@ -333,7 +333,7 @@ const ProposalForm: React.FC<Props> = ({ proposal, onClose }) => {
 
       <Card>
         <CardContent className="p-6 space-y-4">
-          <h3 className="text-lg font-bold text-blue-900">Cenario com Backup Online</h3>
+          <h3 className="text-lg font-bold text-d7-orange-t">Cenario com Backup Online</h3>
           <ProposalItemsEditor
             items={items}
             onChange={setItems}
@@ -349,8 +349,8 @@ const ProposalForm: React.FC<Props> = ({ proposal, onClose }) => {
         <CardContent className="p-6 space-y-4">
           <div className="flex items-start justify-between gap-4 flex-wrap">
             <div>
-              <h3 className="text-lg font-bold text-blue-900">Conteudo do PDF</h3>
-              <p className="text-xs text-gray-500 mt-1">Marque as secoes que deseja incluir. Quanto menos secoes, mais curto o documento.</p>
+              <h3 className="text-lg font-bold text-d7-orange-t">Conteudo do PDF</h3>
+              <p className="text-xs text-muted-foreground mt-1">Marque as secoes que deseja incluir. Quanto menos secoes, mais curto o documento.</p>
             </div>
             <div className="flex gap-2">
               <Button type="button" size="sm" variant="outline" onClick={() => setSections(MINIMAL_SECTIONS)}>Apenas comercial</Button>
@@ -362,23 +362,23 @@ const ProposalForm: React.FC<Props> = ({ proposal, onClose }) => {
             {SECTION_LABELS.map(({ key, label, hint }) => (
               <label
                 key={key}
-                className="flex items-center gap-3 p-3 rounded-md border border-gray-200 hover:border-blue-300 cursor-pointer transition-colors"
+                className="flex items-center gap-3 p-3 rounded-md border border-border hover:border-primary/60 cursor-pointer transition-colors"
               >
                 <Checkbox checked={sections[key]} onCheckedChange={() => toggleSection(key)} />
                 <div className="flex-1">
-                  <div className="text-sm font-medium text-gray-800">{label}</div>
-                  <div className="text-xs text-gray-500">{hint}</div>
+                  <div className="text-sm font-medium text-foreground">{label}</div>
+                  <div className="text-xs text-muted-foreground">{hint}</div>
                 </div>
               </label>
             ))}
           </div>
 
           <div className="pt-3 border-t mt-2">
-            <label className="flex items-center gap-3 p-3 rounded-md border border-gray-200 hover:border-blue-300 cursor-pointer transition-colors">
+            <label className="flex items-center gap-3 p-3 rounded-md border border-border hover:border-primary/60 cursor-pointer transition-colors">
               <Checkbox checked={showAltatekLogo} onCheckedChange={(v) => setShowAltatekLogo(!!v)} />
               <div className="flex-1">
-                <div className="text-sm font-medium text-gray-800">Exibir selo "Revenda Autorizada Altatek"</div>
-                <div className="text-xs text-gray-500">Inclui a logo Altatek na capa do PDF (use apenas para clientes em que essa parceria e relevante).</div>
+                <div className="text-sm font-medium text-foreground">Exibir selo "Revenda Autorizada Altatek"</div>
+                <div className="text-xs text-muted-foreground">Inclui a logo Altatek na capa do PDF (use apenas para clientes em que essa parceria e relevante).</div>
               </div>
             </label>
           </div>
@@ -397,7 +397,7 @@ const ProposalForm: React.FC<Props> = ({ proposal, onClose }) => {
 
       <Card>
         <CardContent className="p-6 space-y-4">
-          <h3 className="text-lg font-bold text-blue-900">Observacoes</h3>
+          <h3 className="text-lg font-bold text-d7-orange-t">Observacoes</h3>
           <Textarea rows={4} value={notes} onChange={(e) => setNotes(e.target.value)} placeholder="Informacoes adicionais para o cliente (opcional)" />
         </CardContent>
       </Card>
@@ -406,7 +406,7 @@ const ProposalForm: React.FC<Props> = ({ proposal, onClose }) => {
         <ProposalSignatureLinksManager proposalId={proposal.id} />
       )}
 
-      <div className="flex flex-wrap gap-2 justify-end sticky bottom-0 bg-white py-3 border-t">
+      <div className="flex flex-wrap gap-2 justify-end sticky bottom-0 bg-card py-3 border-t">
         <Button variant="outline" onClick={onClose} disabled={saveMutation.isPending}>Cancelar</Button>
         <Button variant="outline" onClick={() => handlePreview('modelo03')} disabled={!!previewLoading || saveMutation.isPending}>
           {previewLoading === 'modelo03' ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : <Eye className="w-4 h-4 mr-2" />}
@@ -416,7 +416,7 @@ const ProposalForm: React.FC<Props> = ({ proposal, onClose }) => {
           {saveMutation.isPending ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : <Save className="w-4 h-4 mr-2" />}
           Salvar Rascunho
         </Button>
-        <Button onClick={() => saveMutation.mutate({ finalize: true })} disabled={saveMutation.isPending} className="bg-blue-900 hover:bg-blue-800">
+        <Button onClick={() => saveMutation.mutate({ finalize: true })} disabled={saveMutation.isPending} className="bg-primary hover:bg-d7-orange-d">
           {saveMutation.isPending ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : <FileDown className="w-4 h-4 mr-2" />}
           Finalizar e Gerar PDF
         </Button>
@@ -425,12 +425,12 @@ const ProposalForm: React.FC<Props> = ({ proposal, onClose }) => {
       <Dialog open={!!previewPages} onOpenChange={(o) => { if (!o) setPreviewPages(null); }}>
         <DialogContent className="max-w-5xl w-[95vw] h-[90vh] flex flex-col p-0">
           <DialogHeader className="px-6 py-3 border-b flex-row items-center justify-between gap-4 space-y-0">
-            <DialogTitle className="text-blue-900">
+            <DialogTitle className="text-d7-orange-t">
               Previa da Proposta {previewPages ? `- ${previewPages.length} pagina(s)` : ''}
             </DialogTitle>
-            <span className="text-xs text-gray-500 mr-8">Visualizacao aproximada - finalize para baixar o PDF</span>
+            <span className="text-xs text-muted-foreground mr-8">Visualizacao aproximada - finalize para baixar o PDF</span>
           </DialogHeader>
-          <div className="flex-1 overflow-auto bg-gray-200 p-4">
+          <div className="flex-1 overflow-auto bg-muted p-4">
             <div className="mx-auto max-w-3xl space-y-4">
               {previewPages?.map((src, i) => (
                 src.startsWith('data:application/pdf') ? (

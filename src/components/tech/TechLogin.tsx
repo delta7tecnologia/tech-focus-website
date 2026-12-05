@@ -75,8 +75,8 @@ const TechLogin = () => {
     <div className="max-w-md mx-auto">
       <Card>
         <CardHeader className="text-center">
-          <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
-            <Lock className="w-8 h-8 text-blue-600" />
+          <div className="w-16 h-16 bg-primary/15 rounded-full flex items-center justify-center mx-auto mb-4">
+            <Lock className="w-8 h-8 text-d7-orange-t" />
           </div>
           <CardTitle>{getTitle()}</CardTitle>
           <CardDescription>{getDescription()}</CardDescription>
@@ -122,7 +122,7 @@ const TechLogin = () => {
               <div className="text-right">
                 <button
                   type="button"
-                  className="text-sm text-blue-600 hover:underline"
+                  className="text-sm text-d7-orange-t hover:underline"
                   onClick={() => setMode('forgot')}
                 >
                   Esqueci minha senha
@@ -143,7 +143,7 @@ const TechLogin = () => {
             {mode === 'forgot' ? (
               <button
                 type="button"
-                className="text-sm text-blue-600 hover:underline flex items-center justify-center gap-1 mx-auto"
+                className="text-sm text-d7-orange-t hover:underline flex items-center justify-center gap-1 mx-auto"
                 onClick={() => setMode('login')}
               >
                 <ArrowLeft className="w-3 h-3" /> Voltar ao login
@@ -151,7 +151,7 @@ const TechLogin = () => {
             ) : (
               <button
                 type="button"
-                className="text-sm text-blue-600 hover:underline"
+                className="text-sm text-d7-orange-t hover:underline"
                 onClick={() => setMode(mode === 'register' ? 'login' : 'register')}
               >
                 {mode === 'register' ? 'Já tem conta? Faça login' : 'Não tem conta? Cadastre-se'}

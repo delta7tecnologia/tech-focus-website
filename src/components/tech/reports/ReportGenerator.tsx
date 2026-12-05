@@ -380,19 +380,19 @@ const ReportGenerator: React.FC<Props> = ({ onSaved, draft }) => {
   return (
     <div className="space-y-6">
       {/* Cabeçalho timbrado */}
-      <Card className="border-blue-900 border-t-4">
+      <Card className="border-primary border-t-4">
         <CardContent className="p-6">
           <div className="flex flex-col sm:flex-row sm:justify-between sm:items-end gap-3">
             <div className="flex items-center gap-3">
               <img src={delta7Logo} alt="Delta7" className="h-10 w-auto" />
               <div>
-                <h3 className="text-xl font-bold text-blue-900">DELTA7 SOLUÇÕES EM TECNOLOGIA</h3>
-                <p className="text-sm text-gray-500">
+                <h3 className="text-xl font-bold text-d7-orange-t">DELTA7 SOLUÇÕES EM TECNOLOGIA</h3>
+                <p className="text-sm text-muted-foreground">
                   {draftId ? `Editando rascunho ${reportNumber}` : 'Novo Laudo Técnico de Atendimento'}
                 </p>
               </div>
             </div>
-            <div className="text-sm text-gray-500">
+            <div className="text-sm text-muted-foreground">
               <span className="font-medium">Data/Hora:</span> {now}
             </div>
           </div>
@@ -402,7 +402,7 @@ const ReportGenerator: React.FC<Props> = ({ onSaved, draft }) => {
       {/* Identificação */}
       <Card>
         <CardContent className="p-6 space-y-4">
-          <h4 className="font-semibold text-blue-900 border-l-4 border-blue-900 pl-3">Identificação</h4>
+          <h4 className="font-semibold text-d7-orange-t border-l-4 border-primary pl-3">Identificação</h4>
           <div className="grid sm:grid-cols-2 gap-4">
             <div className="relative">
               <Label>Cliente / Empresa *</Label>
@@ -414,10 +414,10 @@ const ReportGenerator: React.FC<Props> = ({ onSaved, draft }) => {
                 placeholder="Digite ou selecione"
               />
               {showCompanyDropdown && filteredCompanies.length > 0 && (
-                <div className="absolute z-10 mt-1 w-full bg-white border rounded-md shadow-lg max-h-40 overflow-auto">
+                <div className="absolute z-10 mt-1 w-full bg-card border rounded-md shadow-lg max-h-40 overflow-auto">
                   {filteredCompanies.slice(0, 8).map((c) => (
                     <button key={c} type="button"
-                      className="w-full text-left px-3 py-2 hover:bg-blue-50 text-sm"
+                      className="w-full text-left px-3 py-2 hover:bg-primary/10 text-sm"
                       onClick={() => { update('companyName', c); setShowCompanyDropdown(false); }}>
                       {c}
                     </button>
@@ -444,7 +444,7 @@ const ReportGenerator: React.FC<Props> = ({ onSaved, draft }) => {
       {/* Triagem */}
       <Card>
         <CardContent className="p-6 space-y-4">
-          <h4 className="font-semibold text-blue-900 border-l-4 border-blue-900 pl-3">1. Triagem</h4>
+          <h4 className="font-semibold text-d7-orange-t border-l-4 border-primary pl-3">1. Triagem</h4>
           <div>
             <Label>Estado geral do equipamento *</Label>
             <RadioGroup value={form.estado} onValueChange={(v) => update('estado', v)} className="flex gap-6 mt-2">
@@ -477,7 +477,7 @@ const ReportGenerator: React.FC<Props> = ({ onSaved, draft }) => {
       {/* Diagnóstico */}
       <Card>
         <CardContent className="p-6 space-y-4">
-          <h4 className="font-semibold text-blue-900 border-l-4 border-blue-900 pl-3">2. Diagnóstico</h4>
+          <h4 className="font-semibold text-d7-orange-t border-l-4 border-primary pl-3">2. Diagnóstico</h4>
           <div>
             <Label>Testes realizados</Label>
             <Textarea rows={3} value={form.testes} onChange={(e) => update('testes', e.target.value)} placeholder="Descreva os testes executados (boot, memória, disco, rede...)" />
@@ -496,7 +496,7 @@ const ReportGenerator: React.FC<Props> = ({ onSaved, draft }) => {
       {/* Conclusão */}
       <Card>
         <CardContent className="p-6 space-y-4">
-          <h4 className="font-semibold text-blue-900 border-l-4 border-blue-900 pl-3">3. Conclusão</h4>
+          <h4 className="font-semibold text-d7-orange-t border-l-4 border-primary pl-3">3. Conclusão</h4>
           <div>
             <Label>Recomendações ao cliente</Label>
             <Textarea rows={3} value={form.recomendacoes} onChange={(e) => update('recomendacoes', e.target.value)} placeholder="Orientações de uso, manutenções preventivas, próximas etapas..." />
@@ -519,7 +519,7 @@ const ReportGenerator: React.FC<Props> = ({ onSaved, draft }) => {
       <Card>
         <CardContent className="p-6 space-y-4">
           <div className="flex items-center justify-between gap-2 flex-wrap">
-            <h4 className="font-semibold text-blue-900 border-l-4 border-blue-900 pl-3">4. Evidências fotográficas</h4>
+            <h4 className="font-semibold text-d7-orange-t border-l-4 border-primary pl-3">4. Evidências fotográficas</h4>
             <div className="flex gap-2">
               <Button type="button" variant="outline" size="sm" onClick={() => fileInputRef.current?.click()}>
                 <Camera className="w-4 h-4 mr-2" /> Adicionar fotos
@@ -532,17 +532,17 @@ const ReportGenerator: React.FC<Props> = ({ onSaved, draft }) => {
           </div>
 
           {photos.length === 0 ? (
-            <p className="text-sm text-gray-500 text-center py-6">Nenhuma evidência adicionada. Use "Adicionar fotos" (upload) ou "Adicionar link" (nuvem externa).</p>
+            <p className="text-sm text-muted-foreground text-center py-6">Nenhuma evidência adicionada. Use "Adicionar fotos" (upload) ou "Adicionar link" (nuvem externa).</p>
           ) : (
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
               {photos.map((p) => (
                 <div key={p.id} className="space-y-2">
                   <div className="relative">
                     {p.external ? (
-                      <div className="w-full h-32 rounded border border-dashed bg-purple-50 flex flex-col items-center justify-center p-2 text-center">
-                        <Link2 className="w-5 h-5 text-purple-700 mb-1" />
-                        <span className="text-[10px] font-semibold text-purple-700 uppercase">{p.externalProvider}</span>
-                        <a href={p.externalUrl} target="_blank" rel="noopener noreferrer" className="text-[10px] text-blue-700 underline truncate w-full mt-1">
+                      <div className="w-full h-32 rounded border border-dashed bg-purple-500/10 flex flex-col items-center justify-center p-2 text-center">
+                        <Link2 className="w-5 h-5 text-purple-400 mb-1" />
+                        <span className="text-[10px] font-semibold text-purple-400 uppercase">{p.externalProvider}</span>
+                        <a href={p.externalUrl} target="_blank" rel="noopener noreferrer" className="text-[10px] text-d7-orange-t underline truncate w-full mt-1">
                           {p.externalUrl}
                         </a>
                       </div>
@@ -571,14 +571,14 @@ const ReportGenerator: React.FC<Props> = ({ onSaved, draft }) => {
             ? <><Loader2 className="w-4 h-4 mr-2 animate-spin" /> Salvando...</>
             : <><Save className="w-4 h-4 mr-2" /> Salvar rascunho</>}
         </Button>
-        <Button type="button" className="bg-blue-900 hover:bg-blue-800" onClick={handleGenerate} disabled={generateMutation.isPending || saveDraftMutation.isPending}>
+        <Button type="button" className="bg-primary hover:bg-d7-orange-d" onClick={handleGenerate} disabled={generateMutation.isPending || saveDraftMutation.isPending}>
           {generateMutation.isPending
             ? <><Loader2 className="w-4 h-4 mr-2 animate-spin" /> Gerando...</>
             : <><Eye className="w-4 h-4 mr-2" /> Pré-visualizar e gerar PDF</>}
         </Button>
       </div>
 
-      <p className="text-xs text-gray-400 text-center flex items-center justify-center gap-1">
+      <p className="text-xs text-muted-foreground/80 text-center flex items-center justify-center gap-1">
         <FileSignature className="w-3 h-3" />
         Cada laudo recebe um hash SHA-256 único de integridade.
       </p>

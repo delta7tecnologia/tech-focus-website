@@ -86,19 +86,19 @@ const ItSupportProposalSignatureLinksManager: React.FC<Props> = ({ proposalId })
   };
 
   const getStatus = (link: any) => {
-    if (link.signed_at) return { label: 'Assinado', icon: CheckCircle2, color: 'bg-green-100 text-green-800' };
-    if (new Date(link.expires_at) < new Date()) return { label: 'Expirado', icon: XCircle, color: 'bg-red-100 text-red-800' };
-    return { label: 'Pendente', icon: Clock, color: 'bg-amber-100 text-amber-800' };
+    if (link.signed_at) return { label: 'Assinado', icon: CheckCircle2, color: 'bg-emerald-500/15 text-emerald-300' };
+    if (new Date(link.expires_at) < new Date()) return { label: 'Expirado', icon: XCircle, color: 'bg-red-500/15 text-red-300' };
+    return { label: 'Pendente', icon: Clock, color: 'bg-amber-500/15 text-amber-300' };
   };
 
   return (
-    <Card className="border-blue-200">
+    <Card className="border-primary/30">
       <CardContent className="p-6 space-y-4">
         <div className="flex items-center gap-2">
-          <Link2 className="w-5 h-5 text-blue-900" />
-          <h4 className="font-semibold text-blue-900">Links de assinatura remota</h4>
+          <Link2 className="w-5 h-5 text-d7-orange-t" />
+          <h4 className="font-semibold text-d7-orange-t">Links de assinatura remota</h4>
         </div>
-        <p className="text-xs text-gray-600">
+        <p className="text-xs text-muted-foreground">
           Gere um link único (válido por 7 dias) para o cliente aceitar o contrato sem precisar fazer login.
         </p>
 
@@ -117,16 +117,16 @@ const ItSupportProposalSignatureLinksManager: React.FC<Props> = ({ proposalId })
             type="button"
             onClick={() => createMutation.mutate()}
             disabled={createMutation.isPending}
-            className="bg-blue-900 hover:bg-blue-800 h-9"
+            className="bg-primary hover:bg-d7-orange-d h-9"
           >
             {createMutation.isPending ? <Loader2 className="w-4 h-4 animate-spin" /> : <><Link2 className="w-4 h-4 mr-2" />Gerar link</>}
           </Button>
         </div>
 
         {isLoading ? (
-          <p className="text-sm text-gray-500">Carregando...</p>
+          <p className="text-sm text-muted-foreground">Carregando...</p>
         ) : links.length === 0 ? (
-          <p className="text-sm text-gray-500 italic">Nenhum link de assinatura gerado.</p>
+          <p className="text-sm text-muted-foreground italic">Nenhum link de assinatura gerado.</p>
         ) : (
           <div className="border rounded-md divide-y">
             {links.map((link: any) => {
@@ -135,11 +135,11 @@ const ItSupportProposalSignatureLinksManager: React.FC<Props> = ({ proposalId })
               return (
                 <div key={link.id} className="p-3 flex flex-wrap items-center gap-3 text-sm">
                   <Badge variant="outline">{ROLE_LABEL[link.signer_role]}</Badge>
-                  <span className="font-medium text-gray-900">{link.signer_name || '—'}</span>
+                  <span className="font-medium text-foreground">{link.signer_name || '—'}</span>
                   <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs ${status.color}`}>
                     <StatusIcon className="w-3 h-3" /> {status.label}
                   </span>
-                  <span className="text-xs text-gray-500 ml-auto">
+                  <span className="text-xs text-muted-foreground ml-auto">
                     {link.signed_at
                       ? `Assinou ${new Date(link.signed_at).toLocaleString('pt-BR')}`
                       : `Expira ${new Date(link.expires_at).toLocaleDateString('pt-BR')}`}
@@ -150,7 +150,7 @@ const ItSupportProposalSignatureLinksManager: React.FC<Props> = ({ proposalId })
                     </Button>
                   )}
                   <Button type="button" size="sm" variant="ghost" onClick={() => deleteMutation.mutate(link.id)}>
-                    <Trash2 className="w-3 h-3 text-red-600" />
+                    <Trash2 className="w-3 h-3 text-red-400" />
                   </Button>
                 </div>
               );

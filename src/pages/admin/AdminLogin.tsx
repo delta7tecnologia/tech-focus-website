@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import logoDark from '@/assets/logo.png';
+import logoDark from '@/assets/site/logo-delta7-dell.png';
 import { useNavigate } from 'react-router-dom';
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -80,17 +80,17 @@ const AdminLogin = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-600 to-blue-800 flex items-center justify-center p-4">
-      <Card className="w-full max-w-md shadow-2xl">
+    <div className="min-h-screen bg-background bg-[radial-gradient(ellipse_at_top_right,rgba(249,115,22,0.18),transparent_55%),radial-gradient(ellipse_at_bottom_left,rgba(14,165,233,0.08),transparent_50%)] text-foreground flex items-center justify-center p-4">
+      <Card className="w-full max-w-md border-border/80 bg-card/95 shadow-[0_30px_80px_rgba(0,0,0,0.45)] backdrop-blur">
         <CardHeader className="text-center">
-          <img src={logoDark} alt="Delta7" className="h-12 mx-auto mb-4" />
-          <CardTitle className="text-2xl">Painel Administrativo</CardTitle>
+          <img src={logoDark} alt="Delta7" className="h-14 w-auto mx-auto mb-5" />
+          <CardTitle className="text-2xl font-extrabold tracking-tight">Painel Administrativo</CardTitle>
           <CardDescription>Faça login para acessar o painel</CardDescription>
         </CardHeader>
         <CardContent>
           <form onSubmit={handleLogin} className="space-y-4">
             {error && (
-              <div className="flex items-center gap-2 p-3 bg-red-50 text-red-600 rounded-lg text-sm">
+              <div className="flex items-center gap-2 p-3 bg-red-500/10 text-red-400 rounded-lg text-sm">
                 <AlertCircle className="w-4 h-4" />
                 {error}
               </div>
@@ -99,7 +99,7 @@ const AdminLogin = () => {
             <div className="space-y-2">
               <Label htmlFor="email">E-mail</Label>
               <div className="relative">
-                <Mail className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
+                <Mail className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground/80 w-4 h-4" />
                 <Input
                   id="email"
                   type="email"
@@ -115,7 +115,7 @@ const AdminLogin = () => {
             <div className="space-y-2">
               <Label htmlFor="password">Senha</Label>
               <div className="relative">
-                <Lock className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
+                <Lock className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground/80 w-4 h-4" />
                 <Input
                   id="password"
                   type="password"
@@ -130,7 +130,7 @@ const AdminLogin = () => {
 
             <Button 
               type="submit" 
-              className="w-full bg-blue-600 hover:bg-blue-700"
+              className="w-full bg-primary hover:bg-d7-orange-d"
               disabled={loading}
             >
               {loading ? 'Entrando...' : 'Entrar'}
@@ -156,14 +156,14 @@ const AdminLogin = () => {
                   toast({ title: "E-mail enviado!", description: "Verifique sua caixa de entrada para redefinir a senha." });
                 }
               }}
-              className="text-sm text-blue-600 hover:underline"
+              className="text-sm text-d7-orange-t hover:underline"
             >
               Esqueci minha senha
             </button>
           </div>
 
           <div className="mt-2 text-center">
-            <a href="/" className="text-sm text-gray-500 hover:text-blue-600">
+            <a href="/" className="text-sm text-muted-foreground hover:text-d7-orange-t">
               ← Voltar ao site
             </a>
           </div>

@@ -176,8 +176,8 @@ const AdminFiles = () => {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
-          <h2 className="text-2xl font-bold text-gray-900">Arquivos Técnicos</h2>
-          <p className="text-gray-500">Gerencie os arquivos da área técnica</p>
+          <h2 className="text-2xl font-bold text-foreground">Arquivos Técnicos</h2>
+          <p className="text-muted-foreground">Gerencie os arquivos da área técnica</p>
         </div>
         <Dialog open={isUploadOpen} onOpenChange={setIsUploadOpen}>
           <DialogTrigger asChild>
@@ -218,7 +218,7 @@ const AdminFiles = () => {
       </div>
 
       <div className="relative">
-        <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+        <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground/80" />
         <Input
           className="pl-10"
           placeholder="Buscar arquivos..."
@@ -228,12 +228,12 @@ const AdminFiles = () => {
       </div>
 
       {isLoading ? (
-        <div className="text-center py-12 text-gray-500">Carregando...</div>
+        <div className="text-center py-12 text-muted-foreground">Carregando...</div>
       ) : !filtered?.length ? (
         <Card>
           <CardContent className="py-12 text-center">
-            <FileText className="w-12 h-12 text-gray-300 mx-auto mb-4" />
-            <p className="text-gray-500">Nenhum arquivo encontrado</p>
+            <FileText className="w-12 h-12 text-muted-foreground/60 mx-auto mb-4" />
+            <p className="text-muted-foreground">Nenhum arquivo encontrado</p>
           </CardContent>
         </Card>
       ) : (
@@ -243,16 +243,16 @@ const AdminFiles = () => {
               <CardContent className="p-4 sm:p-6">
                 <div className="flex items-center justify-between gap-4">
                   <div className="flex items-center gap-4 min-w-0">
-                    <div className="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center flex-shrink-0">
-                      <FileText className="w-5 h-5 text-blue-600" />
+                    <div className="w-10 h-10 bg-primary/15 rounded-lg flex items-center justify-center flex-shrink-0">
+                      <FileText className="w-5 h-5 text-d7-orange-t" />
                     </div>
                     <div className="min-w-0">
-                      <p className="font-semibold text-gray-900 truncate">{f.title}</p>
-                      <p className="text-xs text-gray-500 truncate">{f.file_name} · {formatSize(f.file_size)}</p>
-                      {f.description && <p className="text-sm text-gray-500 mt-1">{f.description}</p>}
+                      <p className="font-semibold text-foreground truncate">{f.title}</p>
+                      <p className="text-xs text-muted-foreground truncate">{f.file_name} · {formatSize(f.file_size)}</p>
+                      {f.description && <p className="text-sm text-muted-foreground mt-1">{f.description}</p>}
                       <div className="flex items-center gap-2 mt-1">
                         <Badge variant="secondary" className="text-xs">{f.category}</Badge>
-                        <span className="text-xs text-gray-400">
+                        <span className="text-xs text-muted-foreground/80">
                           {new Date(f.created_at).toLocaleDateString('pt-BR')}
                         </span>
                       </div>
@@ -268,7 +268,7 @@ const AdminFiles = () => {
                     <Button
                       size="icon"
                       variant="ghost"
-                      className="text-red-600"
+                      className="text-red-400"
                       onClick={() => setDeleteFile({ id: f.id, filePath: f.file_path, title: f.title })}
                       title="Excluir"
                     >

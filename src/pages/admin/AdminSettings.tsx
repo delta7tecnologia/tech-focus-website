@@ -49,7 +49,7 @@ const AdminSettings = () => {
 
   return (
     <div className="max-w-lg">
-      <h2 className="text-2xl font-bold text-gray-900 mb-6">Configurações</h2>
+      <h2 className="text-2xl font-bold text-foreground mb-6">Configurações</h2>
 
       <Card>
         <CardHeader>
@@ -72,7 +72,7 @@ const AdminSettings = () => {
                   placeholder="••••••••"
                   required
                 />
-                <button type="button" onClick={() => setShowNew(!showNew)} className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400">
+                <button type="button" onClick={() => setShowNew(!showNew)} className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground/80">
                   {showNew ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </button>
               </div>
@@ -89,13 +89,13 @@ const AdminSettings = () => {
                   placeholder="••••••••"
                   required
                 />
-                <button type="button" onClick={() => setShowConfirm(!showConfirm)} className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400">
+                <button type="button" onClick={() => setShowConfirm(!showConfirm)} className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground/80">
                   {showConfirm ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </button>
               </div>
             </div>
 
-            <Button type="submit" className="w-full bg-blue-600 hover:bg-blue-700" disabled={loading}>
+            <Button type="submit" className="w-full bg-primary hover:bg-d7-orange-d" disabled={loading}>
               {loading ? 'Alterando...' : 'Alterar Senha'}
             </Button>
           </form>

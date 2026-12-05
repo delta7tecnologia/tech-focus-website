@@ -125,7 +125,7 @@ const VmItemsEditor: React.FC<Props> = ({ vms, onChange }) => {
               variant="outline"
               size="sm"
               onClick={() => addTemplate(tpl)}
-              className="text-xs border-blue-300 text-blue-700 hover:bg-blue-50"
+              className="text-xs border-primary/50 text-d7-orange-t hover:bg-primary/10"
             >
               <Server className="w-3 h-3 mr-1" />
               {tpl.nome}
@@ -138,7 +138,7 @@ const VmItemsEditor: React.FC<Props> = ({ vms, onChange }) => {
       {vms.length > 0 && (
         <div className="border rounded-lg overflow-hidden">
           <table className="w-full text-sm">
-            <thead className="bg-gray-800 text-white">
+            <thead className="bg-d7-card2 text-white">
               <tr>
                 <th className="text-left px-3 py-2">Nome / Identificacao</th>
                 <th className="text-left px-2 py-2">Funcao</th>
@@ -158,7 +158,7 @@ const VmItemsEditor: React.FC<Props> = ({ vms, onChange }) => {
 
                 return (
                   <React.Fragment key={idx}>
-                    <tr className={idx % 2 === 0 ? 'bg-gray-50' : 'bg-white'}>
+                    <tr className={idx % 2 === 0 ? 'bg-muted/40' : 'bg-card'}>
                       <td className="px-2 py-1">
                         <Input
                           value={vm.nome}
@@ -177,7 +177,7 @@ const VmItemsEditor: React.FC<Props> = ({ vms, onChange }) => {
                       </td>
                       <td className="px-2 py-1">
                         {cloud ? (
-                          <span className="block text-center text-xs text-gray-400">—</span>
+                          <span className="block text-center text-xs text-muted-foreground/80">—</span>
                         ) : (
                           <Input
                             type="number"
@@ -185,19 +185,19 @@ const VmItemsEditor: React.FC<Props> = ({ vms, onChange }) => {
                             max={32}
                             value={vm.vcpus}
                             onChange={(e) => update(idx, { vcpus: Number(e.target.value) })}
-                            className={`h-8 text-xs text-center ${vm._vcpusBase && vm.vcpus > vm._vcpusBase ? 'border-amber-400 bg-amber-50' : ''}`}
+                            className={`h-8 text-xs text-center ${vm._vcpusBase && vm.vcpus > vm._vcpusBase ? 'border-amber-500/50 bg-amber-500/10' : ''}`}
                           />
                         )}
                       </td>
                       <td className="px-2 py-1">
                         {cloud ? (
-                          <span className="block text-center text-xs text-gray-400">—</span>
+                          <span className="block text-center text-xs text-muted-foreground/80">—</span>
                         ) : (
                           <Input
                             value={vm.ram}
                             onChange={(e) => update(idx, { ram: e.target.value })}
                             placeholder="4 GB"
-                            className={`h-8 text-xs text-center ${vm._ramBase && parseGb(vm.ram) > vm._ramBase ? 'border-amber-400 bg-amber-50' : ''}`}
+                            className={`h-8 text-xs text-center ${vm._ramBase && parseGb(vm.ram) > vm._ramBase ? 'border-amber-500/50 bg-amber-500/10' : ''}`}
                           />
                         )}
                       </td>
@@ -211,7 +211,7 @@ const VmItemsEditor: React.FC<Props> = ({ vms, onChange }) => {
                       </td>
                       <td className="px-2 py-1">
                         {cloud ? (
-                          <span className="block text-xs text-gray-400">Nuvem</span>
+                          <span className="block text-xs text-muted-foreground/80">Nuvem</span>
                         ) : (
                           <Input
                             value={vm.so}
@@ -228,7 +228,7 @@ const VmItemsEditor: React.FC<Props> = ({ vms, onChange }) => {
                           step="0.01"
                           value={vm.preco}
                           onChange={(e) => update(idx, { preco: Number(e.target.value) })}
-                          className="h-8 text-xs text-right font-medium text-orange-700"
+                          className="h-8 text-xs text-right font-medium text-orange-400"
                         />
                       </td>
                       <td className="px-2 py-1 text-center">
@@ -246,9 +246,9 @@ const VmItemsEditor: React.FC<Props> = ({ vms, onChange }) => {
 
                     {/* Sugestao de preco */}
                     {temSugestao && (
-                      <tr className={idx % 2 === 0 ? 'bg-gray-50' : 'bg-white'}>
+                      <tr className={idx % 2 === 0 ? 'bg-muted/40' : 'bg-card'}>
                         <td colSpan={6} className="px-3 pb-2 pt-0">
-                          <div className="flex items-center gap-1.5 text-xs text-amber-700">
+                          <div className="flex items-center gap-1.5 text-xs text-amber-400">
                             <TrendingUp className="w-3.5 h-3.5 shrink-0" />
                             <span>
                               Recursos acima do padrao do template.
@@ -262,7 +262,7 @@ const VmItemsEditor: React.FC<Props> = ({ vms, onChange }) => {
                             size="sm"
                             variant="outline"
                             onClick={() => aplicarSugestao(idx, sugerido!)}
-                            className="h-6 text-xs border-amber-400 text-amber-700 hover:bg-amber-50 px-2"
+                            className="h-6 text-xs border-amber-500/50 text-amber-400 hover:bg-amber-500/10 px-2"
                           >
                             Aplicar
                           </Button>
@@ -275,11 +275,11 @@ const VmItemsEditor: React.FC<Props> = ({ vms, onChange }) => {
               })}
 
               {/* Total */}
-              <tr className="bg-orange-50 border-t-2 border-orange-200">
-                <td className="px-3 py-2 font-bold text-xs text-orange-700" colSpan={2}>TOTAL MENSAL</td>
-                <td className="px-2 py-2 text-center font-bold text-xs text-orange-700">{totalVcpus > 0 ? `${totalVcpus} vCPUs` : ''}</td>
+              <tr className="bg-orange-500/10 border-t-2 border-orange-500/30">
+                <td className="px-3 py-2 font-bold text-xs text-orange-400" colSpan={2}>TOTAL MENSAL</td>
+                <td className="px-2 py-2 text-center font-bold text-xs text-orange-400">{totalVcpus > 0 ? `${totalVcpus} vCPUs` : ''}</td>
                 <td colSpan={3}></td>
-                <td className="px-2 py-2 text-right font-bold text-sm text-orange-700">{formatBRL(totalPreco)}</td>
+                <td className="px-2 py-2 text-right font-bold text-sm text-orange-400">{formatBRL(totalPreco)}</td>
                 <td></td>
               </tr>
             </tbody>
@@ -288,13 +288,13 @@ const VmItemsEditor: React.FC<Props> = ({ vms, onChange }) => {
       )}
 
       {vms.length === 0 && (
-        <p className="text-sm text-gray-400 italic text-center py-6 border rounded-lg border-dashed">
+        <p className="text-sm text-muted-foreground/80 italic text-center py-6 border rounded-lg border-dashed">
           Nenhum item adicionado. Use os templates acima ou adicione uma VM personalizada.
         </p>
       )}
 
       {vms.length > 0 && (
-        <p className="text-xs text-gray-400 italic">
+        <p className="text-xs text-muted-foreground/80 italic">
           * O preco de cada item pode ser editado diretamente. Os planos de contratacao sao calculados automaticamente com base no total acima.
         </p>
       )}

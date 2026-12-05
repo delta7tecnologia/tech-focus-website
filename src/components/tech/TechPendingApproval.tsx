@@ -11,14 +11,14 @@ const TechPendingApproval = () => {
     <div className="max-w-md mx-auto">
       <Card>
         <CardContent className="py-12 text-center">
-          <div className="w-16 h-16 bg-yellow-100 rounded-full flex items-center justify-center mx-auto mb-4">
-            <Clock className="w-8 h-8 text-yellow-600" />
+          <div className="w-16 h-16 bg-amber-500/15 rounded-full flex items-center justify-center mx-auto mb-4">
+            <Clock className="w-8 h-8 text-amber-400" />
           </div>
-          <h2 className="text-xl font-semibold text-gray-900 mb-2">Aguardando Aprovação</h2>
-          <p className="text-gray-600 mb-2">
+          <h2 className="text-xl font-semibold text-foreground mb-2">Aguardando Aprovação</h2>
+          <p className="text-muted-foreground mb-2">
             Olá, <strong>{user?.user_metadata?.full_name || user?.email}</strong>
           </p>
-          <p className="text-gray-500 mb-6">
+          <p className="text-muted-foreground mb-6">
             Seu cadastro está pendente de aprovação por um administrador. 
             Você receberá acesso assim que for aprovado.
           </p>

@@ -77,20 +77,20 @@ const AdminSetup = () => {
 
   if (checking) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-blue-600 to-blue-800 flex items-center justify-center">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-white"></div>
+      <div className="min-h-screen bg-background bg-[radial-gradient(ellipse_at_top_right,rgba(249,115,22,0.18),transparent_55%),radial-gradient(ellipse_at_bottom_left,rgba(14,165,233,0.08),transparent_50%)] text-foreground flex items-center justify-center">
+        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-card"></div>
       </div>
     );
   }
 
   if (hasAdmin) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-blue-600 to-blue-800 flex items-center justify-center p-4">
-        <Card className="w-full max-w-md">
+      <div className="min-h-screen bg-background bg-[radial-gradient(ellipse_at_top_right,rgba(249,115,22,0.18),transparent_55%),radial-gradient(ellipse_at_bottom_left,rgba(14,165,233,0.08),transparent_50%)] text-foreground flex items-center justify-center p-4">
+        <Card className="w-full max-w-md border-border/80 bg-card/95 shadow-[0_30px_80px_rgba(0,0,0,0.45)]">
           <CardContent className="pt-6 text-center">
-            <Shield className="w-16 h-16 text-blue-600 mx-auto mb-4" />
+            <Shield className="w-16 h-16 text-d7-orange-t mx-auto mb-4" />
             <h2 className="text-xl font-bold mb-2">Sistema já configurado</h2>
-            <p className="text-gray-500 mb-6">
+            <p className="text-muted-foreground mb-6">
               Já existe um administrador cadastrado. Faça login para acessar o painel.
             </p>
             <Button onClick={() => navigate('/admin/login')} className="w-full">
@@ -104,12 +104,12 @@ const AdminSetup = () => {
 
   if (success) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-blue-600 to-blue-800 flex items-center justify-center p-4">
-        <Card className="w-full max-w-md">
+      <div className="min-h-screen bg-background bg-[radial-gradient(ellipse_at_top_right,rgba(249,115,22,0.18),transparent_55%),radial-gradient(ellipse_at_bottom_left,rgba(14,165,233,0.08),transparent_50%)] text-foreground flex items-center justify-center p-4">
+        <Card className="w-full max-w-md border-border/80 bg-card/95 shadow-[0_30px_80px_rgba(0,0,0,0.45)]">
           <CardContent className="pt-6 text-center">
             <CheckCircle className="w-16 h-16 text-green-500 mx-auto mb-4" />
             <h2 className="text-xl font-bold mb-2">Administrador criado!</h2>
-            <p className="text-gray-500">
+            <p className="text-muted-foreground">
               Redirecionando para a página de login...
             </p>
           </CardContent>
@@ -119,13 +119,13 @@ const AdminSetup = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-600 to-blue-800 flex items-center justify-center p-4">
-      <Card className="w-full max-w-md shadow-2xl">
+    <div className="min-h-screen bg-background bg-[radial-gradient(ellipse_at_top_right,rgba(249,115,22,0.18),transparent_55%),radial-gradient(ellipse_at_bottom_left,rgba(14,165,233,0.08),transparent_50%)] text-foreground flex items-center justify-center p-4">
+      <Card className="w-full max-w-md border-border/80 bg-card/95 shadow-[0_30px_80px_rgba(0,0,0,0.45)] backdrop-blur">
         <CardHeader className="text-center">
-          <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
-            <Shield className="w-8 h-8 text-blue-600" />
+          <div className="w-16 h-16 bg-primary/15 rounded-full flex items-center justify-center mx-auto mb-4">
+            <Shield className="w-8 h-8 text-d7-orange-t" />
           </div>
-          <CardTitle className="text-2xl">Configurar Administrador</CardTitle>
+          <CardTitle className="text-2xl font-extrabold tracking-tight">Configurar Administrador</CardTitle>
           <CardDescription>
             Crie o primeiro usuário administrador para acessar o painel.
           </CardDescription>
@@ -133,7 +133,7 @@ const AdminSetup = () => {
         <CardContent>
           <form onSubmit={handleSetup} className="space-y-4">
             {error && (
-              <div className="flex items-center gap-2 p-3 bg-red-50 text-red-600 rounded-lg text-sm">
+              <div className="flex items-center gap-2 p-3 bg-red-500/10 text-red-400 rounded-lg text-sm">
                 <AlertCircle className="w-4 h-4 flex-shrink-0" />
                 {error}
               </div>
@@ -142,7 +142,7 @@ const AdminSetup = () => {
             <div className="space-y-2">
               <Label htmlFor="email">E-mail do Administrador</Label>
               <div className="relative">
-                <Mail className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
+                <Mail className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground/80 w-4 h-4" />
                 <Input
                   id="email"
                   type="email"
@@ -158,7 +158,7 @@ const AdminSetup = () => {
             <div className="space-y-2">
               <Label htmlFor="password">Senha</Label>
               <div className="relative">
-                <Lock className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
+                <Lock className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground/80 w-4 h-4" />
                 <Input
                   id="password"
                   type="password"
@@ -175,7 +175,7 @@ const AdminSetup = () => {
             <div className="space-y-2">
               <Label htmlFor="confirmPassword">Confirmar Senha</Label>
               <div className="relative">
-                <Lock className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
+                <Lock className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground/80 w-4 h-4" />
                 <Input
                   id="confirmPassword"
                   type="password"
@@ -190,7 +190,7 @@ const AdminSetup = () => {
 
             <Button 
               type="submit" 
-              className="w-full bg-blue-600 hover:bg-blue-700"
+              className="w-full bg-primary hover:bg-d7-orange-d"
               disabled={loading}
             >
               {loading ? 'Criando...' : 'Criar Administrador'}
@@ -198,7 +198,7 @@ const AdminSetup = () => {
           </form>
 
           <div className="mt-6 text-center">
-            <a href="/" className="text-sm text-gray-500 hover:text-blue-600">
+            <a href="/" className="text-sm text-muted-foreground hover:text-d7-orange-t">
               ← Voltar ao site
             </a>
           </div>

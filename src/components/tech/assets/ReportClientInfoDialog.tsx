@@ -143,19 +143,19 @@ const ReportClientInfoDialog = ({ open, onOpenChange, defaultCompany, onConfirm 
         ) : (
           <>
             {source === 'name-exact' && (
-              <div className="flex items-start gap-2 text-xs bg-green-50 text-green-700 border border-green-200 rounded p-2">
+              <div className="flex items-start gap-2 text-xs bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 rounded p-2">
                 <CheckCircle2 className="w-4 h-4 mt-0.5 shrink-0" />
                 <span>Cliente localizado pelo nome cadastrado.</span>
               </div>
             )}
             {source === 'document' && (
-              <div className="flex items-start gap-2 text-xs bg-green-50 text-green-700 border border-green-200 rounded p-2">
+              <div className="flex items-start gap-2 text-xs bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 rounded p-2">
                 <CheckCircle2 className="w-4 h-4 mt-0.5 shrink-0" />
                 <span>Cliente localizado pelo documento (CNPJ/CPF).</span>
               </div>
             )}
             {source === 'not-found' && (
-              <div className="flex items-start gap-2 text-xs bg-amber-50 text-amber-700 border border-amber-200 rounded p-2">
+              <div className="flex items-start gap-2 text-xs bg-amber-500/10 text-amber-400 border border-amber-500/30 rounded p-2">
                 <AlertCircle className="w-4 h-4 mt-0.5 shrink-0" />
                 <span>Não encontrado pelo nome. Use a busca por CNPJ/CPF abaixo ou preencha manualmente.</span>
               </div>

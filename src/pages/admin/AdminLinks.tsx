@@ -111,8 +111,8 @@ const AdminLinks = () => {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-2xl font-bold text-gray-900">Links Úteis</h2>
-          <p className="text-gray-500">Gerencie os links do portal de acesso rápido</p>
+          <h2 className="text-2xl font-bold text-foreground">Links Úteis</h2>
+          <p className="text-muted-foreground">Gerencie os links do portal de acesso rápido</p>
         </div>
         <Dialog open={isOpen} onOpenChange={setIsOpen}>
           <DialogTrigger asChild>
@@ -172,8 +172,8 @@ const AdminLinks = () => {
       ) : links?.length === 0 ? (
         <Card>
           <CardContent className="py-12 text-center">
-            <LinkIcon className="w-12 h-12 text-gray-300 mx-auto mb-4" />
-            <p className="text-gray-500">Nenhum link cadastrado</p>
+            <LinkIcon className="w-12 h-12 text-muted-foreground/60 mx-auto mb-4" />
+            <p className="text-muted-foreground">Nenhum link cadastrado</p>
           </CardContent>
         </Card>
       ) : (
@@ -183,26 +183,26 @@ const AdminLinks = () => {
               <CardContent className="p-6">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-4">
-                    <div className="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center">
-                      <LinkIcon className="w-6 h-6 text-purple-600" />
+                    <div className="w-12 h-12 bg-purple-500/15 rounded-lg flex items-center justify-center">
+                      <LinkIcon className="w-6 h-6 text-purple-400" />
                     </div>
                     <div>
                       <div className="flex items-center gap-2">
                         <span className="font-semibold">{item.title}</span>
-                        <span className="text-xs bg-purple-100 text-purple-600 px-2 py-1 rounded">{item.category}</span>
-                        {!item.is_active && <span className="text-xs bg-gray-200 px-2 py-1 rounded">Inativo</span>}
+                        <span className="text-xs bg-purple-500/15 text-purple-400 px-2 py-1 rounded">{item.category}</span>
+                        {!item.is_active && <span className="text-xs bg-muted px-2 py-1 rounded">Inativo</span>}
                       </div>
-                      <a href={item.url} target="_blank" rel="noopener noreferrer" className="text-sm text-blue-600 hover:underline flex items-center gap-1">
+                      <a href={item.url} target="_blank" rel="noopener noreferrer" className="text-sm text-d7-orange-t hover:underline flex items-center gap-1">
                         {item.url} <ExternalLink className="w-3 h-3" />
                       </a>
-                      {item.description && <p className="text-sm text-gray-500 mt-1">{item.description}</p>}
+                      {item.description && <p className="text-sm text-muted-foreground mt-1">{item.description}</p>}
                     </div>
                   </div>
                   <div className="flex gap-2">
                     <Button variant="ghost" size="icon" onClick={() => handleEdit(item)}>
                       <Pencil className="w-4 h-4" />
                     </Button>
-                    <Button variant="ghost" size="icon" className="text-red-600" onClick={() => deleteMutation.mutate(item.id)}>
+                    <Button variant="ghost" size="icon" className="text-red-400" onClick={() => deleteMutation.mutate(item.id)}>
                       <Trash2 className="w-4 h-4" />
                     </Button>
                   </div>
