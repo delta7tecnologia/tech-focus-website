@@ -49,6 +49,7 @@ import SignItSupportProposal from "./pages/SignItSupportProposal";
 import ValidateItSupportProposal from "./pages/ValidateItSupportProposal";
 import RestrictedTheme from "./components/restrito/RestrictedTheme";
 import { ConteudoProvider } from "./conteudo/ConteudoProvider";
+import RouteScroll from "./components/RouteScroll";
 
 const queryClient = new QueryClient();
 
@@ -60,6 +61,7 @@ const App = () => (
         <Toaster />
         <Sonner />
         <BrowserRouter>
+          <RouteScroll />
           <RestrictedTheme />
           <StructuredData />
           <Routes>

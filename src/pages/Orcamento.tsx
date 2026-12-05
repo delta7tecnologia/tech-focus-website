@@ -234,6 +234,8 @@ function Simulador({ rota }: { rota: Rota }) {
         </nav>
       </PageHero>
 
+      <section aria-label={`Simulador de ${pg.nome}`} data-navigation-start
+        data-navigation-ready={!isLoading && !!estado && (tipo !== 'servidor' || !carregandoCat)} className="scroll-mt-24">
       <Container className="pb-28 lg:pb-20">
         {isLoading || !estado || (tipo === 'servidor' && carregandoCat) ? (
           <div className="flex justify-center py-24"><Loader2 className="h-8 w-8 animate-spin text-d7-orange" /></div>
@@ -315,6 +317,7 @@ function Simulador({ rota }: { rota: Rota }) {
         )}
       </Container>
 
+      </section>
       {/* Barra fixa no celular com o total */}
       {calculo && !isLoading && (
         <div className="fixed inset-x-0 bottom-0 z-30 border-t border-d7-line bg-d7-bg/95 py-3 pl-4 pr-[84px] backdrop-blur lg:hidden">
