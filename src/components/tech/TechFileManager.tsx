@@ -10,7 +10,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Upload, Download, Trash2, FileText, LogOut, Search, Monitor, FileSignature, ExternalLink, Link2, ClipboardList, Briefcase, Server, HardDrive } from 'lucide-react';
-import TechAssetViewer from './TechAssetViewer';
+import PatrimoniosModulo from '@/components/patrimonios/PatrimoniosModulo';
 import TechReports from './reports/TechReports';
 import ServiceOrders from './service-orders/ServiceOrders';
 import PropostasModulo from '@/components/propostas/PropostasModulo';
@@ -319,7 +319,7 @@ const TechFileManager = () => {
         </TabsContent>
 
         <TabsContent value="assets" className="mt-4">
-          <TechAssetViewer />
+          <PatrimoniosModulo />
         </TabsContent>
 
         <TabsContent value="reports" className="mt-4">
