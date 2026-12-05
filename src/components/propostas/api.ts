@@ -172,6 +172,14 @@ export function usePedidosSite(ativo: boolean) {
   });
 }
 
+/** Exclui um pedido do site (só admin; a regra do banco barra os demais). */
+export async function excluirPedido(p: Pick<PedidoSite, 'id' | 'origem'>) {
+  if (p.origem !== 'site') throw new Error('Pedidos das páginas antigas não podem ser excluídos por aqui.');
+  const { data, error } = await db.from('pedidos_site').delete().eq('id', p.id).select('id');
+  if (error) throw error;
+  if (!data?.length) throw new Error('Sem permissão para excluir este pedido (somente administradores).');
+}
+
 export async function mudarStatusPedido(p: Pick<PedidoSite, 'id' | 'origem'>, status: string) {
   if (p.origem === 'site') {
     const { error } = await db.from('pedidos_site').update({ status }).eq('id', p.id);

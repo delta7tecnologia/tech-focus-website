@@ -6,7 +6,7 @@ import { useQueryClient } from '@tanstack/react-query';
 import { useToast } from '@/hooks/use-toast';
 import { cn } from '@/lib/utils';
 import { brl, pedidoTipo, STATUS, TIPOS, type PedidoSite, type Status, type Tipo } from './modelo';
-import { excluirProposta, mudarStatus, mudarStatusPedido, salvarProposta, useEu, useInvalidarPropostas, usePedidosSite, usePropostas, type PropostaRow } from './api';
+import { excluirPedido, excluirProposta, mudarStatus, mudarStatusPedido, salvarProposta, useEu, useInvalidarPropostas, usePedidosSite, usePropostas, type PropostaRow } from './api';
 import { baixarPdf } from './pdf';
 import EditorProposta from './EditorProposta';
 import Precos from './Precos';
@@ -88,7 +88,7 @@ export default function PropostasModulo({ tipo }: { tipo: Tipo }) {
       </div>
 
       {aba === 'propostas' && <Lista tipo={tipo} euId={eu?.id} admin={!!eu?.admin} onAbrir={(p) => setEditor({ proposta: p })} />}
-      {aba === 'pedidos' && <Pedidos tipo={tipo} onCriar={(p) => setEditor({ pedido: p })} />}
+      {aba === 'pedidos' && <Pedidos tipo={tipo} admin={!!eu?.admin} onCriar={(p) => setEditor({ pedido: p })} />}
       {aba === 'precos' && eu?.admin && <Precos tipo={tipo} />}
       {aba === 'historico' && (
         <Suspense fallback={<div className="flex justify-center py-16"><Loader2 className="h-7 w-7 animate-spin text-d7-orange" /></div>}>
@@ -290,7 +290,7 @@ const IconeBtn = ({ titulo, onClick, children, perigo, carregando }: { titulo: s
 // ---------------------------------------------------------------------
 const ROTA_SIMULADOR: Record<Tipo, string> = { backup: 'backup', vm: 'vps', servidor: 'servidores', suporte: 'suporte' };
 
-function Pedidos({ tipo, onCriar }: { tipo: Tipo; onCriar: (p: PedidoSite) => void }) {
+function Pedidos({ tipo, admin, onCriar }: { tipo: Tipo; admin: boolean; onCriar: (p: PedidoSite) => void }) {
   const { data, isLoading, isFetching, refetch } = usePedidosSite(true);
   const qc = useQueryClient();
   const { toast } = useToast();
@@ -312,6 +312,16 @@ function Pedidos({ tipo, onCriar }: { tipo: Tipo; onCriar: (p: PedidoSite) => vo
       qc.invalidateQueries({ queryKey: ['pedidos-site'] });
     } catch (e: any) {
       toast({ title: 'Não foi possível mudar o status', description: e?.message, variant: 'destructive' });
+    }
+  };
+  const excluir = async (p: PedidoSite) => {
+    if (!confirm(`Excluir o pedido ${p.numero} de ${p.empresa || p.nome}? Não dá para desfazer.`)) return;
+    try {
+      await excluirPedido(p);
+      qc.invalidateQueries({ queryKey: ['pedidos-site'] });
+      toast({ title: 'Pedido excluído', description: p.numero });
+    } catch (e: any) {
+      toast({ title: 'Não foi possível excluir', description: e?.message, variant: 'destructive' });
     }
   };
 
@@ -377,6 +387,9 @@ function Pedidos({ tipo, onCriar }: { tipo: Tipo; onCriar: (p: PedidoSite) => vo
                   >
                     <FilePlus className="h-4 w-4" /> Criar proposta
                   </button>
+                  {admin && p.origem === 'site' && (
+                    <IconeBtn titulo="Excluir pedido" perigo onClick={() => excluir(p)}><Trash2 className="h-4 w-4" /></IconeBtn>
+                  )}
                 </div>
               </li>
             ))}
