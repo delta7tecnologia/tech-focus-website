@@ -27,6 +27,7 @@ import ValidateServiceOrder from "./pages/ValidateServiceOrder";
 import SignServiceOrder from "./pages/SignServiceOrder";
 import SignProposal from "./pages/SignProposal";
 import PropostaVm from "./pages/PropostaVm";
+import PropostasModulo from "./components/propostas/PropostasModulo";
 
 import AdminLogin from "./pages/admin/AdminLogin";
 import AdminSetup from "./pages/admin/AdminSetup";
@@ -43,10 +44,6 @@ import AdminAssets from "./pages/admin/AdminAssets";
 import AdminFiles from "./pages/admin/AdminFiles";
 import AdminReports from "./pages/admin/AdminReports";
 import AdminServiceOrders from "./pages/admin/AdminServiceOrders";
-import AdminProposals from "./pages/admin/AdminProposals";
-import AdminItSupportProposals from "./pages/admin/AdminItSupportProposals";
-import AdminVmProposals from "./pages/admin/AdminVmProposals";
-import AdminServerProposals from "./pages/admin/AdminServerProposals";
 import AdminServerCatalog from "./pages/admin/AdminServerCatalog";
 import AdminSeo from "./pages/admin/AdminSeo";
 import ValidateProposal from "./pages/ValidateProposal";
@@ -107,10 +104,10 @@ const App = () => (
               <Route path="arquivos" element={<AdminFiles />} />
               <Route path="laudos" element={<AdminReports />} />
               <Route path="ordens-servico" element={<AdminServiceOrders />} />
-              <Route path="propostas" element={<AdminProposals />} />
-              <Route path="propostas-suporte" element={<AdminItSupportProposals />} />
-              <Route path="propostas-vm" element={<AdminVmProposals />} />
-              <Route path="propostas-servidores" element={<AdminServerProposals />} />
+              <Route path="propostas" element={<PropostasModulo key="backup" tipo="backup" />} />
+              <Route path="propostas-suporte" element={<PropostasModulo key="suporte" tipo="suporte" />} />
+              <Route path="propostas-vm" element={<PropostasModulo key="vm" tipo="vm" />} />
+              <Route path="propostas-servidores" element={<PropostasModulo key="servidor" tipo="servidor" />} />
               <Route path="catalogo-servidores" element={<AdminServerCatalog />} />
               <Route path="seo" element={<AdminSeo />} />
               <Route path="configuracoes" element={<AdminSettings />} />

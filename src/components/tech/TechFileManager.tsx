@@ -13,10 +13,7 @@ import { Upload, Download, Trash2, FileText, LogOut, Search, Monitor, FileSignat
 import TechAssetViewer from './TechAssetViewer';
 import TechReports from './reports/TechReports';
 import ServiceOrders from './service-orders/ServiceOrders';
-import CommercialProposals from './proposals/CommercialProposals';
-import ItSupportProposals from './it-support/ItSupportProposals';
-import AdminServerProposals from '@/pages/admin/AdminServerProposals';
-import AdminVmProposals from '@/pages/admin/AdminVmProposals';
+import PropostasModulo from '@/components/propostas/PropostasModulo';
 import UploadOrLinkInput, { detectExternalProvider, type SourceMode } from './UploadOrLinkInput';
 
 const ABA =
@@ -334,19 +331,19 @@ const TechFileManager = () => {
         </TabsContent>
 
         <TabsContent value="proposals" className="mt-4">
-          <CommercialProposals />
+          <PropostasModulo tipo="backup" />
         </TabsContent>
 
         <TabsContent value="it-support" className="mt-4">
-          <ItSupportProposals />
+          <PropostasModulo tipo="suporte" />
         </TabsContent>
 
         <TabsContent value="server-rental" className="mt-4">
-          <AdminServerProposals showCatalog={false} />
+          <PropostasModulo tipo="servidor" />
         </TabsContent>
 
         <TabsContent value="vm-proposals" className="mt-4">
-          <AdminVmProposals />
+          <PropostasModulo tipo="vm" />
         </TabsContent>
       </Tabs>
     </div>
