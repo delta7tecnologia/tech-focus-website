@@ -698,6 +698,89 @@ export type Database = {
           },
         ]
       }
+      proposta_config: {
+        Row: {
+          data: NonNullable<Json>
+          tipo: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          data?: NonNullable<Json>
+          tipo: string
+          updated_at?: string
+        }
+        Update: {
+          data?: NonNullable<Json>
+          tipo?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      propostas: {
+        Row: {
+          cliente: NonNullable<Json>
+          config: NonNullable<Json>
+          created_at: string
+          created_by: string | null
+          created_by_nome: string | null
+          desconto: number
+          id: string
+          itens: NonNullable<Json>
+          mensal: number
+          numero: string | null
+          observacoes: string | null
+          pedido_origem: string | null
+          seq: number | null
+          setup: number
+          status: string
+          tipo: string
+          updated_at: string
+          validade_dias: number
+        }
+        ComputedFields: never
+        Insert: {
+          cliente?: NonNullable<Json>
+          config?: NonNullable<Json>
+          created_at?: string
+          created_by?: string | null
+          created_by_nome?: string | null
+          desconto?: number
+          id?: string
+          itens?: NonNullable<Json>
+          mensal?: number
+          numero?: string | null
+          observacoes?: string | null
+          pedido_origem?: string | null
+          seq?: number | null
+          setup?: number
+          status?: string
+          tipo: string
+          updated_at?: string
+          validade_dias?: number
+        }
+        Update: {
+          cliente?: NonNullable<Json>
+          config?: NonNullable<Json>
+          created_at?: string
+          created_by?: string | null
+          created_by_nome?: string | null
+          desconto?: number
+          id?: string
+          itens?: NonNullable<Json>
+          mensal?: number
+          numero?: string | null
+          observacoes?: string | null
+          pedido_origem?: string | null
+          seq?: number | null
+          setup?: number
+          status?: string
+          tipo?: string
+          updated_at?: string
+          validade_dias?: number
+        }
+        Relationships: []
+      }
       report_signature_links: {
         Row: {
           created_at: string
@@ -1740,6 +1823,7 @@ export type Database = {
         Returns: boolean
       }
       is_valid_http_url: { Args: { url: string }; Returns: boolean }
+      pode_usar_propostas: { Args: { _uid: string }; Returns: boolean }
       sign_it_support_proposal_signature_link: {
         Args: { p_name: string; p_signature: string; p_token: string }
         Returns: Json

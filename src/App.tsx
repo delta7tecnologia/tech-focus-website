@@ -40,10 +40,7 @@ import AdminFaq from "./pages/admin/AdminFaq";
 import AdminAssets from "./pages/admin/AdminAssets";
 import AdminFiles from "./pages/admin/AdminFiles";
 import AdminReports from "./pages/admin/AdminReports";
-import AdminProposals from "./pages/admin/AdminProposals";
-import AdminItSupportProposals from "./pages/admin/AdminItSupportProposals";
-import AdminVmProposals from "./pages/admin/AdminVmProposals";
-import AdminServerProposals from "./pages/admin/AdminServerProposals";
+import PropostasModulo from "./components/propostas/PropostasModulo";
 import AdminServerCatalog from "./pages/admin/AdminServerCatalog";
 import AdminSeo from "./pages/admin/AdminSeo";
 import ValidateProposal from "./pages/ValidateProposal";
@@ -101,10 +98,10 @@ const App = () => (
               <Route path="patrimonios" element={<AdminAssets />} />
               <Route path="arquivos" element={<AdminFiles />} />
               <Route path="laudos" element={<AdminReports />} />
-              <Route path="propostas" element={<AdminProposals />} />
-              <Route path="propostas-suporte" element={<AdminItSupportProposals />} />
-              <Route path="propostas-vm" element={<AdminVmProposals />} />
-              <Route path="propostas-servidores" element={<AdminServerProposals />} />
+              <Route path="propostas" element={<PropostasModulo key="backup" tipo="backup" />} />
+              <Route path="propostas-suporte" element={<PropostasModulo key="suporte" tipo="suporte" />} />
+              <Route path="propostas-vm" element={<PropostasModulo key="vm" tipo="vm" />} />
+              <Route path="propostas-servidores" element={<PropostasModulo key="servidor" tipo="servidor" />} />
               <Route path="catalogo-servidores" element={<AdminServerCatalog />} />
               <Route path="seo" element={<AdminSeo />} />
               <Route path="configuracoes" element={<AdminSettings />} />
