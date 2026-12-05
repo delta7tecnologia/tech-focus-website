@@ -19,8 +19,11 @@ export const LINKS = {
   portalChamados: 'https://www.app.delta7tecnologia.com.br/front/login.php',
   backup: 'https://backup.delta7tecnologia.com.br/',
   ponto: 'https://ponto.delta7tecnologia.com.br/v2/login',
-  orcamentoBackup: 'https://backup.delta7tecnologia.com.br/backup-nuvem.html',
-  orcamentoVps: 'https://backup.delta7tecnologia.com.br/orcamento.html',
+  // Simuladores dentro do próprio site (o portal do cliente, LINKS.backup, continua externo)
+  orcamentoBackup: '/orcamento/backup',
+  orcamentoVps: '/orcamento/vps',
+  orcamentoServidores: '/orcamento/servidores',
+  orcamentoSuporte: '/orcamento/suporte',
   googleReviews: 'https://maps.app.goo.gl/5RbmwEGGWdrSRcqVA',
   rota: `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(
     'Rua Benedito Rocha, 406, Promissão 1, Paragominas-PA, 68628-180'

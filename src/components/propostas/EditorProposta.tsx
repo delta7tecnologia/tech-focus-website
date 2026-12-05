@@ -63,11 +63,16 @@ export default function EditorProposta({ tipo, proposta, pedido, onVoltar }: Pro
   // Estado inicial quando a configuração de preços chega
   useEffect(() => {
     if (estado || !cfg) return;
-    if (pedido && cfgBackup && cfgVm && (tipo === 'backup' || tipo === 'vm')) {
+    if (pedido?.config?.estado) {
+      setEstado(pedido.config.estado);
+      if (!proposta) setValidade((cfg as any).validade_dias ?? 15);
+      return;
+    }
+    if (pedido && (tipo === 'backup' || tipo === 'vm')) {
+      if (!cfgBackup || !cfgVm) return; // espera as duas configurações
       setEstado(pedidoParaEstado(pedido, tipo, cfgBackup, cfgVm));
       return;
     }
-    if (pedido) return; // espera as duas configurações
     setEstado(
       tipo === 'backup' ? backupInicial(cfg as any)
         : tipo === 'vm' ? vmInicial(cfg as any)
@@ -116,7 +121,7 @@ export default function EditorProposta({ tipo, proposta, pedido, onVoltar }: Pro
         pedido_origem: proposta?.pedido_origem ?? pedido?.numero ?? null,
         created_by_nome: proposta?.created_by_nome ?? eu?.nome ?? null,
       });
-      if (!id && pedido) mudarStatusPedido(pedido.id, 'proposta enviada').catch(() => undefined);
+      if (!id && pedido) mudarStatusPedido(pedido, 'proposta enviada').catch(() => undefined);
       setId(row.id);
       setNumero(row.numero);
       invalidar(tipo);

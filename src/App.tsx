@@ -27,6 +27,7 @@ import ValidateServiceOrder from "./pages/ValidateServiceOrder";
 import SignServiceOrder from "./pages/SignServiceOrder";
 import SignProposal from "./pages/SignProposal";
 import PropostaVm from "./pages/PropostaVm";
+import Orcamento from "./pages/Orcamento";
 import PropostasModulo from "./components/propostas/PropostasModulo";
 
 import AdminLogin from "./pages/admin/AdminLogin";
@@ -87,6 +88,8 @@ const App = () => (
             <Route path="/validar-os/:hash" element={<ValidateServiceOrder />} />
             <Route path="/validar-proposta/:hash" element={<ValidateProposal />} />
             <Route path="/propostas/vm" element={<PropostaVm />} />
+            <Route path="/orcamento" element={<Navigate to="/orcamento/backup" replace />} />
+            <Route path="/orcamento/:tipo" element={<Orcamento />} />
             <Route path="/propostas/locacao/catalogo" element={<Navigate to="/admin/catalogo-servidores" replace />} />
             
             {/* Admin Routes */}

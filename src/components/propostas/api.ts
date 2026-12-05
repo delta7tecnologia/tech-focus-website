@@ -121,9 +121,27 @@ export function useEu() {
 }
 
 // ---------------------------------------------------------------------
-// Pedidos feitos nas páginas públicas (outro projeto Supabase), via função
+// Pedidos do site: tabela própria (páginas /orcamento/*) + páginas antigas
+// do outro projeto (via função pedidos-site, opcional).
 // ---------------------------------------------------------------------
-export type PedidosResposta = { pedidos: PedidoSite[] } | { erro: 'nao_configurado' | string };
+export type PedidosResposta = { pedidos: PedidoSite[]; avisoExterno: string | null } | { erro: string };
+
+async function pedidosExternos(): Promise<{ pedidos: PedidoSite[]; erro: string | null }> {
+  try {
+    const { data, error } = await supabase.functions.invoke('pedidos-site', { method: 'GET' });
+    if (error) {
+      let codigo = error.message;
+      try {
+        const corpo = await (error as any).context?.json?.();
+        if (corpo?.error) codigo = corpo.error;
+      } catch { /* sem corpo */ }
+      return { pedidos: [], erro: codigo };
+    }
+    return { pedidos: ((data?.pedidos ?? []) as PedidoSite[]).map((p) => ({ ...p, origem: 'externo' as const })), erro: null };
+  } catch (e: any) {
+    return { pedidos: [], erro: e?.message ?? String(e) };
+  }
+}
 
 export function usePedidosSite(ativo: boolean) {
   return useQuery({
@@ -131,21 +149,93 @@ export function usePedidosSite(ativo: boolean) {
     enabled: ativo,
     retry: false,
     queryFn: async (): Promise<PedidosResposta> => {
-      const { data, error } = await supabase.functions.invoke('pedidos-site', { method: 'GET' });
-      if (error) {
-        let codigo = error.message;
-        try {
-          const corpo = await (error as any).context?.json?.();
-          if (corpo?.error) codigo = corpo.error;
-        } catch { /* sem corpo */ }
-        return { erro: codigo };
-      }
-      return { pedidos: (data?.pedidos ?? []) as PedidoSite[] };
+      const [internos, externos] = await Promise.all([
+        db.from('pedidos_site').select('*').order('created_at', { ascending: false }).limit(300),
+        pedidosExternos(),
+      ]);
+      if (internos.error && externos.erro) return { erro: internos.error.message };
+      const meus: PedidoSite[] = (internos.data ?? []).map((r: any) => ({
+        ...r,
+        produto: r.tipo,
+        email: r.email ?? '',
+        origem: 'site' as const,
+      }));
+      const todos = [...meus, ...externos.pedidos].sort((a, b) => String(b.created_at).localeCompare(String(a.created_at)));
+      // Aviso só quando a função antiga existe mas falhou por outro motivo.
+      const aviso = externos.erro && !/nao_configurado|not found|404|Failed to send/i.test(externos.erro) ? externos.erro : null;
+      return { pedidos: todos, avisoExterno: internos.error ? internos.error.message : aviso };
     },
   });
 }
 
-export async function mudarStatusPedido(id: string, status: string) {
-  const { error } = await supabase.functions.invoke('pedidos-site', { body: { id, status } });
+export async function mudarStatusPedido(p: Pick<PedidoSite, 'id' | 'origem'>, status: string) {
+  if (p.origem === 'site') {
+    const { error } = await db.from('pedidos_site').update({ status }).eq('id', p.id);
+    if (error) throw error;
+    return;
+  }
+  const { error } = await supabase.functions.invoke('pedidos-site', { body: { id: p.id, status } });
   if (error) throw error;
+}
+
+// ---------------------------------------------------------------------
+// Páginas públicas de simulação
+// ---------------------------------------------------------------------
+/** Catálogo de servidores para visitantes (sem custos), via função do banco. */
+export function useCatalogoPublico(ativo = true) {
+  return useQuery({
+    queryKey: ['catalogo-servidores-publico'],
+    enabled: ativo,
+    staleTime: 300_000,
+    queryFn: async () => {
+      const { data, error } = await db.rpc('catalogo_servidores_publico');
+      if (error) throw error;
+      return { modelos: (data?.modelos ?? []) as ServerModel[], upgrades: (data?.upgrades ?? []) as ServerUpgrade[] };
+    },
+  });
+}
+
+export interface PedidoNovo {
+  tipo: Tipo;
+  nome: string;
+  empresa: string;
+  email: string;
+  whatsapp: string;
+  cnpj: string;
+  cidade: string;
+  obs: string;
+  config: Record<string, any>;
+  resumo: Record<string, any>;
+  mensal: number;
+  setup: number;
+}
+
+/** Número legível gerado no navegador (o visitante não consegue ler a linha depois de gravar). */
+export function numeroPedido(agora = new Date()) {
+  const p = (n: number) => String(n).padStart(2, '0');
+  const sufixo = Math.random().toString(36).slice(2, 6).toUpperCase();
+  return `S${String(agora.getFullYear()).slice(2)}${p(agora.getMonth() + 1)}${p(agora.getDate())}-${sufixo}`;
+}
+
+export async function enviarPedido(p: PedidoNovo): Promise<string> {
+  const numero = numeroPedido();
+  const limpa = (v: string) => (v || '').trim() || null;
+  const { error } = await db.from('pedidos_site').insert({
+    numero,
+    tipo: p.tipo,
+    nome: p.nome.trim(),
+    empresa: p.empresa.trim(),
+    email: limpa(p.email),
+    whatsapp: p.whatsapp.trim(),
+    cnpj: limpa(p.cnpj),
+    cidade: limpa(p.cidade),
+    obs: limpa(p.obs),
+    config: p.config,
+    resumo: p.resumo,
+    mensal: p.mensal,
+    setup: p.setup,
+    status: 'novo',
+  });
+  if (error) throw error;
+  return numero;
 }

@@ -37,7 +37,7 @@ export const ServiceCard = ({ s, compact }: { s: ItemCatalogo; compact?: boolean
           <MessageCircle /> Pedir orçamento
         </Btn>
         {s.orcamento ? (
-          <Btn size="sm" variant="line" className="flex-auto whitespace-nowrap" href={s.orcamento} external={false}>
+          <Btn size="sm" variant="line" className="flex-auto whitespace-nowrap" to={s.orcamento}>
             <Calculator /> Simular online
           </Btn>
         ) : s.pagina ? (

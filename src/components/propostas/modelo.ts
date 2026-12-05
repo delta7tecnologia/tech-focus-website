@@ -476,6 +476,9 @@ export function calcServidor(cfg: ServidorCfg, cat: Catalogo, s: ServidorState, 
 export interface PedidoSite {
   id: string;
   numero: string;
+  /** Pedidos das páginas /orcamento/* do próprio site trazem o tipo e o estado do configurador. */
+  tipo?: Tipo | null;
+  origem?: 'site' | 'externo';
   produto: string | null;
   nome: string;
   empresa: string;
@@ -491,10 +494,12 @@ export interface PedidoSite {
   created_at: string;
 }
 
-export const pedidoTipo = (p: PedidoSite): Tipo => (p.produto === 'backup' ? 'backup' : 'vm');
+export const pedidoTipo = (p: PedidoSite): Tipo => p.tipo || (p.produto === 'backup' ? 'backup' : 'vm');
 
-export function pedidoParaEstado(p: PedidoSite, tipo: Tipo, cfgBackup: BackupCfg, cfgVm: VmCfg): BackupState | VmState {
+export function pedidoParaEstado(p: PedidoSite, tipo: Tipo, cfgBackup: BackupCfg, cfgVm: VmCfg): any {
   const c = p.config || {};
+  // Pedido feito no simulador do próprio site: o estado já vem pronto.
+  if (c.estado && typeof c.estado === 'object') return c.estado;
   if (tipo === 'backup') {
     const base = backupInicial(cfgBackup);
     const idx = cfgBackup.espacos.findIndex((e) => e.gb === Number(c.espaco_gb));

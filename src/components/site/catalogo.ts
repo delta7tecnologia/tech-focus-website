@@ -51,7 +51,7 @@ export const CATALOGO: ItemCatalogo[] = [
     id: 'locacao', cat: 'nuvem', icon: Package, titulo: 'Locação de Servidores Dell', selo: 'Carro-chefe',
     desc: 'Servidor Dell novo na sua empresa por uma mensalidade, sem investimento inicial e com tudo incluso.',
     itens: ['Garantia oficial Dell no contrato', 'Instalação e configuração inclusas', 'Monitoramento 24/7', 'Upgrade quando a empresa crescer'],
-    pagina: '/locacao-servidores',
+    pagina: '/locacao-servidores', orcamento: LINKS.orcamentoServidores,
   },
   {
     id: 'venda', cat: 'nuvem', icon: ShoppingCart, titulo: 'Venda de Servidores Dell', selo: 'Carro-chefe',
@@ -68,6 +68,7 @@ export const CATALOGO: ItemCatalogo[] = [
     id: 'suporte', cat: 'suporte', icon: Headset, titulo: 'Suporte de TI Mensal',
     desc: 'Um time de TI para sua empresa por uma mensalidade fixa, sem surpresa no fim do mês.',
     itens: ['Chamados ilimitados remotos e no local', 'Atendimento em Paragominas e região', 'SLA médio de 3h no atendimento em campo', 'App para abrir e acompanhar chamados'],
+    orcamento: LINKS.orcamentoSuporte,
   },
   {
     id: 'gestao-ti', cat: 'suporte', icon: Compass, titulo: 'Gestão Estratégica de TI', selo: 'Dell Expert',

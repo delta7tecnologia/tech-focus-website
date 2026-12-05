@@ -26,7 +26,7 @@ const STATUS_PEDIDO = ['novo', 'em contato', 'proposta enviada', 'fechado', 'per
 
 export default function PropostasModulo({ tipo }: { tipo: Tipo }) {
   const t = TIPOS[tipo];
-  const temPedidos = tipo === 'backup' || tipo === 'vm';
+  const temPedidos = true;
   const { data: eu } = useEu();
   const [aba, setAba] = useState<Aba>('propostas');
   const [editor, setEditor] = useState<{ proposta?: PropostaRow | null; pedido?: PedidoSite | null } | null>(null);
@@ -277,6 +277,8 @@ const IconeBtn = ({ titulo, onClick, children, perigo, carregando }: { titulo: s
 // ---------------------------------------------------------------------
 // Pedidos das páginas públicas
 // ---------------------------------------------------------------------
+const ROTA_SIMULADOR: Record<Tipo, string> = { backup: 'backup', vm: 'vps', servidor: 'servidores', suporte: 'suporte' };
+
 function Pedidos({ tipo, onCriar }: { tipo: Tipo; onCriar: (p: PedidoSite) => void }) {
   const { data, isLoading, isFetching, refetch } = usePedidosSite(true);
   const qc = useQueryClient();
@@ -284,18 +286,10 @@ function Pedidos({ tipo, onCriar }: { tipo: Tipo; onCriar: (p: PedidoSite) => vo
 
   if (isLoading) return <div className="flex justify-center py-16"><Loader2 className="h-7 w-7 animate-spin text-d7-orange" /></div>;
   if (!data || 'erro' in data) {
-    const naoConfig = data && 'erro' in data && /nao_configurado|not found|404|Failed to send/i.test(String(data.erro));
     return (
       <div className="rounded-2xl border border-amber-500/40 bg-amber-500/10 p-5 text-sm text-amber-100">
-        <b className="mb-1 block text-base">{naoConfig ? 'Ligação com as páginas de orçamento ainda não configurada' : 'Não foi possível carregar os pedidos'}</b>
-        {naoConfig ? (
-          <>
-            Os pedidos feitos nas páginas públicas de Backup e VPS ficam no projeto de orçamentos. Para aparecerem aqui, publique a função
-            <code className="mx-1">pedidos-site</code> e cadastre os segredos <code>ORCAMENTOS_URL</code> e <code>ORCAMENTOS_SERVICE_KEY</code>.
-          </>
-        ) : (
-          <span className="opacity-90">{data && 'erro' in data ? data.erro : 'Erro desconhecido'}</span>
-        )}
+        <b className="mb-1 block text-base">Não foi possível carregar os pedidos</b>
+        <span className="opacity-90">{data && 'erro' in data ? data.erro : 'Erro desconhecido'}</span>
       </div>
     );
   }
@@ -303,7 +297,7 @@ function Pedidos({ tipo, onCriar }: { tipo: Tipo; onCriar: (p: PedidoSite) => vo
   const lista = data.pedidos.filter((p) => pedidoTipo(p) === tipo);
   const status = async (p: PedidoSite, s: string) => {
     try {
-      await mudarStatusPedido(p.id, s);
+      await mudarStatusPedido(p, s);
       qc.invalidateQueries({ queryKey: ['pedidos-site'] });
     } catch (e: any) {
       toast({ title: 'Não foi possível mudar o status', description: e?.message, variant: 'destructive' });
@@ -313,7 +307,12 @@ function Pedidos({ tipo, onCriar }: { tipo: Tipo; onCriar: (p: PedidoSite) => vo
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between gap-3">
-        <p className="text-sm text-muted-foreground">Pedidos feitos na página pública de {tipo === 'backup' ? 'Backup em Nuvem' : 'Servidores VPS'}.</p>
+        <div>
+          <p className="text-sm text-muted-foreground">
+            Pedidos feitos no simulador do site (<a href={`/orcamento/${ROTA_SIMULADOR[tipo]}`} target="_blank" rel="noreferrer" className="font-semibold text-d7-orange-t hover:underline">/orcamento/{ROTA_SIMULADOR[tipo]}</a>).
+          </p>
+          {data.avisoExterno && <p className="mt-1 text-xs text-amber-300">Pedidos das páginas antigas não carregaram: {data.avisoExterno}</p>}
+        </div>
         <button type="button" onClick={() => refetch()} className="inline-flex items-center gap-2 rounded-lg border border-input px-3 py-2 text-sm font-semibold text-muted-foreground hover:text-foreground">
           <RefreshCw className={cn('h-4 w-4', isFetching && 'animate-spin')} /> Atualizar
         </button>
@@ -331,11 +330,14 @@ function Pedidos({ tipo, onCriar }: { tipo: Tipo; onCriar: (p: PedidoSite) => vo
                   <span className="flex flex-wrap items-center gap-2">
                     <b className="text-d7-orange-t">{p.numero}</b>
                     <Selo s={p.status}>{p.status}</Selo>
+                    {p.origem === 'externo' && <span className="rounded-full border border-border px-2 py-0.5 text-[11px] font-semibold text-muted-foreground">página antiga</span>}
                   </span>
                   <b className="block text-foreground">{p.empresa}</b>
                   <span className="block text-xs text-muted-foreground">
                     {dataBR(p.created_at)} · {p.nome} · {p.whatsapp}{p.cidade ? ` · ${p.cidade}` : ''}
                   </span>
+                  {(p as any).resumo?.plano && <span className="block text-xs text-muted-foreground">{(p as any).resumo.plano}</span>}
+                  {p.obs && <span className="mt-0.5 block text-xs italic text-muted-foreground">"{p.obs}"</span>}
                 </div>
                 <b className="text-foreground">{brl(Number(p.mensal))}<small className="text-xs font-medium text-muted-foreground">/mês</small></b>
                 <div className="flex items-center gap-2">
