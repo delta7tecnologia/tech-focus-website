@@ -170,7 +170,7 @@ export default function EditorProposta({ tipo, proposta, pedido, onVoltar }: Pro
             {pedido && !proposta && <p className="text-sm text-muted-foreground">A partir do pedido {pedido.numero}, feito no site.</p>}
           </div>
         </div>
-        <Segmentado<Status> opcoes={(Object.keys(STATUS) as Status[]).map((s) => ({ v: s, l: STATUS[s] }))} valor={status} onChange={setStatus} />
+        <Segmentado opcoes={(Object.keys(STATUS) as Status[]).map((s) => ({ v: s, l: STATUS[s] }))} valor={status} onChange={(v) => setStatus(v as Status)} />
       </div>
 
       {!calculo || !estado ? (
