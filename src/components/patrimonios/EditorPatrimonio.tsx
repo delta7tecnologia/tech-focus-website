@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import CnpjInput from '@/components/CnpjInput';
 import { AlertTriangle, History, KeyRound, Loader2, Plus, Save, Trash2, Undo2 } from 'lucide-react';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
@@ -103,6 +104,7 @@ export default function EditorPatrimonio({
   const { toast } = useToast();
   const [maquina, setMaquina] = useState('');
   const [empresa, setEmpresa] = useState('');
+  const [cnpj, setCnpj] = useState('');
   const [obs, setObs] = useState('');
   const [linhas, setLinhas] = useState<Linha[]>([]);
   const [originais, setOriginais] = useState<AssetLicense[]>([]);
@@ -119,6 +121,7 @@ export default function EditorPatrimonio({
     if (!aberto) return;
     setMaquina(ativo?.machine_name ?? '');
     setEmpresa(ativo?.company_name ?? empresaInicial ?? '');
+    setCnpj('');
     setObs(ativo?.notes ?? '');
     setRemovidas([]);
     setArquivo(null);
@@ -216,6 +219,10 @@ export default function EditorPatrimonio({
         )}
 
         <div className="grid gap-4 sm:grid-cols-2">
+          <label className="text-sm font-semibold text-foreground sm:col-span-2" htmlFor="pat-cnpj">
+            CNPJ / CPF do cliente
+            <CnpjInput id="pat-cnpj" className="mt-1.5" value={cnpj} onChange={(e) => setCnpj(e.target.value)} onEmpresa={(c) => setEmpresa(c.empresa)} disabled={!podeEditar} placeholder="00.000.000/0000-00" />
+          </label>
           <label className="text-sm font-semibold text-foreground" htmlFor="pat-maquina">
             Nome da máquina
             <Input id="pat-maquina" className="mt-1.5" value={maquina} onChange={(e) => setMaquina(e.target.value)} placeholder="Ex.: FIN-01, SRV-AD" disabled={!podeEditar} />
