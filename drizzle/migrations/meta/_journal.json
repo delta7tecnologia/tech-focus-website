@@ -71,6 +71,13 @@
       "when": 1796438962560,
       "tag": "0009_conteudo_editavel_site",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1796440543400,
+      "tag": "0010_apply_site_conteudo_schema",
+      "breakpoints": true
     }
   ]
 }

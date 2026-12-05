@@ -1402,6 +1402,53 @@ export type Database = {
         }
         Relationships: []
       }
+      site_conteudo: {
+        Row: {
+          chave: string
+          updated_at: string
+          updated_by: string | null
+          valor: NonNullable<Json>
+        }
+        ComputedFields: never
+        Insert: {
+          chave: string
+          updated_at?: string
+          updated_by?: string | null
+          valor: NonNullable<Json>
+        }
+        Update: {
+          chave?: string
+          updated_at?: string
+          updated_by?: string | null
+          valor?: NonNullable<Json>
+        }
+        Relationships: []
+      }
+      site_conteudo_historico: {
+        Row: {
+          alterado_em: string
+          alterado_por: string | null
+          chave: string
+          id: number
+          valor: NonNullable<Json>
+        }
+        ComputedFields: never
+        Insert: {
+          alterado_em?: string
+          alterado_por?: string | null
+          chave: string
+          id?: never
+          valor: NonNullable<Json>
+        }
+        Update: {
+          alterado_em?: string
+          alterado_por?: string | null
+          chave?: string
+          id?: never
+          valor?: NonNullable<Json>
+        }
+        Relationships: []
+      }
       technical_files: {
         Row: {
           category: string | null
