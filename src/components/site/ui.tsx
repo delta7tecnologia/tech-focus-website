@@ -1,7 +1,7 @@
 // Peças visuais das páginas públicas — identidade do Catálogo Delta7 (navy + laranja).
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { motion, useScroll, useTransform } from 'framer-motion';
 import { CheckCircle2, MapPin, MessageCircle } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import Navigation from '@/components/Navigation';
@@ -13,6 +13,7 @@ import { CONTATO, wa } from './constants';
 import { useBloco, useConteudoPronto } from '@/conteudo/ConteudoProvider';
 import { rico } from '@/conteudo/Rico';
 import { FaixaNatal, Neve } from '@/conteudo/Natal';
+import { usePrefersReducedMotion } from '@/components/3d/hooks';
 
 export const Container = ({ className, children }: { className?: string; children: React.ReactNode }) => (
   <div className={cn('mx-auto w-full max-w-[1180px] px-4 sm:px-6', className)}>{children}</div>
@@ -40,10 +41,11 @@ export const PublicPage = ({ children }: { children: React.ReactNode }) => {
 export const Reveal = ({ children, className, delay = 0 }: { children: React.ReactNode; className?: string; delay?: number }) => (
   <motion.div
     className={className}
-    initial={{ opacity: 0, y: 18 }}
-    whileInView={{ opacity: 1, y: 0 }}
+    style={{ transformPerspective: 900 }}
+    initial={{ opacity: 0, y: 24, rotateX: 9 }}
+    whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
     viewport={{ once: true, margin: '-60px' }}
-    transition={{ duration: 0.45, delay }}
+    transition={{ duration: 0.55, delay, ease: [0.22, 1, 0.36, 1] }}
   >
     {children}
   </motion.div>
@@ -148,14 +150,20 @@ export const Tag = ({ children, tone = 'orange' }: { children: React.ReactNode; 
 
 export const cardCls = 'rounded-2xl border border-d7-line bg-d7-card';
 
-/** Formato "A" laranja do logo, usado no canto dos heros. */
-export const AShape = ({ className }: { className?: string }) => (
-  <div
-    aria-hidden="true"
-    className={cn('pointer-events-none absolute bg-d7-orange', className)}
-    style={{ clipPath: 'polygon(50% 0,100% 100%,78% 100%,50% 46%,22% 100%,0 100%)' }}
-  />
-);
+/** Formato "A" laranja do logo, usado no canto dos heros. Gira e sobe de leve ao rolar a página. */
+export const AShape = ({ className }: { className?: string }) => {
+  const { scrollY } = useScroll();
+  const reduz = usePrefersReducedMotion();
+  const y = useTransform(scrollY, [0, 700], reduz ? [0, 0] : [0, -90]);
+  const rotateY = useTransform(scrollY, [0, 700], reduz ? [0, 0] : [-14, 16]);
+  return (
+    <motion.div
+      aria-hidden="true"
+      className={cn('pointer-events-none absolute bg-d7-orange', className)}
+      style={{ clipPath: 'polygon(50% 0,100% 100%,78% 100%,50% 46%,22% 100%,0 100%)', y, rotateY, transformPerspective: 900 }}
+    />
+  );
+};
 
 export const LocPill = ({ children = CONTATO.local }: { children?: React.ReactNode }) => (
   <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-d7-orange/35 bg-d7-orange/[0.08] px-4 py-1.5 text-[15px] text-orange-300">
