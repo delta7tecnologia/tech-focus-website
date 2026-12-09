@@ -29,7 +29,7 @@ export const PublicPage = ({ children }: { children: React.ReactNode }) => {
   if (!pronto) return <div className="min-h-screen bg-d7-bg" aria-busy="true" />;
   return (
     <PageTransition>
-      <div className="relative min-h-screen bg-d7-bg font-inter text-d7-fg antialiased">
+      <div className="relative min-h-screen overflow-x-clip bg-d7-bg font-inter text-d7-fg antialiased">
         <Neve />
         <Navigation />
         <main id="conteudo">{children}</main>
