@@ -11,6 +11,7 @@ import { baixarPdf } from './pdf';
 import EditorProposta from './EditorProposta';
 import Precos from './Precos';
 import { Selo } from './ui';
+import { usePermissoes } from '@/lib/permissoes';
 import { ContadorPedidos, pedidoNovo, usePedidosNovos } from './AvisoPedidos';
 
 // Telas antigas, mantidas como histórico (carregadas só quando abertas)
@@ -29,6 +30,7 @@ export default function PropostasModulo({ tipo }: { tipo: Tipo }) {
   const t = TIPOS[tipo];
   const temPedidos = true;
   const { data: eu } = useEu();
+  const { pode } = usePermissoes();
   const [aba, setAba] = useState<Aba>('propostas');
   const { porTipo, carregado } = usePedidosNovos();
   const novos = porTipo[tipo];
@@ -59,13 +61,13 @@ export default function PropostasModulo({ tipo }: { tipo: Tipo }) {
           <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-d7-orange-t">Propostas</p>
           <h2 className="text-2xl font-extrabold tracking-tight text-foreground">{t.nome}</h2>
         </div>
-        <button
+        {pode('propostas.criar') && <button
           type="button"
           onClick={() => setEditor({})}
           className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2.5 font-semibold text-white shadow-[0_8px_24px_rgba(249,115,22,0.3)] hover:bg-d7-orange-d"
         >
           <FilePlus className="h-4 w-4" /> Nova proposta
-        </button>
+        </button>}
       </div>
 
       <div className="flex flex-wrap gap-1 rounded-xl border border-border bg-card p-1.5" role="tablist">
@@ -106,6 +108,7 @@ export default function PropostasModulo({ tipo }: { tipo: Tipo }) {
 // Lista de propostas
 // ---------------------------------------------------------------------
 function Lista({ tipo, euId, admin, onAbrir }: { tipo: Tipo; euId?: string; admin: boolean; onAbrir: (p: PropostaRow) => void }) {
+  const { pode } = usePermissoes();
   const { data, isLoading, error } = usePropostas(tipo);
   const invalidar = useInvalidarPropostas();
   const { toast } = useToast();
@@ -229,7 +232,8 @@ function Lista({ tipo, euId, admin, onAbrir }: { tipo: Tipo; euId?: string; admi
         <div className="overflow-hidden rounded-2xl border border-border bg-card">
           <ul className="divide-y divide-border">
             {lista.map((p) => {
-              const podeMexer = admin || p.created_by === euId;
+              const podeMexer = admin || (pode('propostas.criar') && p.created_by === euId);
+              const podeApagar = admin || (pode('propostas.excluir') && p.created_by === euId);
               return (
                 <li key={p.id} className="flex flex-wrap items-center gap-x-4 gap-y-3 px-4 py-3.5 sm:px-5">
                   <button type="button" onClick={() => onAbrir(p)} className="min-w-[200px] flex-1 text-left">
@@ -259,8 +263,8 @@ function Lista({ tipo, euId, admin, onAbrir }: { tipo: Tipo; euId?: string; admi
                     </select>
                     <IconeBtn titulo="Baixar PDF" onClick={() => pdf(p)} carregando={ocupado === p.id}><Download className="h-4 w-4" /></IconeBtn>
                     <IconeBtn titulo={podeMexer ? 'Editar' : 'Abrir'} onClick={() => onAbrir(p)}><Pencil className="h-4 w-4" /></IconeBtn>
-                    <IconeBtn titulo="Duplicar" onClick={() => duplicar(p)}><Copy className="h-4 w-4" /></IconeBtn>
-                    {podeMexer && <IconeBtn titulo="Excluir" perigo onClick={() => excluir(p)}><Trash2 className="h-4 w-4" /></IconeBtn>}
+                    {pode('propostas.criar') && <IconeBtn titulo="Duplicar" onClick={() => duplicar(p)}><Copy className="h-4 w-4" /></IconeBtn>}
+                    {podeApagar && <IconeBtn titulo="Excluir" perigo onClick={() => excluir(p)}><Trash2 className="h-4 w-4" /></IconeBtn>}
                   </div>
                 </li>
               );
@@ -291,6 +295,7 @@ const IconeBtn = ({ titulo, onClick, children, perigo, carregando }: { titulo: s
 const ROTA_SIMULADOR: Record<Tipo, string> = { backup: 'backup', vm: 'vps', servidor: 'servidores', suporte: 'suporte' };
 
 function Pedidos({ tipo, admin, onCriar }: { tipo: Tipo; admin: boolean; onCriar: (p: PedidoSite) => void }) {
+  const { pode } = usePermissoes();
   const { data, isLoading, isFetching, refetch } = usePedidosSite(true);
   const qc = useQueryClient();
   const { toast } = useToast();
@@ -380,13 +385,13 @@ function Pedidos({ tipo, admin, onCriar }: { tipo: Tipo; admin: boolean; onCriar
                   >
                     {STATUS_PEDIDO.map((s) => <option key={s} value={s}>{s}</option>)}
                   </select>
-                  <button
+                  {pode('propostas.criar') && <button
                     type="button"
                     onClick={() => onCriar(p)}
                     className="inline-flex items-center gap-2 rounded-lg bg-primary px-3 py-2 text-sm font-semibold text-white hover:bg-d7-orange-d"
                   >
                     <FilePlus className="h-4 w-4" /> Criar proposta
-                  </button>
+                  </button>}
                   {admin && p.origem === 'site' && (
                     <IconeBtn titulo="Excluir pedido" perigo onClick={() => excluir(p)}><Trash2 className="h-4 w-4" /></IconeBtn>
                   )}

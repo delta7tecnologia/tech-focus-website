@@ -17,6 +17,8 @@ import {
 } from '@/components/ui/dialog';
 import { UserCheck, UserX, Users, Pencil, KeyRound, Eye, EyeOff, Trash2, FileEdit } from 'lucide-react';
 import { Switch } from '@/components/ui/switch';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { CARGOS, nomeCargo } from '@/lib/permissoes';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -35,6 +37,7 @@ interface Profile {
   full_name: string | null;
   is_approved: boolean;
   can_edit_reports?: boolean;
+  cargo?: string;
   created_at: string;
 }
 
@@ -172,6 +175,20 @@ const AdminTechnicians = () => {
     },
   });
 
+  const mudarCargo = useMutation({
+    mutationFn: async ({ userId, cargo }: { userId: string; cargo: string }) => {
+      const { error } = await supabase.from('profiles').update({ cargo } as any).eq('user_id', userId);
+      if (error) throw error;
+    },
+    onSuccess: (_, { cargo }) => {
+      queryClient.invalidateQueries({ queryKey: ['admin-technicians'] });
+      toast({ title: `Cargo alterado para ${nomeCargo(cargo)}` });
+    },
+    onError: (error: any) => {
+      toast({ title: 'Não foi possível mudar o cargo', description: error.message, variant: 'destructive' });
+    },
+  });
+
   const toggleEditReports = useMutation({
     mutationFn: async ({ userId, canEdit }: { userId: string; canEdit: boolean }) => {
       const { error } = await supabase
@@ -269,6 +286,7 @@ const AdminTechnicians = () => {
                       <Badge variant={p.is_approved ? 'default' : 'secondary'}>
                         {p.is_approved ? 'Aprovado' : 'Pendente'}
                       </Badge>
+                      <Badge variant="outline">{nomeCargo(p.cargo)}</Badge>
                       {p.can_edit_reports && (
                         <Badge variant="outline" className="border-primary text-d7-orange-t">
                           <FileEdit className="w-3 h-3 mr-1" /> Edita Laudos
@@ -279,6 +297,15 @@ const AdminTechnicians = () => {
                     <p className="text-xs text-muted-foreground/80 mt-1">
                       Cadastrado em {new Date(p.created_at).toLocaleDateString('pt-BR')}
                     </p>
+                    <div className="mt-3 flex items-center gap-2">
+                      <Label className="text-sm text-muted-foreground">Cargo</Label>
+                      <Select value={p.cargo ?? 'auxiliar'} onValueChange={(cargo) => mudarCargo.mutate({ userId: p.user_id, cargo })} disabled={mudarCargo.isPending}>
+                        <SelectTrigger className="h-8 w-[180px]"><SelectValue /></SelectTrigger>
+                        <SelectContent>
+                          {CARGOS.map((c) => <SelectItem key={c.id} value={c.id}>{c.nome}</SelectItem>)}
+                        </SelectContent>
+                      </Select>
+                    </div>
                     <div className="flex items-center gap-2 mt-3">
                       <Switch
                         id={`edit-reports-${p.user_id}`}

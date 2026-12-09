@@ -36,6 +36,7 @@ import AdminConteudo from "./pages/admin/AdminConteudo";
 import AdminClients from "./pages/admin/AdminClients";
 import AdminLinks from "./pages/admin/AdminLinks";
 import AdminTechnicians from "./pages/admin/AdminTechnicians";
+import AdminPermissoes from "./pages/admin/AdminPermissoes";
 import AdminFaq from "./pages/admin/AdminFaq";
 import PatrimoniosModulo from "./components/patrimonios/PatrimoniosModulo";
 import Orcamento from "./pages/Orcamento";
@@ -102,6 +103,7 @@ const App = () => (
               <Route path="clientes" element={<AdminClients />} />
               <Route path="links" element={<AdminLinks />} />
               <Route path="tecnicos" element={<AdminTechnicians />} />
+              <Route path="permissoes" element={<AdminPermissoes />} />
               <Route path="faq" element={<AdminFaq />} />
               <Route path="patrimonios" element={<PatrimoniosModulo />} />
               <Route path="arquivos" element={<AdminFiles />} />

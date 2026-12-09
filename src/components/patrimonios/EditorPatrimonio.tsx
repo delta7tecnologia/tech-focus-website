@@ -1,3 +1,4 @@
+import { usePermissoes } from '@/lib/permissoes';
 import React, { useEffect, useMemo, useState } from 'react';
 import CnpjInput from '@/components/CnpjInput';
 import { AlertTriangle, History, KeyRound, Loader2, Plus, Save, Trash2, Undo2 } from 'lucide-react';
@@ -149,7 +150,8 @@ export default function EditorPatrimonio({
     return () => { vivo = false; };
   }, [aberto, ativo, empresaInicial]);
 
-  const podeEditar = !ativo || !!eu?.admin || ativo.created_by === eu?.id;
+  const perm = usePermissoes();
+  const podeEditar = !!eu?.admin || (perm.pode('patrimonio.editar') && (!ativo || ativo.created_by === eu?.id));
   const pendentes = useMemo(() => (ativo ? legadasPendentes(ativo, linhas.map((l) => ({ license_key: l.license_key }))) : []), [ativo, linhas]);
   const erros = validarLicencas(linhas);
 

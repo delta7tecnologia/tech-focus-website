@@ -8,6 +8,7 @@ import { Input } from '@/components/ui/input';
 import { useToast } from '@/hooks/use-toast';
 import { cn } from '@/lib/utils';
 import { formatLicenseTitle, getCategoryLabel, type AssetLicense } from '@/lib/licenseCatalog';
+import { usePermissoes } from '@/lib/permissoes';
 import { useEu } from '@/components/propostas/api';
 import { arquivar, excluirDefinitivo, urlEvidencia, useInvalidarPatrimonios, usePatrimonios, type Ativo } from './api';
 import EditorPatrimonio, { campo } from './EditorPatrimonio';
@@ -85,7 +86,9 @@ export default function PatrimoniosModulo() {
 
   const totalLic = ativosVivos.reduce((s, a) => s + (licencas[a.id]?.length || 0), 0);
   const semLic = ativosVivos.filter((a) => !(licencas[a.id]?.length)).length;
-  const pode = (a: Ativo) => !!eu?.admin || a.created_by === eu?.id;
+  const perm = usePermissoes();
+  const pode = (a: Ativo) => !!eu?.admin || (perm.pode('patrimonio.editar') && a.created_by === eu?.id);
+  const podeArquivar = (a: Ativo) => !!eu?.admin || (perm.pode('patrimonio.excluir') && a.created_by === eu?.id);
 
   const verEvidencia = async (a: Ativo) => {
     const u = await urlEvidencia(a);
@@ -146,9 +149,9 @@ export default function PatrimoniosModulo() {
           <button type="button" onClick={() => setRelatorio(empresa || '')} disabled={!ativosVivos.length} className="inline-flex items-center gap-2 rounded-lg border border-input px-4 py-2 text-sm font-semibold text-foreground hover:border-primary/60 disabled:opacity-50">
             <FileDown className="h-4 w-4" /> Relatório PDF
           </button>
-          <button type="button" onClick={() => setEditor({ ativo: null, empresa })} className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white hover:bg-d7-orange-d">
+          {(!!eu?.admin || perm.pode('patrimonio.editar')) && <button type="button" onClick={() => setEditor({ ativo: null, empresa })} className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white hover:bg-d7-orange-d">
             <Plus className="h-4 w-4" /> Nova máquina
-          </button>
+          </button>}
         </div>
       </div>
 
@@ -211,9 +214,9 @@ export default function PatrimoniosModulo() {
                           <button type="button" onClick={() => setRelatorio(nome)} className="inline-flex items-center gap-1.5 rounded-lg border border-input px-3 py-1.5 text-xs font-semibold text-muted-foreground hover:text-foreground">
                             <FileDown className="h-3.5 w-3.5" /> PDF
                           </button>
-                          <button type="button" onClick={() => setEditor({ ativo: null, empresa: nome })} className="inline-flex items-center gap-1.5 rounded-lg border border-input px-3 py-1.5 text-xs font-semibold text-muted-foreground hover:text-foreground">
+                          {perm.pode('patrimonio.editar') && <button type="button" onClick={() => setEditor({ ativo: null, empresa: nome })} className="inline-flex items-center gap-1.5 rounded-lg border border-input px-3 py-1.5 text-xs font-semibold text-muted-foreground hover:text-foreground">
                             <Plus className="h-3.5 w-3.5" /> Máquina
-                          </button>
+                          </button>}
                         </div>
                       )}
                     </header>
@@ -245,7 +248,7 @@ export default function PatrimoniosModulo() {
                                   <button type="button" onClick={() => setEditor({ ativo: a })} className="grid h-9 w-9 place-items-center rounded-lg text-muted-foreground hover:bg-background/60 hover:text-foreground" aria-label={`${pode(a) ? 'Editar' : 'Ver'} ${a.machine_name}`} title={pode(a) ? 'Editar' : 'Ver'}>
                                     {pode(a) ? <Pencil className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                                   </button>
-                                  {pode(a) && (
+                                  {podeArquivar(a) && (
                                     <button type="button" onClick={() => setConfirmar({ tipo: 'arquivar', ativo: a })} className="grid h-9 w-9 place-items-center rounded-lg text-muted-foreground hover:bg-amber-500/10 hover:text-amber-300" aria-label={`Arquivar ${a.machine_name}`} title="Arquivar">
                                       <Archive className="h-4 w-4" />
                                     </button>

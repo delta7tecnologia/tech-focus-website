@@ -1,4 +1,4 @@
-import React, { useCallback, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/contexts/AuthContext';
@@ -17,6 +17,7 @@ import { AvisoPedidos, ContadorPedidos, usePedidosNovos } from '@/components/pro
 import type { Tipo } from '@/components/propostas/modelo';
 
 const ABA_DO_TIPO: Record<Tipo, string> = { backup: 'proposals', suporte: 'it-support', servidor: 'server-rental', vm: 'vm-proposals' };
+import { usePermissoes, type Permissao } from '@/lib/permissoes';
 import UploadOrLinkInput, { detectExternalProvider, type SourceMode } from './UploadOrLinkInput';
 
 const ABA =
@@ -34,8 +35,22 @@ const TechFileManager = () => {
   const [sourceMode, setSourceMode] = useState<SourceMode>('upload');
   const [externalUrl, setExternalUrl] = useState('');
   const [searchTerm, setSearchTerm] = useState('');
+  const { pode, carregando: carregandoPerm } = usePermissoes();
   const [abaAtual, setAbaAtual] = useState('files');
   const { porTipo } = usePedidosNovos();
+  const PERM_DA_ABA: Record<string, Permissao> = {
+    files: 'arquivos.ver', assets: 'patrimonio.ver', reports: 'laudos.ver',
+    proposals: 'propostas.ver', 'it-support': 'propostas.ver', 'server-rental': 'propostas.ver', 'vm-proposals': 'propostas.ver',
+  };
+  // Se a aba aberta não é permitida para o cargo, vai para a primeira que for.
+  useEffect(() => {
+    if (carregandoPerm) return;
+    const permitida = (a: string) => pode(PERM_DA_ABA[a]);
+    if (permitida(abaAtual)) return;
+    const primeira = Object.keys(PERM_DA_ABA).find(permitida);
+    if (primeira) setAbaAtual(primeira);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [carregandoPerm, abaAtual, pode]);
   const abrirPedidos = useCallback((t: Tipo) => {
     setAbaAtual(ABA_DO_TIPO[t]);
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -185,35 +200,50 @@ const TechFileManager = () => {
         </div>
       </div>
 
-      <AvisoPedidos onAbrir={abrirPedidos} />
+      {pode('propostas.ver') && <AvisoPedidos onAbrir={abrirPedidos} />}
 
       <Tabs value={abaAtual} onValueChange={setAbaAtual} className="w-full">
         <TabsList className="h-auto w-full flex-wrap justify-start gap-1 rounded-xl border border-border bg-card p-1.5">
-          <TabsTrigger className={ABA} value="files">
-            <FileText className="w-4 h-4" /> Arquivos
-          </TabsTrigger>
-          <TabsTrigger className={ABA} value="assets">
-            <Monitor className="w-4 h-4" /> Patrimônios
-          </TabsTrigger>
-          <TabsTrigger className={ABA} value="reports">
-            <FileSignature className="w-4 h-4" /> Laudos
-          </TabsTrigger>
-          <TabsTrigger className={ABA} value="proposals">
-            <Briefcase className="w-4 h-4" /> Propostas Backup <ContadorPedidos n={porTipo.backup} />
-          </TabsTrigger>
-          <TabsTrigger className={ABA} value="it-support">
-            <Briefcase className="w-4 h-4" /> Propostas Suporte TI <ContadorPedidos n={porTipo.suporte} />
-          </TabsTrigger>
-          <TabsTrigger className={ABA} value="server-rental">
-            <Server className="w-4 h-4" /> Locação de Servidores <ContadorPedidos n={porTipo.servidor} />
-          </TabsTrigger>
-          <TabsTrigger className={ABA} value="vm-proposals">
-            <HardDrive className="w-4 h-4" /> Propostas VMs <ContadorPedidos n={porTipo.vm} />
-          </TabsTrigger>
+          {pode('arquivos.ver') && (
+            <TabsTrigger className={ABA} value="files">
+              <FileText className="w-4 h-4" /> Arquivos
+            </TabsTrigger>
+          )}
+          {pode('patrimonio.ver') && (
+            <TabsTrigger className={ABA} value="assets">
+              <Monitor className="w-4 h-4" /> Patrimônios
+            </TabsTrigger>
+          )}
+          {pode('laudos.ver') && (
+            <TabsTrigger className={ABA} value="reports">
+              <FileSignature className="w-4 h-4" /> Laudos
+            </TabsTrigger>
+          )}
+          {pode('propostas.ver') && (
+            <TabsTrigger className={ABA} value="proposals">
+              <Briefcase className="w-4 h-4" /> Propostas Backup <ContadorPedidos n={porTipo.backup} />
+            </TabsTrigger>
+          )}
+          {pode('propostas.ver') && (
+            <TabsTrigger className={ABA} value="it-support">
+              <Briefcase className="w-4 h-4" /> Propostas Suporte TI <ContadorPedidos n={porTipo.suporte} />
+            </TabsTrigger>
+          )}
+          {pode('propostas.ver') && (
+            <TabsTrigger className={ABA} value="server-rental">
+              <Server className="w-4 h-4" /> Locação de Servidores <ContadorPedidos n={porTipo.servidor} />
+            </TabsTrigger>
+          )}
+          {pode('propostas.ver') && (
+            <TabsTrigger className={ABA} value="vm-proposals">
+              <HardDrive className="w-4 h-4" /> Propostas VMs <ContadorPedidos n={porTipo.vm} />
+            </TabsTrigger>
+          )}
         </TabsList>
 
         <TabsContent value="files" className="space-y-4 mt-4">
           <div className="flex gap-2">
+            {pode('arquivos.enviar') && (
             <Dialog open={isUploadOpen} onOpenChange={setIsUploadOpen}>
               <DialogTrigger asChild>
                 <Button>
@@ -259,6 +289,7 @@ const TechFileManager = () => {
                 </form>
               </DialogContent>
             </Dialog>
+            )}
           </div>
 
           <div className="relative">
@@ -312,7 +343,7 @@ const TechFileManager = () => {
                         <Button size="icon" variant="ghost" onClick={() => handleDownload(f)} title={f.is_external ? 'Abrir link externo' : 'Baixar arquivo'}>
                           {f.is_external ? <ExternalLink className="w-4 h-4" /> : <Download className="w-4 h-4" />}
                         </Button>
-                        {f.uploaded_by === user?.id && (
+                        {f.uploaded_by === user?.id && pode('arquivos.excluir') && (
                           <Button size="icon" variant="ghost" className="text-red-400" onClick={() => deleteMutation.mutate({ id: f.id, filePath: f.file_path, isExternal: f.is_external })}>
                             <Trash2 className="w-4 h-4" />
                           </Button>

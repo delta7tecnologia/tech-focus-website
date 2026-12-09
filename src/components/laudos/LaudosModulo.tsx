@@ -81,7 +81,7 @@ export default function LaudosModulo() {
     navigator.clipboard?.writeText(`${window.location.origin}/validar-laudo/${r.integrity_hash}`);
     toast({ title: 'Link de validação copiado' });
   };
-  const podeExcluir = (r: ResumoLaudo) => !!eu && (eu.admin || (r.is_draft && r.created_by === eu.id));
+  const podeExcluir = (r: ResumoLaudo) => !!eu && (eu.admin || (eu.podeExcluir && r.is_draft && r.created_by === eu.id));
   const confirmarExclusao = async () => {
     if (!excluir) return;
     setOcupado(true);
@@ -105,9 +105,9 @@ export default function LaudosModulo() {
           <h2 className="text-2xl font-extrabold text-foreground">Laudos</h2>
           <p className="text-sm text-muted-foreground">Atendimentos e inspeções de equipamento, com assinatura e QR de validação.</p>
         </div>
-        <button type="button" onClick={() => setEscolher(true)} disabled={!eu} className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white hover:bg-d7-orange-d disabled:opacity-60">
+        {eu?.podeCriar && <button type="button" onClick={() => setEscolher(true)} className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white hover:bg-d7-orange-d disabled:opacity-60">
           <Plus className="h-4 w-4" /> Novo laudo
-        </button>
+        </button>}
       </div>
 
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">

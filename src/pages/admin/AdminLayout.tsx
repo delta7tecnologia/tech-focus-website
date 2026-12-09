@@ -23,6 +23,7 @@ import {
   Database,
   TrendingUp,
   PencilLine,
+  ShieldCheck,
 } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
@@ -62,6 +63,7 @@ const sections: MenuSection[] = [
     label: 'Operação',
     items: [
       { name: 'Técnicos', icon: Users, path: '/admin/tecnicos' },
+      { name: 'Permissões', icon: ShieldCheck, path: '/admin/permissoes' },
       { name: 'Patrimônios', icon: Monitor, path: '/admin/patrimonios' },
       { name: 'Arquivos Técnicos', icon: Package, path: '/admin/arquivos' },
       { name: 'Laudos', icon: FileSignature, path: '/admin/laudos' },

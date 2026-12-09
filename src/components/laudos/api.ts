@@ -29,7 +29,7 @@ export function useInvalidarLaudos() {
   return () => Promise.all([qc.invalidateQueries({ queryKey: ['laudos'] }), qc.invalidateQueries({ queryKey: ['technical-reports'] })]);
 }
 
-export interface Eu { id: string; nome: string; admin: boolean; podeEditarEmitidos: boolean }
+export interface Eu { id: string; nome: string; admin: boolean; podeEditarEmitidos: boolean; podeCriar: boolean; podeExcluir: boolean }
 
 export function useEuLaudos() {
   return useQuery({
@@ -42,11 +42,22 @@ export function useEuLaudos() {
         supabase.rpc('has_role', { _user_id: user.id, _role: 'admin' }),
         db.from('profiles').select('full_name, can_edit_reports').eq('user_id', user.id).maybeSingle(),
       ]);
+      // Permissões do cargo (se a migração ainda não foi aplicada, mantém o comportamento antigo)
+      const perm = async (p: string, padrao: boolean) => {
+        if (admin) return true;
+        const { data: ok, error } = await (supabase as any).rpc('tem_permissao', { _user_id: user.id, _permissao: p });
+        return error ? padrao : !!ok;
+      };
+      const [criar, emitidos, excluir] = await Promise.all([
+        perm('laudos.criar', true), perm('laudos.editar_emitidos', false), perm('laudos.excluir', true),
+      ]);
       return {
         id: user.id,
         nome: perfil?.full_name || (user.user_metadata as any)?.full_name || user.email || '',
         admin: !!admin,
-        podeEditarEmitidos: !!admin || !!perfil?.can_edit_reports,
+        podeEditarEmitidos: !!admin || !!perfil?.can_edit_reports || emitidos,
+        podeCriar: criar,
+        podeExcluir: excluir,
       };
     },
     staleTime: 300_000,

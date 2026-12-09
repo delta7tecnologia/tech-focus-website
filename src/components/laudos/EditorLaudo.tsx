@@ -65,7 +65,7 @@ export default function EditorLaudo({ linha: linhaInicial, tipo, eu, onVoltar }:
   const passos = PASSOS[laudo.tipo];
   const emitido = !!linha && !linha.is_draft;
   const dono = !linha || linha.created_by === eu.id;
-  const podeConteudo = emitido ? eu.podeEditarEmitidos : dono || eu.podeEditarEmitidos;
+  const podeConteudo = emitido ? eu.podeEditarEmitidos : (dono && eu.podeCriar) || eu.podeEditarEmitidos;
   const podeAssinar = dono || eu.podeEditarEmitidos;
   const versao = getDocumentVersion(normalizeSignatureHistory(linha?.signature_history));
   const pend = pendencias(laudo, fotos.length);

@@ -3,6 +3,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { ArrowLeft, Download, Loader2, MessageCircle, Save } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { Input } from '@/components/ui/input';
+import { usePermissoes } from '@/lib/permissoes';
 import { Textarea } from '@/components/ui/textarea';
 import {
   backupInicial, brl, comSetupManual, totalPrimeiroMes, calcBackup, calcServidor, calcSuporte, calcVm, CLIENTE_VAZIO, pedidoParaEstado, servidorInicial, STATUS,
@@ -59,6 +60,8 @@ export default function EditorProposta({ tipo, proposta, pedido, onVoltar }: Pro
     descontoPct: Number(proposta?.config?.comum?.descontoPct) || 0,
     setupManual: proposta?.config?.comum?.setupManual ?? null,
   });
+  const { pode } = usePermissoes();
+  const podeValores = pode('propostas.valores');
   const [validade, setValidade] = useState<number>(proposta?.validade_dias ?? 15);
   const [obs, setObs] = useState<string>(proposta?.observacoes ?? (pedido?.obs ? `Pedido do site: ${pedido.obs}` : ''));
   const [estado, setEstado] = useState<any>(proposta?.config?.estado ?? null);
@@ -216,7 +219,7 @@ export default function EditorProposta({ tipo, proposta, pedido, onVoltar }: Pro
               <div className="grid gap-4 sm:grid-cols-2">
                 <label>
                   <span className="mb-1.5 block text-sm font-semibold text-foreground">Desconto comercial (%)</span>
-                  <Input type="number" min={0} max={50} step={0.5} value={comum.descontoPct} onChange={(e) => setComum((c) => ({ ...c, descontoPct: Math.min(50, Math.max(0, Number(e.target.value) || 0)) }))} />
+                  <Input type="number" min={0} max={50} step={0.5} disabled={!podeValores} value={comum.descontoPct} onChange={(e) => setComum((c) => ({ ...c, descontoPct: Math.min(50, Math.max(0, Number(e.target.value) || 0)) }))} />
                 </label>
                 <label>
                   <span className="mb-1.5 block text-sm font-semibold text-foreground">Implantação (R$)</span>
@@ -224,11 +227,12 @@ export default function EditorProposta({ tipo, proposta, pedido, onVoltar }: Pro
                     type="number"
                     min={0}
                     step={10}
+                    disabled={!podeValores}
                     placeholder={calculoPadrao ? `Padrão: ${calculoPadrao.setup}` : 'Padrão'}
                     value={comum.setupManual ?? ''}
                     onChange={(e) => setComum((c) => ({ ...c, setupManual: e.target.value === '' ? null : Math.max(0, Number(e.target.value) || 0) }))}
                   />
-                  <span className="mt-1 block text-xs text-muted-foreground">Deixe vazio para usar o valor padrão. Use 0 para isentar.</span>
+                  <span className="mt-1 block text-xs text-muted-foreground">{podeValores ? 'Deixe vazio para usar o valor padrão. Use 0 para isentar.' : 'Seu cargo não pode alterar valores.'}</span>
                 </label>
                 <label>
                   <span className="mb-1.5 block text-sm font-semibold text-foreground">Validade (dias)</span>
