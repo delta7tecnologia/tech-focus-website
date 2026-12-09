@@ -77,7 +77,7 @@ const Solucoes = () => {
               onClick={() => setFiltro(c.id)}
               className={cn(
                 'rounded-full border px-4 py-2 text-sm font-semibold transition-colors',
-                filtro === c.id ? 'border-d7-orange bg-d7-orange text-white' : 'border-d7-line2 bg-d7-card2 text-d7-soft hover:text-white',
+                filtro === c.id ? 'border-d7-orange bg-d7-orange text-white' : 'border-d7-line2 bg-d7-card2 text-d7-soft hover:text-d7-fg',
               )}
             >
               {c.nome}

@@ -134,7 +134,7 @@ export const PlanosSuporte = ({ alt = true, id = 'planos' }: { alt?: boolean; id
               <ul className="mb-6 grid gap-2.5 text-[15px]">
                 {(c.itens as string[]).map((it, j) => (
                   <li key={j} className="flex items-start gap-2.5">
-                    <CircleCheck className={cn('mt-0.5 h-[18px] w-[18px] shrink-0', p.destaque ? 'text-emerald-600' : 'text-d7-check')} />
+                    <CircleCheck className={cn('mt-0.5 h-[18px] w-[18px] shrink-0', p.destaque ? 'text-d7-orange' : 'text-d7-check')} />
                     {it}
                   </li>
                 ))}

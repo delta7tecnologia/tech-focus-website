@@ -25,7 +25,7 @@ export const TestimonialCard = ({ t }: { t: Depoimento }) => (
     <div className="mb-3 flex items-center justify-between">
       <div className="flex gap-0.5" aria-label={`${t.rating || 5} de 5 estrelas`}>
         {[...Array(Math.min(5, t.rating || 5))].map((_, i) => (
-          <Star key={i} className="h-4 w-4 fill-amber-400 text-amber-400" />
+          <Star key={i} className="h-4 w-4 fill-d7-orange text-d7-orange" />
         ))}
       </div>
       <Quote className="h-7 w-7 text-d7-orange/50" />
@@ -54,9 +54,9 @@ export const GoogleRating = ({ className }: { className?: string }) => (
     rel="noopener noreferrer"
     className={`inline-flex items-center gap-3 rounded-xl border border-d7-line bg-d7-card px-4 py-2.5 text-[13px] text-d7-soft transition-colors hover:border-d7-orange/45 ${className ?? ''}`}
   >
-    <b className="text-[28px] text-white">{CONTATO.googleNota}</b>
+    <b className="text-[28px] text-d7-fg">{CONTATO.googleNota}</b>
     <span>
-      <span className="block tracking-[1px] text-amber-400">★★★★★</span>
+      <span className="block tracking-[1px] text-d7-orange">★★★★★</span>
       {CONTATO.googleTotal} avaliações no Google
     </span>
   </a>

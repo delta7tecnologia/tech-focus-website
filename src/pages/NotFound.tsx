@@ -49,7 +49,7 @@ const NotFound = () => {
             <p className="mb-4 text-sm font-semibold">Talvez você esteja procurando por:</p>
             <div className="flex flex-wrap justify-center gap-2">
               {quickLinks.map((l) => (
-                <Link key={l.href} to={l.href} className="rounded-full border border-d7-line2 bg-d7-card2 px-4 py-2 text-sm text-d7-soft transition-colors hover:border-d7-orange hover:text-white">
+                <Link key={l.href} to={l.href} className="rounded-full border border-d7-line2 bg-d7-card2 px-4 py-2 text-sm text-d7-soft transition-colors hover:border-d7-orange hover:text-d7-fg">
                   {l.label}
                 </Link>
               ))}
@@ -57,7 +57,7 @@ const NotFound = () => {
             <button
               type="button"
               onClick={() => window.history.back()}
-              className="mt-8 inline-flex items-center gap-2 text-sm text-d7-muted transition-colors hover:text-white"
+              className="mt-8 inline-flex items-center gap-2 text-sm text-d7-muted transition-colors hover:text-d7-fg"
             >
               <ArrowLeft className="h-4 w-4" /> Voltar à página anterior
             </button>

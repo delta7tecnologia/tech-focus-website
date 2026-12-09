@@ -61,7 +61,7 @@ const BackupNuvem = () => {
           <Reveal delay={0.08}>
             <div className="rounded-2xl border border-d7-line bg-d7-card p-5 shadow-[0_20px_60px_rgba(0,0,0,0.35)]" aria-hidden="true">
               <div className="mb-4 flex items-center justify-between text-sm text-d7-muted">
-                <b className="text-base text-white">{(LINKS.backup || '').replace(/^https?:\/\//, '').replace(/\/$/, '')}</b>
+                <b className="text-base text-d7-fg">{(LINKS.backup || '').replace(/^https?:\/\//, '').replace(/\/$/, '')}</b>
                 <span className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-d7-check"><span className="h-2 w-2 rounded-full bg-d7-check" />Protegido</span>
               </div>
               <div className="mb-4 grid grid-cols-3 gap-2.5">

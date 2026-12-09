@@ -22,13 +22,12 @@ export default {
 				inter: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif']
 			},
 			colors: {
-				d7: {
-					bg: '#0b1220', bg2: '#0f1b33', card: '#172033', card2: '#111a2b',
-					line: '#273249', line2: '#334056', soft: '#cbd5e1', muted: '#94a3b8',
-					orange: '#f97316', 'orange-d': '#ea580c', 'orange-t': '#fb923c', ember: '#2a1d18',
-					sky: '#0ea5e9', 'sky-d': '#0284c7', 'sky-t': '#38bdf8',
-					check: '#34d399', wa: '#16a34a'
-				},
+				// Cores do site: canais RGB em variáveis CSS (src/index.css), para trocar de tema
+				// sem mexer nas classes. Admin e Área Técnica usam os valores padrão (:root).
+				d7: Object.fromEntries(
+					['bg', 'bg2', 'card', 'card2', 'line', 'line2', 'soft', 'muted', 'fg', 'orange', 'orange-d', 'orange-t', 'ember', 'sky', 'sky-d', 'sky-t', 'check', 'wa']
+						.map((n) => [n, `rgb(var(--d7-${n}) / <alpha-value>)`])
+				),
 				border: 'hsl(var(--border))',
 				input: 'hsl(var(--input))',
 				ring: 'hsl(var(--ring))',
