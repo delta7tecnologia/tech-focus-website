@@ -38,10 +38,14 @@ export function webglDisponivel() {
   return webglCache;
 }
 
-/** A cena 3D só roda com WebGL e sem a preferência "reduzir movimento". */
+/** A cena 3D só roda com WebGL e sem a preferência "reduzir movimento". Use ?3d=1 na URL para forçar. */
 export function pode3D() {
+  const forca = typeof location !== 'undefined' && new URLSearchParams(location.search).get('3d') === '1';
   const reduz = query('(prefers-reduced-motion: reduce)')?.matches ?? false;
-  return !reduz && webglDisponivel();
+  const webgl = webglDisponivel();
+  if (!webgl) console.info('[Delta7 3D] desligado: este navegador não tem WebGL (veja chrome://gpu).');
+  else if (reduz && !forca) console.info('[Delta7 3D] desligado: "reduzir movimento" está ativo no sistema. Abra o site com ?3d=1 para ver mesmo assim.');
+  return webgl && (forca || !reduz);
 }
 
 /** Aparelhos mais fracos ganham uma cena mais leve (menos partículas, menos pixels). */
