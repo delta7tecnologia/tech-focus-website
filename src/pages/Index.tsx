@@ -18,11 +18,11 @@ const Index = () => (
     <FaixaTecnologias />
     <DoresSection />
     <ServicesSection />
+    <Testimonials />
     <Differentials />
     <SimuladoresDestaque />
     <About />
     <ClientsSection />
-    <Testimonials />
     <DiagnosticoCta />
     <FAQSection />
     <Contact />
