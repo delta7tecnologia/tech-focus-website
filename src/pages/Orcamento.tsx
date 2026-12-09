@@ -55,7 +55,7 @@ const PAGINAS: Record<Rota, {
 export const ROTAS_ORCAMENTO = Object.keys(PAGINAS) as Rota[];
 
 const campo =
-  'h-11 w-full rounded-[10px] border border-d7-line bg-d7-bg px-3.5 text-[15px] text-white placeholder:text-d7-soft/60 focus:border-d7-orange focus:outline-none focus:ring-2 focus:ring-d7-orange/40';
+  'h-11 w-full rounded-[10px] border border-d7-line bg-d7-bg px-3.5 text-[15px] text-d7-fg placeholder:text-d7-soft/60 focus:border-d7-orange focus:outline-none focus:ring-2 focus:ring-d7-orange/40';
 
 const soDigitos = (v: string) => (v || '').replace(/\D/g, '');
 const emailOk = (v: string) => !v.trim() || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim());
@@ -204,7 +204,7 @@ function Simulador({ rota }: { rota: Rota }) {
                 className="inline-flex items-center justify-center gap-2 rounded-[10px] bg-d7-wa px-5 py-3 font-semibold text-white hover:bg-green-700">
                 <MessageCircle className="h-[18px] w-[18px]" /> Falar no WhatsApp
               </a>
-              <Link to="/solucoes" className="inline-flex items-center justify-center rounded-[10px] border border-d7-line2 px-5 py-3 font-semibold text-white hover:bg-d7-bg">
+              <Link to="/solucoes" className="inline-flex items-center justify-center rounded-[10px] border border-d7-line2 px-5 py-3 font-semibold text-d7-fg hover:bg-d7-bg">
                 Ver outras soluções
               </Link>
             </div>
@@ -226,7 +226,7 @@ function Simulador({ rota }: { rota: Rota }) {
               aria-current={r === rota ? 'page' : undefined}
               className={cn(
                 'rounded-full border px-3.5 py-1.5 text-sm font-semibold transition-colors',
-                r === rota ? 'border-d7-orange bg-d7-orange text-white' : 'border-d7-line2 text-d7-soft hover:text-white',
+                r === rota ? 'border-d7-orange bg-d7-orange text-white' : 'border-d7-line2 text-d7-soft hover:text-d7-fg',
               )}
             >
               {nomes[r]}
@@ -299,7 +299,7 @@ function Simulador({ rota }: { rota: Rota }) {
                     {enviando ? <Loader2 className="h-[18px] w-[18px] animate-spin" /> : <Send className="h-[18px] w-[18px]" />} Enviar pedido
                   </button>
                   <a href={msgWhats()} target="_blank" rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 rounded-[10px] border border-d7-line2 px-5 py-3 font-semibold text-white hover:bg-d7-bg">
+                    className="inline-flex items-center justify-center gap-2 rounded-[10px] border border-d7-line2 px-5 py-3 font-semibold text-d7-fg hover:bg-d7-bg">
                     <MessageCircle className="h-[18px] w-[18px]" /> Prefiro o WhatsApp
                   </a>
                 </div>
@@ -325,7 +325,7 @@ function Simulador({ rota }: { rota: Rota }) {
           <div className="mx-auto flex max-w-[1180px] items-center justify-between gap-3">
             <div className="min-w-0">
               <span className="block text-xs text-d7-soft">Valor mensal</span>
-              <b className="text-xl text-white">{brl(calculo.mensal)}</b>
+              <b className="text-xl text-d7-fg">{brl(calculo.mensal)}</b>
             </div>
             <a href="#dados" className="inline-flex shrink-0 items-center gap-2 rounded-[10px] bg-d7-orange px-4 py-2.5 text-sm font-semibold text-white">
               Receber proposta <ArrowDown className="h-4 w-4" />
@@ -373,7 +373,7 @@ function Resumo({ c, acao }: { c: Calculo; acao?: boolean }) {
       <div className="border-t border-d7-line pt-3">
         <p className="flex items-end justify-between gap-3">
           <span className="text-sm text-d7-soft">Valor mensal</span>
-          <b className="text-2xl text-white" aria-live="polite">{brl(c.mensal)}</b>
+          <b className="text-2xl text-d7-fg" aria-live="polite">{brl(c.mensal)}</b>
         </p>
         {c.setup > 0 && (
           <p className="mt-1 flex justify-between gap-3 text-sm text-d7-soft"><span>Implantação (uma vez)</span><span>{brl(c.setup)}</span></p>

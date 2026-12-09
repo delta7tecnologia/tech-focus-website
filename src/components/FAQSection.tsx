@@ -65,7 +65,7 @@ const FAQSection = ({ limit = 6 }: { limit?: number }) => {
           href={wa(t.whats_msg)}
           target="_blank"
           rel="noopener noreferrer"
-          className="font-semibold text-d7-soft hover:text-white"
+          className="font-semibold text-d7-soft hover:text-d7-fg"
         >
           {t.whats}
         </a>

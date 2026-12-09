@@ -4,9 +4,10 @@ import { Facebook, Instagram, Linkedin, MessageCircle, ArrowUp, Settings, ArrowU
 import { CONTATO, wa } from '@/components/site/constants';
 import { useBloco } from '@/conteudo/ConteudoProvider';
 import { imagemSegura, linkSeguro, rico, troca } from '@/conteudo/Rico';
+import { useTemaSite } from '@/components/site/tema';
 
 const colTitle = 'mb-3 text-[13px] font-semibold uppercase tracking-[0.08em] text-d7-muted';
-const linkCls = 'block py-1 text-[15px] text-d7-soft transition-colors hover:text-white';
+const linkCls = 'block py-1 text-[15px] text-d7-soft transition-colors hover:text-d7-fg';
 
 const FLink = ({ href: bruto, children }: { href: string; children: React.ReactNode }) => {
   const href = linkSeguro(bruto) ?? '/';
@@ -33,9 +34,10 @@ const Footer = () => {
   const ano = new Date().getFullYear();
   const r = useBloco('geral.rodape');
   const marca = useBloco('geral.marca');
-  const logo = imagemSegura(marca.logo);
+  const { tema } = useTemaSite();
+  const logo = imagemSegura(tema === 'light' ? marca.logo_claro || 'padrao:logo-escuro' : marca.logo);
   return (
-    <footer className="border-t border-d7-line bg-d7-bg font-inter text-white">
+    <footer className="border-t border-d7-line bg-d7-bg font-inter text-d7-fg">
       <div className="mx-auto max-w-[1180px] px-4 pb-8 pt-14 sm:px-6">
         {/* CTA */}
         <div className="mb-12 flex flex-wrap items-center justify-between gap-5 rounded-2xl border border-d7-orange/40 bg-d7-card px-6 py-6 sm:px-8">
@@ -89,9 +91,9 @@ const Footer = () => {
         <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-d7-line pt-6 text-[13px] text-d7-muted md:flex-row">
           <p>{troca(r.copyright, { ano })}</p>
           <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
-            <Link to="/politica-privacidade" className="hover:text-white">Política de Privacidade</Link>
-            <Link to="/termos-uso" className="hover:text-white">Termos de Uso</Link>
-            <Link to="/admin/login" className="inline-flex items-center gap-1 opacity-60 hover:text-white hover:opacity-100">
+            <Link to="/politica-privacidade" className="hover:text-d7-fg">Política de Privacidade</Link>
+            <Link to="/termos-uso" className="hover:text-d7-fg">Termos de Uso</Link>
+            <Link to="/admin/login" className="inline-flex items-center gap-1 opacity-60 hover:text-d7-fg hover:opacity-100">
               <Settings className="h-3.5 w-3.5" /> Admin
             </Link>
             <button

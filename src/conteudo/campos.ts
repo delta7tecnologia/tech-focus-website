@@ -173,7 +173,8 @@ export const PAGINAS: PaginaConteudo[] = [
         id: 'geral.marca',
         titulo: 'Logo e selos',
         campos: {
-          logo: I('Logo (topo e rodapé)', 'padrao:logo', 'PNG com fundo transparente, de preferência.'),
+          logo: I('Logo (topo e rodapé)', 'padrao:logo', 'PNG com fundo transparente, de preferência. Usado no tema escuro.'),
+          logo_claro: I('Logo para o tema claro', 'padrao:logo-escuro', 'Versão com letras escuras, para fundo claro.'),
           logo_alt: T('Descrição do logo (acessibilidade)', 'Delta7 Soluções em Tecnologia'),
           selo_dell: I('Selo Dell Expert', 'padrao:dell'),
         },

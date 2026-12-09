@@ -28,7 +28,7 @@ const TOKEN = /(\*\*[^*]+\*\*|\*[^*]+\*|\[[^\]]+\]\([^)\s]+\))/g;
 function linha(txt: string, chave: string): React.ReactNode[] {
   return txt.split(TOKEN).filter(Boolean).map((p, i) => {
     const k = `${chave}-${i}`;
-    if (p.startsWith('**') && p.endsWith('**') && p.length > 4) return <b key={k} className="font-bold text-white">{p.slice(2, -2)}</b>;
+    if (p.startsWith('**') && p.endsWith('**') && p.length > 4) return <b key={k} className="font-bold text-d7-fg">{p.slice(2, -2)}</b>;
     if (p.startsWith('*') && p.endsWith('*') && p.length > 2) return <em key={k}>{p.slice(1, -1)}</em>;
     const m = p.match(/^\[([^\]]+)\]\(([^)\s]+)\)$/);
     if (m) {

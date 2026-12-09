@@ -6,6 +6,42 @@
 All colors MUST be HSL.
 */
 
+/* Cores do site (classes d7-*), em canais RGB para aceitar opacidade (ex.: bg-d7-orange/15).
+   :root = visual original, que Admin e Área Técnica continuam usando.
+   html[data-site-theme] = tema das páginas públicas, ligado pelo PublicPage (src/components/site/tema.tsx).
+   Paleta neutra: cinza grafite/claro com um único acento laranja; o resto é discreto. */
+@layer base {
+  :root {
+    --d7-bg: 11 18 32; --d7-bg2: 15 27 51; --d7-card: 23 32 51; --d7-card2: 17 26 43;
+    --d7-line: 39 50 73; --d7-line2: 51 64 86; --d7-soft: 203 213 225; --d7-muted: 148 163 184;
+    --d7-fg: 255 255 255;
+    --d7-orange: 249 115 22; --d7-orange-d: 234 88 12; --d7-orange-t: 251 146 60; --d7-ember: 42 29 24;
+    --d7-sky: 14 165 233; --d7-sky-d: 2 132 199; --d7-sky-t: 56 189 248;
+    --d7-check: 52 211 153; --d7-wa: 22 163 74;
+    --d7-grid: 148 163 184; --d7-shadow: 0 0 0;
+  }
+  html[data-site-theme='dark'] {
+    --d7-bg: 13 15 18; --d7-bg2: 18 21 26; --d7-card: 24 28 34; --d7-card2: 19 22 27;
+    --d7-line: 40 45 53; --d7-line2: 56 62 72; --d7-soft: 202 207 215; --d7-muted: 142 150 162;
+    --d7-fg: 245 246 248;
+    --d7-orange: 249 115 22; --d7-orange-d: 234 88 12; --d7-orange-t: 251 146 60; --d7-ember: 36 33 31;
+    --d7-sky: 148 163 184; --d7-sky-d: 100 116 139; --d7-sky-t: 165 174 188;
+    --d7-check: 148 163 184; --d7-wa: 22 163 74;
+    --d7-grid: 148 163 184; --d7-shadow: 0 0 0;
+    color-scheme: dark;
+  }
+  html[data-site-theme='light'] {
+    --d7-bg: 246 247 249; --d7-bg2: 237 239 243; --d7-card: 255 255 255; --d7-card2: 242 244 247;
+    --d7-line: 226 230 236; --d7-line2: 205 211 220; --d7-soft: 71 85 105; --d7-muted: 100 116 139;
+    --d7-fg: 15 23 42;
+    --d7-orange: 234 88 12; --d7-orange-d: 194 65 12; --d7-orange-t: 194 65 12; --d7-ember: 245 240 236;
+    --d7-sky: 71 85 105; --d7-sky-d: 51 65 85; --d7-sky-t: 71 85 105;
+    --d7-check: 82 96 115; --d7-wa: 21 128 61;
+    --d7-grid: 100 116 139; --d7-shadow: 15 23 42;
+    color-scheme: light;
+  }
+}
+
 @layer base {
   :root {
     --background: 0 0% 100%;
@@ -117,11 +153,11 @@ All colors MUST be HSL.
 /* Textos legais das páginas públicas (visual Delta7) */
 @layer components {
   .d7-legal { @apply text-[16px] leading-relaxed text-d7-soft; }
-  .d7-legal h2 { @apply mb-3 mt-9 text-xl font-bold text-white first:mt-0; }
+  .d7-legal h2 { @apply mb-3 mt-9 text-xl font-bold text-d7-fg first:mt-0; }
   .d7-legal p { @apply mb-4; }
   .d7-legal ul { @apply mb-4 list-disc space-y-1.5 pl-6 marker:text-d7-orange-t; }
   .d7-legal a { @apply font-semibold text-d7-orange-t underline-offset-2 hover:underline; }
-  .d7-legal strong { @apply text-white; }
+  .d7-legal strong { @apply text-d7-fg; }
 }
 
 /* PDFs montados em HTML (laudos, OS, propostas) continuam claros mesmo com o tema escuro ativo */
@@ -181,7 +217,7 @@ All colors MUST be HSL.
   position: absolute;
   top: -12px;
   border-radius: 9999px;
-  background: #fff;
+  background: rgb(var(--d7-muted));
   filter: blur(0.5px);
   animation-name: d7-neve-cai;
   animation-timing-function: linear;
@@ -194,4 +230,12 @@ All colors MUST be HSL.
 }
 @media (prefers-reduced-motion: reduce) {
   .d7-neve { display: none; }
+}
+
+/* Faixa de tecnologias da home (src/components/site/destaques.tsx) */
+.d7-marquee { animation: d7-marquee 38s linear infinite; }
+.d7-marquee:hover { animation-play-state: paused; }
+@keyframes d7-marquee {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
 }

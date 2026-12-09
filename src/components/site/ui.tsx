@@ -16,6 +16,7 @@ import { FaixaNatal, Neve } from '@/conteudo/Natal';
 import { usePrefersReducedMotion } from '@/components/3d/hooks';
 import { HeroStage, usaCena3D } from '@/components/3d/HeroStage';
 import { HeroBackdrop } from '@/components/3d/Parallax';
+import { useAplicaTemaSite } from './tema';
 
 export const Container = ({ className, children }: { className?: string; children: React.ReactNode }) => (
   <div className={cn('mx-auto w-full max-w-[1180px] px-4 sm:px-6', className)}>{children}</div>
@@ -25,10 +26,11 @@ export const Container = ({ className, children }: { className?: string; childre
 export const PublicPage = ({ children }: { children: React.ReactNode }) => {
   // Espera o conteúdo do painel (no máximo ~1,5 s) para não piscar o texto antigo.
   const pronto = useConteudoPronto();
+  useAplicaTemaSite();
   if (!pronto) return <div className="min-h-screen bg-d7-bg" aria-busy="true" />;
   return (
     <PageTransition>
-      <div className="relative min-h-screen bg-d7-bg font-inter text-white antialiased">
+      <div className="relative min-h-screen bg-d7-bg font-inter text-d7-fg antialiased">
         <Neve />
         <Navigation />
         <main id="conteudo">{children}</main>
@@ -80,9 +82,9 @@ const btnVariants: Record<BtnVariant, string> = {
   orange: 'bg-d7-orange text-white hover:bg-d7-orange-d',
   sky: 'bg-d7-sky text-white hover:bg-d7-sky-d',
   wa: 'bg-d7-wa text-white hover:bg-green-700',
-  line: 'border border-d7-line2 bg-transparent text-white hover:bg-d7-card',
+  line: 'border border-d7-line2 bg-transparent text-d7-fg hover:bg-d7-card',
   white: 'bg-white text-d7-orange-d hover:bg-orange-50',
-  muted: 'bg-[#2b364c] text-white hover:bg-[#36435c]',
+  muted: 'bg-d7-line text-d7-fg hover:bg-d7-line2',
 };
 
 export const Btn = ({
@@ -140,9 +142,9 @@ export const Tag = ({ children, tone = 'orange' }: { children: React.ReactNode; 
   <span
     className={cn(
       'inline-block whitespace-nowrap rounded-full px-2.5 py-0.5 text-[13px] font-semibold',
-      tone === 'orange' && 'bg-d7-orange/15 text-orange-300',
+      tone === 'orange' && 'bg-d7-orange/15 text-d7-orange-t',
       tone === 'sky' && 'bg-d7-sky/15 text-d7-sky-t',
-      tone === 'blue' && 'bg-blue-500/15 text-blue-300',
+      tone === 'blue' && 'bg-d7-sky/15 text-d7-sky-t',
       tone === 'green' && 'bg-d7-check/15 text-d7-check',
     )}
   >
@@ -168,7 +170,7 @@ export const AShape = ({ className }: { className?: string }) => {
 };
 
 export const LocPill = ({ children = CONTATO.local }: { children?: React.ReactNode }) => (
-  <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-d7-orange/35 bg-d7-orange/[0.08] px-4 py-1.5 text-[15px] text-orange-300">
+  <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-d7-orange/35 bg-d7-orange/[0.08] px-4 py-1.5 text-[15px] text-d7-orange-t">
     <MapPin className="h-4 w-4" />
     {children}
   </div>
@@ -195,7 +197,7 @@ export const PageHero = ({
       <h1 className="mb-5 max-w-[860px] text-[34px] font-extrabold leading-[1.08] tracking-[-0.02em] sm:text-5xl lg:text-[56px] [&_em]:not-italic [&_em]:text-d7-orange">
         {title}
       </h1>
-      {lead && <p className="mb-7 max-w-[720px] text-[17px] text-d7-soft sm:text-xl [&_b]:text-white">{lead}</p>}
+      {lead && <p className="mb-7 max-w-[720px] text-[17px] text-d7-soft sm:text-xl [&_b]:text-d7-fg">{lead}</p>}
       {actions && <div className="flex flex-wrap gap-3">{actions}</div>}
       </div>
       {cena && <HeroStage className="h-[320px] sm:h-[400px] lg:h-[520px] lg:-mx-8 [mask-image:radial-gradient(ellipse_72%_70%_at_50%_50%,#000_58%,transparent_100%)] [-webkit-mask-image:radial-gradient(ellipse_72%_70%_at_50%_50%,#000_58%,transparent_100%)]" />}
@@ -221,7 +223,7 @@ export const Stats = ({ items, className }: { items: { v: string; l: string }[];
 export const DiagnosticoCta = () => {
   const c = useBloco('blocos.diagnostico');
   return (
-    <section className="bg-gradient-to-br from-d7-orange to-d7-orange-d py-16 sm:py-[72px]">
+    <section className="bg-gradient-to-br from-d7-orange to-d7-orange-d py-16 text-white sm:py-[72px]">
       <Container className="grid items-center gap-9 lg:grid-cols-2">
         <Reveal>
           {c.selo && <span className="mb-2.5 block text-sm font-semibold uppercase tracking-[0.08em] text-orange-100">{c.selo}</span>}

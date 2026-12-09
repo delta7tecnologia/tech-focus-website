@@ -6,6 +6,7 @@ import { LINKS, wa } from '@/components/site/constants';
 import { useBloco } from '@/conteudo/ConteudoProvider';
 import { imagemSegura, linkSeguro } from '@/conteudo/Rico';
 import { iconeDe } from '@/conteudo/icones';
+import { BotaoTema, useTemaSite } from '@/components/site/tema';
 
 /** Link interno (rota) ou âncora com # (recarrega e rola até a seção). */
 const NavLink = ({ href: bruto, className, children, onClick }: { href: string; className?: string; children: React.ReactNode; onClick?: () => void }) => {
@@ -27,7 +28,8 @@ const Navigation = () => {
   const dropRef = useRef<HTMLDivElement>(null);
   const m = useBloco('geral.menu');
   const marca = useBloco('geral.marca');
-  const logo = imagemSegura(marca.logo);
+  const { tema } = useTemaSite();
+  const logo = imagemSegura(tema === 'light' ? marca.logo_claro || 'padrao:logo-escuro' : marca.logo);
   const solucoes = (m.solucoes_itens as Record<string, string>[]).map((s) => {
     const Icon = iconeDe(s.icone);
     return { name: s.nome, href: s.link, desc: s.desc, icon: <Icon /> };
@@ -54,7 +56,7 @@ const Navigation = () => {
 
   const isActive = (href: string) => !href.includes('#') && location.pathname === href;
   const solActive = solucoes.some((s) => location.pathname === String(s.href || '').split('#')[0]);
-  const item = 'rounded-lg px-3 py-2 text-[15px] font-medium text-d7-soft transition-colors hover:bg-d7-card hover:text-white';
+  const item = 'rounded-lg px-3 py-2 text-[15px] font-medium text-d7-soft transition-colors hover:bg-d7-card hover:text-d7-fg';
 
   return (
     <header
@@ -73,11 +75,11 @@ const Navigation = () => {
 
         {/* Desktop */}
         <div className="ml-auto hidden items-center gap-1 lg:flex">
-          <Link to="/" className={cn(item, isActive('/') && 'text-white')}>{m.inicio}</Link>
+          <Link to="/" className={cn(item, isActive('/') && 'text-d7-fg')}>{m.inicio}</Link>
           <div className="relative" ref={dropRef} onMouseLeave={() => setDrop(false)}>
             <button
               type="button"
-              className={cn(item, 'inline-flex items-center gap-1', (solActive || drop) && 'text-white')}
+              className={cn(item, 'inline-flex items-center gap-1', (solActive || drop) && 'text-d7-fg')}
               aria-expanded={drop}
               aria-haspopup="true"
               onClick={() => setDrop((v) => !v)}
@@ -92,7 +94,7 @@ const Navigation = () => {
                     <NavLink key={i} href={s.href} className="flex items-start gap-3 rounded-xl p-3 transition-colors hover:bg-d7-card2" onClick={() => setDrop(false)}>
                       <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-d7-ember text-d7-orange-t [&_svg]:h-[18px] [&_svg]:w-[18px]">{s.icon}</span>
                       <span>
-                        <span className="block text-sm font-semibold text-white">{s.name}</span>
+                        <span className="block text-sm font-semibold text-d7-fg">{s.name}</span>
                         <span className="block text-[13px] text-d7-muted">{s.desc}</span>
                       </span>
                     </NavLink>
@@ -102,7 +104,7 @@ const Navigation = () => {
             )}
           </div>
           {links.map((l, i) => (
-            <NavLink key={i} href={l.href} className={cn(item, isActive(l.href) && 'text-white')}>{l.name}</NavLink>
+            <NavLink key={i} href={l.href} className={cn(item, isActive(l.href) && 'text-d7-fg')}>{l.name}</NavLink>
           ))}
         </div>
 
@@ -125,9 +127,10 @@ const Navigation = () => {
             <MessageCircle className="h-[18px] w-[18px]" />
             <span className="hidden sm:inline">{m.fale}</span>
           </a>
+          <BotaoTema />
           <button
             type="button"
-            className="grid h-[42px] w-[42px] place-items-center rounded-[10px] border border-d7-line2 bg-d7-card2 text-white lg:hidden"
+            className="grid h-[42px] w-[42px] place-items-center rounded-[10px] border border-d7-line2 bg-d7-card2 text-d7-fg lg:hidden"
             aria-label={open ? 'Fechar menu' : 'Abrir menu'}
             aria-expanded={open}
             aria-controls="menu-mobile"
@@ -141,16 +144,16 @@ const Navigation = () => {
       {/* Mobile */}
       {open && (
         <div id="menu-mobile" className="max-h-[calc(100vh-72px)] overflow-y-auto border-t border-d7-line bg-d7-bg px-4 pb-6 pt-3 lg:hidden">
-          <Link to="/" className="block rounded-lg px-3 py-3 text-base font-medium text-white hover:bg-d7-card" onClick={() => setOpen(false)}>{m.inicio}</Link>
+          <Link to="/" className="block rounded-lg px-3 py-3 text-base font-medium text-d7-fg hover:bg-d7-card" onClick={() => setOpen(false)}>{m.inicio}</Link>
           <p className="px-3 pb-1 pt-3 text-xs font-semibold uppercase tracking-[0.08em] text-d7-orange-t">{m.solucoes}</p>
           {solucoes.map((s, i) => (
-            <NavLink key={i} href={s.href} className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-[15px] text-d7-soft hover:bg-d7-card hover:text-white [&_svg]:h-[18px] [&_svg]:w-[18px] [&_svg]:text-d7-orange-t" onClick={() => setOpen(false)}>
+            <NavLink key={i} href={s.href} className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-[15px] text-d7-soft hover:bg-d7-card hover:text-d7-fg [&_svg]:h-[18px] [&_svg]:w-[18px] [&_svg]:text-d7-orange-t" onClick={() => setOpen(false)}>
               {s.icon}{s.name}
             </NavLink>
           ))}
           <div className="my-2 border-t border-d7-line" />
           {links.map((l, i) => (
-            <NavLink key={i} href={l.href} className="block rounded-lg px-3 py-3 text-base font-medium text-white hover:bg-d7-card" onClick={() => setOpen(false)}>{l.name}</NavLink>
+            <NavLink key={i} href={l.href} className="block rounded-lg px-3 py-3 text-base font-medium text-d7-fg hover:bg-d7-card" onClick={() => setOpen(false)}>{l.name}</NavLink>
           ))}
           <a
             href={LINKS.portalChamados}

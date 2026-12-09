@@ -74,7 +74,7 @@ const Depoimentos = () => {
         )}
         <div className="mt-12 rounded-2xl border border-d7-orange/40 bg-d7-card p-8 text-center">
           <div className="mb-2 flex justify-center gap-1">
-            {[...Array(5)].map((_, i) => <Star key={i} className="h-7 w-7 fill-amber-400 text-amber-400" />)}
+            {[...Array(5)].map((_, i) => <Star key={i} className="h-7 w-7 fill-d7-orange text-d7-orange" />)}
           </div>
           <h2 className="mb-1 text-2xl font-bold">{CONTATO.googleNota} de 5 no Google</h2>
           <p className="mb-6 text-d7-soft">{CONTATO.googleTotal} avaliações de clientes no Google Maps.</p>

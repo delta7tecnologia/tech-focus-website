@@ -8,6 +8,7 @@ import { wa } from '@/components/site/constants';
 import { HeroBackdrop } from '@/components/3d/Parallax';
 import { HeroStage, usaCena3D } from '@/components/3d/HeroStage';
 import { cn } from '@/lib/utils';
+import { PainelStatus } from '@/components/site/destaques';
 
 const HeroSection = () => {
   const h = useBloco('inicio.hero');
@@ -33,7 +34,12 @@ const HeroSection = () => {
             <Btn variant="line" to="/solucoes">{h.botao2}</Btn>
           </div>
         </motion.div>
-        {cena3d && <HeroStage className="order-first h-[340px] sm:h-[420px] lg:order-none lg:h-[620px] lg:-mx-8 [mask-image:radial-gradient(ellipse_72%_70%_at_50%_50%,#000_58%,transparent_100%)] [-webkit-mask-image:radial-gradient(ellipse_72%_70%_at_50%_50%,#000_58%,transparent_100%)]" />}
+        {cena3d && (
+          <div className="relative order-first lg:order-none">
+            <HeroStage className="h-[340px] sm:h-[420px] lg:h-[620px] lg:-mx-8 [mask-image:radial-gradient(ellipse_72%_70%_at_50%_50%,#000_58%,transparent_100%)] [-webkit-mask-image:radial-gradient(ellipse_72%_70%_at_50%_50%,#000_58%,transparent_100%)]" />
+            <PainelStatus className="absolute -bottom-2 left-1/2 z-[2] w-[min(340px,92%)] -translate-x-1/2 lg:bottom-4 lg:left-0 lg:translate-x-0" />
+          </div>
+        )}
         </div>
         <Stats items={h.numeros} />
       </Container>

@@ -35,12 +35,12 @@ export function FaixaNatal() {
   });
   if (!faixa || fechada) return null;
   return (
-    <div role="note" className="fixed bottom-4 left-4 right-[88px] z-[61] mx-auto flex max-w-xl items-center gap-3 rounded-2xl border border-red-400/30 bg-gradient-to-r from-red-700 to-red-600 px-4 py-3 text-sm font-medium text-white shadow-[0_12px_30px_rgba(0,0,0,0.4)] sm:right-24 sm:text-[15px]">
+    <div role="note" className="fixed bottom-4 left-4 right-[88px] z-[61] mx-auto flex max-w-xl items-center gap-3 rounded-2xl border border-l-4 border-d7-line2 border-l-d7-orange bg-d7-card px-4 py-3 text-sm font-medium text-d7-fg shadow-[0_12px_30px_rgb(var(--d7-shadow)/0.3)] sm:right-24 sm:text-[15px]">
       <span className="flex-1">{rico(troca(faixa, { ano }))}</span>
       <button
         type="button"
         aria-label="Fechar mensagem de boas festas"
-        className="grid h-8 w-8 shrink-0 place-items-center rounded-full hover:bg-white/15"
+        className="grid h-8 w-8 shrink-0 place-items-center rounded-full hover:bg-d7-line"
         onClick={() => { setFechada(true); try { sessionStorage.setItem(FECHADA, faixa); } catch { /* sem armazenamento */ } }}
       >
         <X className="h-4 w-4" />

@@ -7,7 +7,7 @@ import { useBloco } from '@/conteudo/ConteudoProvider';
 import { imagemSegura, rico } from '@/conteudo/Rico';
 
 const inputCls =
-  'w-full rounded-[10px] border border-d7-line2 bg-d7-card2 px-3.5 py-3 text-[15px] text-white placeholder:text-slate-500 focus:border-transparent focus:outline-none focus:ring-2 focus:ring-d7-orange';
+  'w-full rounded-[10px] border border-d7-line2 bg-d7-card2 px-3.5 py-3 text-[15px] text-d7-fg placeholder:text-d7-muted focus:border-transparent focus:outline-none focus:ring-2 focus:ring-d7-orange';
 
 /** Contato: endereço, mapa e um formulário que abre o WhatsApp com a mensagem pronta. */
 const Contact = () => {
@@ -45,11 +45,11 @@ const Contact = () => {
             </li>
             <li className="flex gap-3">
               <MessageCircle />
-              <a href={wa()} target="_blank" rel="noopener noreferrer" className="hover:text-white">WhatsApp {CONTATO.whatsapp}</a>
+              <a href={wa()} target="_blank" rel="noopener noreferrer" className="hover:text-d7-fg">WhatsApp {CONTATO.whatsapp}</a>
             </li>
             <li className="flex gap-3">
               <Mail />
-              <a href={`mailto:${CONTATO.email}`} className="break-all hover:text-white">{CONTATO.email}</a>
+              <a href={`mailto:${CONTATO.email}`} className="break-all hover:text-d7-fg">{CONTATO.email}</a>
             </li>
             <li className="flex gap-3">
               <Clock />

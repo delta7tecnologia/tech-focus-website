@@ -26,7 +26,7 @@ export const ServiceCard = ({ s, compact }: { s: ItemCatalogo; compact?: boolean
       {!compact && (
         <ul className="mb-3.5 grid gap-2">
           {s.itens.map((it, i) => (
-            <li key={i} className="flex gap-2 text-sm text-slate-200">
+            <li key={i} className="flex gap-2 text-sm text-d7-soft">
               <span className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-d7-check" />
               {it}
             </li>
@@ -83,7 +83,7 @@ export const FeatureCard = ({
     <p className="mb-5 text-[17px] text-d7-soft">{desc}</p>
     <CheckList items={items} cols={2} className="mb-6" />
     {ideal && (
-      <div className="mt-auto flex items-center gap-3.5 rounded-xl border border-d7-line bg-d7-card2 px-4 py-3.5 text-[15px] text-d7-soft [&_b]:text-white">
+      <div className="mt-auto flex items-center gap-3.5 rounded-xl border border-d7-line bg-d7-card2 px-4 py-3.5 text-[15px] text-d7-soft [&_b]:text-d7-fg">
         <span className={cn('shrink-0 [&_svg]:h-6 [&_svg]:w-6', tone === 'sky' ? 'text-d7-sky-t' : 'text-d7-orange-t')}>{idealIcon}</span>
         <span>{ideal}</span>
       </div>
@@ -94,7 +94,7 @@ export const FeatureCard = ({
 );
 
 export const MoreLink = ({ to, children }: { to: string; children: React.ReactNode }) => (
-  <Link to={to} className="inline-flex items-center gap-1.5 font-semibold text-d7-orange-t hover:text-orange-300">
+  <Link to={to} className="inline-flex items-center gap-1.5 font-semibold text-d7-orange-t hover:text-d7-orange-t">
     {children} <ArrowRight className="h-4 w-4" />
   </Link>
 );
