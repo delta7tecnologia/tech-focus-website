@@ -35,7 +35,7 @@ const Footer = () => {
   const r = useBloco('geral.rodape');
   const marca = useBloco('geral.marca');
   const { tema } = useTemaSite();
-  const logo = imagemSegura(tema === 'light' ? marca.logo_claro || 'padrao:logo-escuro' : marca.logo);
+  const logo = imagemSegura(tema === 'light' ? marca.logo_claro || 'padrao:logo-escuro' : 'padrao:logo');
   return (
     <footer className="border-t border-d7-line bg-d7-bg font-inter text-d7-fg">
       <div className="mx-auto max-w-[1180px] px-4 pb-8 pt-14 sm:px-6">
