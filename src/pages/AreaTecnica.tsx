@@ -12,8 +12,10 @@ import TechPendingApproval from '@/components/tech/TechPendingApproval';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { Loader2 } from 'lucide-react';
+import { useTemaAreaTecnica } from '@/components/site/tema';
 
 const AreaTecnica = () => {
+  useTemaAreaTecnica();
   const { user, loading: authLoading } = useAuth();
 
   const { data: profile, isLoading: profileLoading } = useQuery({
@@ -44,14 +46,14 @@ const AreaTecnica = () => {
 
   return (
     <PageTransition>
-      <div className="min-h-screen">
+      <div className="min-h-screen bg-d7-bg">
         <SEOHead
           title="Área Técnica | Delta7 Tecnologia"
           description="Área restrita para técnicos da Delta7 Tecnologia. Acesse documentos, manuais e ferramentas internas."
         />
         <Navigation />
 
-        <section className="bg-d7-bg pb-10 pt-[104px] font-inter text-white">
+        <section className="bg-d7-bg pb-10 pt-[104px] font-inter text-d7-fg">
           <div className="mx-auto max-w-[1180px] px-4 sm:px-6">
             <Breadcrumbs items={[{ label: 'Área Técnica' }]} />
             <h1 className="mb-2 text-4xl font-extrabold tracking-tight">Área <span className="text-d7-orange">Técnica</span></h1>
@@ -59,7 +61,7 @@ const AreaTecnica = () => {
           </div>
         </section>
 
-        <div className="bg-background font-inter text-foreground">
+        <div className="bg-d7-bg font-inter text-foreground">
         <div className="max-w-7xl mx-auto min-h-[50vh] px-4 sm:px-6 lg:px-8 py-12">
           {isLoading ? (
             <div className="flex justify-center py-20">

@@ -1,8 +1,8 @@
 import { useLayoutEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 
-/** Rotas restritas que usam o tema escuro Delta7 (Admin, Área Técnica e editores de proposta). */
-const RESTRITAS = [/^\/admin(\/|$)/, /^\/area-tecnica\/?$/, /^\/propostas\//];
+/** Rotas restritas que usam o tema escuro Delta7 (Admin e editores de proposta). A Área Técnica segue o tema claro/escuro do site. */
+const RESTRITAS = [/^\/admin(\/|$)/, /^\/propostas\//];
 
 /**
  * Liga a classe `dark` no <html> só nas áreas restritas. Assim janelas, menus e
