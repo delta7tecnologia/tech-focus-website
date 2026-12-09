@@ -5,6 +5,15 @@ import * as THREE from 'three';
 /* Rack de servidores 3D do hero — 12U com patch panel, switch, servidores, NAS e nobreak.
    Reage ao mouse e à rolagem da página. Tudo é gerado por código (sem arquivos de modelo). */
 
+/* Na pré-visualização, cada elemento recebe o atributo data-tsd-source; o React Three Fiber
+   tenta gravá-lo como obj.data.tsd.source e quebra. Este "ralo" absorve esse atributo (só em dev). */
+if (import.meta.env.DEV) {
+  const ralo: any = new Proxy({}, { get: (_t, k) => (k === 'tsd' ? ralo : undefined), set: () => true });
+  for (const proto of [THREE.Object3D.prototype, THREE.Material.prototype, THREE.BufferGeometry.prototype] as any[]) {
+    if (!('data' in proto)) Object.defineProperty(proto, 'data', { get: () => ralo, configurable: true });
+  }
+}
+
 const ORANGE = '#f97316';
 const SKY = '#38bdf8';
 const GREEN = '#34d399';
