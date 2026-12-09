@@ -1,6 +1,6 @@
 import React from 'react';
 import SeoBloco from '@/conteudo/SeoBloco';
-import HeroSection from '@/components/HeroSection';
+import HeroSection, { DoresSection } from '@/components/HeroSection';
 import { FaixaTecnologias, SimuladoresDestaque } from '@/components/site/destaques';
 import ServicesSection from '@/components/ServicesSection';
 import Differentials from '@/components/Differentials';
@@ -16,6 +16,7 @@ const Index = () => (
     <SeoBloco secao="inicio.seo" />
     <HeroSection />
     <FaixaTecnologias />
+    <DoresSection />
     <ServicesSection />
     <Differentials />
     <SimuladoresDestaque />

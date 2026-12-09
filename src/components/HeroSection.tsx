@@ -11,9 +11,7 @@ import { PainelStatus } from '@/components/site/destaques';
 
 const HeroSection = () => {
   const h = useBloco('inicio.hero');
-  const d = useBloco('inicio.dores');
   return (
-  <>
     <section className="relative overflow-hidden bg-d7-bg pb-20 pt-[112px] sm:pb-24 sm:pt-[136px]">
       <HeroBackdrop />
       <AShape className="-bottom-10 -right-16 h-[240px] w-[200px] opacity-10 sm:h-[440px] sm:w-[380px] sm:opacity-30" />
@@ -39,6 +37,12 @@ const HeroSection = () => {
       </Container>
     </section>
 
+  );
+};
+
+export const DoresSection = () => {
+  const d = useBloco('inicio.dores');
+  return (
     <Section alt>
       <SectionHead eyebrow={d.eyebrow} title={rico(d.titulo)} />
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -53,7 +57,6 @@ const HeroSection = () => {
       </div>
       <p className="mt-7 text-center text-lg [&_em]:not-italic [&_em]:text-d7-orange-t">{rico(d.fechamento)}</p>
     </Section>
-  </>
   );
 };
 
