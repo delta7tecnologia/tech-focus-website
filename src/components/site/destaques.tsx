@@ -1,7 +1,9 @@
 // Peças novas da home: painel de monitoramento (ilustrativo) e faixa de tecnologias.
 import React from 'react';
-import { Activity, DatabaseBackup, ShieldCheck } from 'lucide-react';
-import { Container } from './ui';
+import { Link } from 'react-router-dom';
+import { Activity, ArrowRight, Calculator, Cloud, DatabaseBackup, Headset, Server, ShieldCheck } from 'lucide-react';
+import { Container, IconBox, Reveal, Section, SectionHead, cardCls } from './ui';
+import { LINKS } from './constants';
 import { usePrefersReducedMotion } from '@/components/3d/hooks';
 import { Tilt3D } from '@/components/3d/Tilt3D';
 
@@ -57,3 +59,33 @@ export const FaixaTecnologias = () => {
     </section>
   );
 };
+
+const SIMULADORES = [
+  { icon: <Cloud />, t: 'Backup em Nuvem', d: 'Escolha o espaço e veja o valor mensal.', to: LINKS.orcamentoBackup },
+  { icon: <Server />, t: 'Servidor VPS', d: 'Monte processador, memória e disco.', to: LINKS.orcamentoVps },
+  { icon: <Calculator />, t: 'Locação de Servidor Dell', d: 'Configure o servidor e a modalidade.', to: LINKS.orcamentoServidores },
+  { icon: <Headset />, t: 'Suporte de TI Mensal', d: 'Calcule pelo número de equipamentos.', to: LINKS.orcamentoSuporte },
+];
+
+/** Calculadoras em destaque: leva direto para as simulações de orçamento. */
+export const SimuladoresDestaque = () => (
+  <Section id="calculadoras" alt>
+    <SectionHead eyebrow="Calculadoras" title="Simule o valor em poucos cliques" sub="Monte o serviço do seu jeito e veja uma estimativa na hora. A proposta final é confirmada pela equipe Delta7." />
+    <div className="grid gap-[18px] sm:grid-cols-2 lg:grid-cols-4">
+      {SIMULADORES.map((x, i) => (
+        <Reveal key={x.t} delay={i * 0.05}>
+          <Tilt3D max={6}>
+            <Link to={x.to} className={`${cardCls} group flex h-full flex-col p-6 transition-colors hover:border-d7-orange/50 [transform-style:preserve-3d]`}>
+              <IconBox icon={x.icon} className="mb-4 [transform:translateZ(24px)]" />
+              <h3 className="mb-1.5 text-lg font-bold [transform:translateZ(14px)]">{x.t}</h3>
+              <p className="mb-4 text-[15px] text-d7-soft">{x.d}</p>
+              <span className="mt-auto inline-flex items-center gap-1.5 text-sm font-semibold text-d7-orange-t">
+                Simular <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+              </span>
+            </Link>
+          </Tilt3D>
+        </Reveal>
+      ))}
+    </div>
+  </Section>
+);
