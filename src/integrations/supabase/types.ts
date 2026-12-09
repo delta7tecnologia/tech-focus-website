@@ -120,6 +120,28 @@ export type Database = {
         }
         Relationships: []
       }
+      cargo_permissoes: {
+        Row: {
+          cargo: string
+          permissao: string
+          permitido: boolean
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          cargo: string
+          permissao: string
+          permitido?: boolean
+          updated_at?: string
+        }
+        Update: {
+          cargo?: string
+          permissao?: string
+          permitido?: boolean
+          updated_at?: string
+        }
+        Relationships: []
+      }
       clients: {
         Row: {
           address: string | null
@@ -714,6 +736,7 @@ export type Database = {
       profiles: {
         Row: {
           can_edit_reports: boolean
+          cargo: string
           created_at: string
           email: string
           full_name: string | null
@@ -725,6 +748,7 @@ export type Database = {
         ComputedFields: never
         Insert: {
           can_edit_reports?: boolean
+          cargo?: string
           created_at?: string
           email: string
           full_name?: string | null
@@ -735,6 +759,7 @@ export type Database = {
         }
         Update: {
           can_edit_reports?: boolean
+          cargo?: string
           created_at?: string
           email?: string
           full_name?: string | null
@@ -2000,6 +2025,10 @@ export type Database = {
           p_token: string
         }
         Returns: Json
+      }
+      tem_permissao: {
+        Args: { _permissao: string; _user_id: string }
+        Returns: boolean
       }
     }
     Enums: {
