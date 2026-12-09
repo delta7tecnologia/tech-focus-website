@@ -15,6 +15,7 @@ vi.mock('@/lib/permissoes', async (orig) => {
         senior: Object.fromEntries(m.GRUPOS_PERMISSAO.flatMap((g: any) => g.itens.map((i: any) => [i.id, true]))),
         estagiario: { 'arquivos.ver': true },
         auxiliar: {},
+        vendedor: { 'propostas.ver': true },
       },
     }),
   };
@@ -23,7 +24,7 @@ vi.mock('@/lib/permissoes', async (orig) => {
 describe('AdminPermissoes', () => {
   it('mostra os três cargos, as permissões e o estado de cada uma', () => {
     const html = renderToStaticMarkup(<QueryClientProvider client={new QueryClient()}><AdminPermissoes /></QueryClientProvider>);
-    ['Técnico sênior', 'Estagiário', 'Auxiliar de TI', 'Alterar valores', 'Editar laudos emitidos'].forEach((t) => expect(html).toContain(t));
+    ['Técnico sênior', 'Estagiário', 'Auxiliar de TI', 'Vendedor', 'Alterar valores', 'Editar laudos emitidos'].forEach((t) => expect(html).toContain(t));
     const estagiario = html.match(/<button[^>]*aria-label="Ver e baixar para Estagiário"[^>]*>/)![0];
     const auxiliar = html.match(/<button[^>]*aria-label="Ver e baixar para Auxiliar de TI"[^>]*>/)![0];
     expect(estagiario).toContain('aria-checked="true"');

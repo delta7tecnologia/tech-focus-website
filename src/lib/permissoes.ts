@@ -1,12 +1,13 @@
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 
-export type Cargo = 'senior' | 'estagiario' | 'auxiliar';
+export type Cargo = 'senior' | 'estagiario' | 'auxiliar' | 'vendedor';
 
 export const CARGOS: { id: Cargo; nome: string }[] = [
   { id: 'senior', nome: 'Técnico sênior' },
   { id: 'estagiario', nome: 'Estagiário' },
   { id: 'auxiliar', nome: 'Auxiliar de TI' },
+  { id: 'vendedor', nome: 'Vendedor' },
 ];
 
 export const nomeCargo = (c?: string | null) => CARGOS.find((x) => x.id === c)?.nome ?? 'Sem cargo';
@@ -65,7 +66,7 @@ export function usePermissoesDosCargos() {
     queryFn: async (): Promise<Record<Cargo, MapaPermissoes>> => {
       const { data, error } = await db.from('cargo_permissoes').select('cargo, permissao, permitido');
       if (error) throw error;
-      const out: Record<Cargo, MapaPermissoes> = { senior: {}, estagiario: {}, auxiliar: {} };
+      const out: Record<Cargo, MapaPermissoes> = { senior: {}, estagiario: {}, auxiliar: {}, vendedor: {} };
       (data ?? []).forEach((r: any) => { if (out[r.cargo as Cargo]) out[r.cargo as Cargo][r.permissao] = !!r.permitido; });
       return out;
     },
