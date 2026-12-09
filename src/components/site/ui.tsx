@@ -14,6 +14,8 @@ import { useBloco, useConteudoPronto } from '@/conteudo/ConteudoProvider';
 import { rico } from '@/conteudo/Rico';
 import { FaixaNatal, Neve } from '@/conteudo/Natal';
 import { usePrefersReducedMotion } from '@/components/3d/hooks';
+import { HeroStage, usaCena3D } from '@/components/3d/HeroStage';
+import { HeroBackdrop } from '@/components/3d/Parallax';
 
 export const Container = ({ className, children }: { className?: string; children: React.ReactNode }) => (
   <div className={cn('mx-auto w-full max-w-[1180px] px-4 sm:px-6', className)}>{children}</div>
@@ -174,15 +176,20 @@ export const LocPill = ({ children = CONTATO.local }: { children?: React.ReactNo
 
 /** Topo das páginas internas. */
 export const PageHero = ({
-  eyebrow, title, lead, actions, children, compact, crumbs,
+  eyebrow, title, lead, actions, children, compact, crumbs, rack3d,
 }: {
   eyebrow?: React.ReactNode; title: React.ReactNode; lead?: React.ReactNode;
   actions?: React.ReactNode; children?: React.ReactNode; compact?: boolean;
-  crumbs?: { label: string; href?: string }[];
-}) => (
+  crumbs?: { label: string; href?: string }[]; rack3d?: boolean;
+}) => {
+  const cena = React.useMemo(() => !!rack3d && usaCena3D(), [rack3d]);
+  return (
   <section className={cn('relative overflow-hidden bg-d7-bg pt-[104px]', compact ? 'pb-12' : 'pb-16 sm:pb-20')}>
+    {cena && <HeroBackdrop />}
     <AShape className="-bottom-10 -right-16 h-[260px] w-[220px] opacity-25 sm:h-[380px] sm:w-[330px] sm:opacity-90" />
     <Container className="relative z-[1]">
+      <div className={cn(cena && 'grid items-center gap-4 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]')}>
+      <div>
       {crumbs && <Breadcrumbs items={crumbs} />}
       {eyebrow && <LocPill>{eyebrow}</LocPill>}
       <h1 className="mb-5 max-w-[860px] text-[34px] font-extrabold leading-[1.08] tracking-[-0.02em] sm:text-5xl lg:text-[56px] [&_em]:not-italic [&_em]:text-d7-orange">
@@ -190,10 +197,14 @@ export const PageHero = ({
       </h1>
       {lead && <p className="mb-7 max-w-[720px] text-[17px] text-d7-soft sm:text-xl [&_b]:text-white">{lead}</p>}
       {actions && <div className="flex flex-wrap gap-3">{actions}</div>}
+      </div>
+      {cena && <HeroStage className="h-[320px] sm:h-[400px] lg:h-[520px] lg:-mx-8 [mask-image:radial-gradient(ellipse_72%_70%_at_50%_50%,#000_58%,transparent_100%)] [-webkit-mask-image:radial-gradient(ellipse_72%_70%_at_50%_50%,#000_58%,transparent_100%)]" />}
+      </div>
       {children}
     </Container>
   </section>
-);
+  );
+};
 
 export const Stats = ({ items, className }: { items: { v: string; l: string }[]; className?: string }) => (
   <div className={cn('mt-12 grid max-w-[880px] grid-cols-2 gap-4 md:grid-cols-4', className)}>
