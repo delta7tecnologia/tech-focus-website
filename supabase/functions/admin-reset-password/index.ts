@@ -62,6 +62,16 @@ Deno.serve(async (req) => {
       });
     }
 
+    if (user_id !== caller.id) {
+      const { data: targetIsAdmin } = await adminClient.rpc("has_role", { _user_id: user_id, _role: "admin" });
+      if (targetIsAdmin) {
+        return new Response(JSON.stringify({ error: "Não é permitido alterar a senha de outro administrador" }), {
+          status: 403,
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+        });
+      }
+    }
+
     const { error } = await adminClient.auth.admin.updateUserById(user_id, {
       password: new_password,
     });

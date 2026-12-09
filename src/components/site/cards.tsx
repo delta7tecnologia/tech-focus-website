@@ -7,7 +7,6 @@ import { wa } from './constants';
 import type { ItemCatalogo } from './catalogo';
 import { useBloco } from '@/conteudo/ConteudoProvider';
 import { linkSeguro, rico, troca } from '@/conteudo/Rico';
-import { Tilt3D } from '@/components/3d/Tilt3D';
 
 /** Card do catálogo (grade de serviços). */
 export const ServiceCard = ({ s, compact }: { s: ItemCatalogo; compact?: boolean }) => {
@@ -15,13 +14,12 @@ export const ServiceCard = ({ s, compact }: { s: ItemCatalogo; compact?: boolean
   const b = useBloco('servicos.catalogo');
   const extra = s.link ? linkSeguro(s.link.url) : null;
   return (
-    <Tilt3D>
-    <article className={cn(cardCls, 'flex h-full flex-col p-[22px] transition-[border-color] duration-150 hover:border-d7-orange/45 [transform-style:preserve-3d]')}>
-      <div className="mb-3.5 flex items-start justify-between gap-2.5 [transform:translateZ(26px)]">
+    <article className={cn(cardCls, 'flex h-full flex-col p-[22px] transition-[border-color,transform] duration-150 hover:-translate-y-0.5 hover:border-d7-orange/45')}>
+      <div className="mb-3.5 flex items-start justify-between gap-2.5">
         <IconBox icon={<Icon />} />
         {s.selo && <Tag>{s.selo}</Tag>}
       </div>
-      <h3 className="mb-1.5 text-[19px] font-bold leading-snug [transform:translateZ(16px)]">{s.titulo}</h3>
+      <h3 className="mb-1.5 text-[19px] font-bold leading-snug">{s.titulo}</h3>
       <p className="mb-3.5 text-[15px] text-d7-soft">{s.desc}</p>
       {!compact && (
         <ul className="mb-3.5 grid gap-2">
@@ -53,7 +51,6 @@ export const ServiceCard = ({ s, compact }: { s: ItemCatalogo; compact?: boolean
         ) : null}
       </div>
     </article>
-    </Tilt3D>
   );
 };
 
@@ -64,16 +61,15 @@ export const FeatureCard = ({
   icon: React.ReactNode; tone?: 'orange' | 'sky' | 'ember'; tag?: string; tagTone?: 'orange' | 'sky' | 'blue';
   title: React.ReactNode; desc: React.ReactNode; items: string[]; ideal?: React.ReactNode; idealIcon?: React.ReactNode; actions: React.ReactNode;
 }) => (
-  <Tilt3D max={5}>
   <article
     className={cn(
       cardCls,
-      'flex h-full flex-col p-6 [transform-style:preserve-3d] sm:p-[30px]',
+      'flex h-full flex-col p-6 sm:p-[30px]',
       tone === 'orange' && 'border-d7-orange/50',
       tone === 'sky' && 'border-d7-sky/50',
     )}
   >
-    <div className="mb-4 flex items-center gap-4 [transform:translateZ(30px)]">
+    <div className="mb-4 flex items-center gap-4">
       <IconBox icon={icon} tone={tone} size="lg" />
       <div>
         {tag && <Tag tone={tagTone}>{tag}</Tag>}
@@ -88,9 +84,8 @@ export const FeatureCard = ({
         <span>{ideal}</span>
       </div>
     )}
-    <div className="mt-[18px] flex flex-wrap gap-2.5 [transform:translateZ(18px)] [&>*]:flex-[1_1_200px]">{actions}</div>
+    <div className="mt-[18px] flex flex-wrap gap-2.5 [&>*]:flex-[1_1_200px]">{actions}</div>
   </article>
-  </Tilt3D>
 );
 
 export const MoreLink = ({ to, children }: { to: string; children: React.ReactNode }) => (
@@ -103,13 +98,11 @@ export const MoreLink = ({ to, children }: { to: string; children: React.ReactNo
 export const FeatureGrid = ({ items }: { items: { icon: React.ReactNode; t: string; d: string }[] }) => (
   <div className="grid gap-[18px] sm:grid-cols-2 lg:grid-cols-3">
     {items.map((f, i) => (
-      <Tilt3D key={i} max={6}>
-        <div className={cn(cardCls, 'h-full p-6 [transform-style:preserve-3d]')}>
-          <IconBox icon={f.icon} className="mb-4 [transform:translateZ(24px)]" />
-          <h3 className="mb-1.5 text-lg font-bold [transform:translateZ(14px)]">{f.t}</h3>
-          <p className="text-[15px] text-d7-soft">{rico(f.d)}</p>
-        </div>
-      </Tilt3D>
+      <div key={i} className={cn(cardCls, 'h-full p-6')}>
+        <IconBox icon={f.icon} className="mb-4" />
+        <h3 className="mb-1.5 text-lg font-bold">{f.t}</h3>
+        <p className="text-[15px] text-d7-soft">{rico(f.d)}</p>
+      </div>
     ))}
   </div>
 );
