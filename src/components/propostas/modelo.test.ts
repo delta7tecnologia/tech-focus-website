@@ -4,6 +4,7 @@ import { deepStrictEqual as igual, ok } from 'node:assert';
 const contem = (obj: Record<string, unknown>, parte: Record<string, unknown>) => Object.entries(parte).forEach(([k, v]) => igual(obj[k], v));
 import {
   totalPrimeiroMes,
+  comSetupManual,
   BACKUP_CFG, SUPORTE_CFG, VM_CFG, SERVIDOR_CFG, backupInicial, calcBackup, calcServidor, calcSuporte, calcVm, suportePlano, vmInicial,
 } from './modelo';
 
@@ -85,5 +86,20 @@ describe('total no primeiro mês', () => {
   it('soma mensalidade e implantação', () => {
     igual(totalPrimeiroMes({ mensal: 249, setup: 150 }), 399);
     igual(totalPrimeiroMes({ mensal: 100.1, setup: 0.2 }), 100.3);
+  });
+});
+
+describe('implantação personalizada', () => {
+  const base = { setup: 150, mensal: 249 };
+  it('sem valor combinado mantém o padrão', () => {
+    igual(comSetupManual(base, { descontoPct: 0 }).setup, 150);
+    igual(comSetupManual(base, { descontoPct: 0, setupManual: null }).setup, 150);
+  });
+  it('usa o valor combinado, inclusive zero para isentar', () => {
+    igual(comSetupManual(base, { descontoPct: 0, setupManual: 400 }).setup, 400);
+    igual(comSetupManual(base, { descontoPct: 0, setupManual: 0 }).setup, 0);
+  });
+  it('o total do 1º mês acompanha a implantação combinada', () => {
+    igual(totalPrimeiroMes(comSetupManual(base, { descontoPct: 0, setupManual: 400 })), 649);
   });
 });

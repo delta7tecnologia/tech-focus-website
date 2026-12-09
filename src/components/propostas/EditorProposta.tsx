@@ -5,7 +5,7 @@ import { useToast } from '@/hooks/use-toast';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import {
-  backupInicial, brl, totalPrimeiroMes, calcBackup, calcServidor, calcSuporte, calcVm, CLIENTE_VAZIO, pedidoParaEstado, servidorInicial, STATUS,
+  backupInicial, brl, comSetupManual, totalPrimeiroMes, calcBackup, calcServidor, calcSuporte, calcVm, CLIENTE_VAZIO, pedidoParaEstado, servidorInicial, STATUS,
   suporteInicial, TIPOS, vmInicial, type Calculo, type Cliente, type Comum, type PedidoSite, type Status, type Tipo,
 } from './modelo';
 import { mudarStatusPedido, salvarProposta, useCatalogo, useCfg, useEu, useInvalidarPropostas, type PropostaRow } from './api';
@@ -55,7 +55,10 @@ export default function EditorProposta({ tipo, proposta, pedido, onVoltar }: Pro
         ? { nome: pedido.nome, empresa: pedido.empresa, cnpj: pedido.cnpj ?? '', email: pedido.email, whatsapp: pedido.whatsapp, cidade: pedido.cidade ?? '' }
         : CLIENTE_VAZIO,
   );
-  const [comum, setComum] = useState<Comum>({ descontoPct: Number(proposta?.config?.comum?.descontoPct) || 0 });
+  const [comum, setComum] = useState<Comum>({
+    descontoPct: Number(proposta?.config?.comum?.descontoPct) || 0,
+    setupManual: proposta?.config?.comum?.setupManual ?? null,
+  });
   const [validade, setValidade] = useState<number>(proposta?.validade_dias ?? 15);
   const [obs, setObs] = useState<string>(proposta?.observacoes ?? (pedido?.obs ? `Pedido do site: ${pedido.obs}` : ''));
   const [estado, setEstado] = useState<any>(proposta?.config?.estado ?? null);
@@ -83,7 +86,7 @@ export default function EditorProposta({ tipo, proposta, pedido, onVoltar }: Pro
     if (!proposta) setValidade((cfg as any).validade_dias ?? 15);
   }, [cfg, cfgBackup, cfgVm, estado, pedido, proposta, tipo]);
 
-  const calculo: Calculo | null = useMemo(() => {
+  const calculoPadrao: Calculo | null = useMemo(() => {
     if (!cfg || !estado) return null;
     if (tipo === 'backup') return calcBackup(cfg as any, estado, comum);
     if (tipo === 'vm') return calcVm(cfg as any, estado, comum);
@@ -91,6 +94,7 @@ export default function EditorProposta({ tipo, proposta, pedido, onVoltar }: Pro
     if (!cat) return null;
     return calcServidor(cfg as any, cat, estado, comum);
   }, [cfg, estado, comum, tipo, cat]);
+  const calculo: Calculo | null = useMemo(() => (calculoPadrao ? comSetupManual(calculoPadrao, comum) : null), [calculoPadrao, comum]);
 
   const set = (fn: (s: any) => any) => setEstado((s: any) => fn(s));
 
@@ -212,7 +216,19 @@ export default function EditorProposta({ tipo, proposta, pedido, onVoltar }: Pro
               <div className="grid gap-4 sm:grid-cols-2">
                 <label>
                   <span className="mb-1.5 block text-sm font-semibold text-foreground">Desconto comercial (%)</span>
-                  <Input type="number" min={0} max={50} step={0.5} value={comum.descontoPct} onChange={(e) => setComum({ descontoPct: Math.min(50, Math.max(0, Number(e.target.value) || 0)) })} />
+                  <Input type="number" min={0} max={50} step={0.5} value={comum.descontoPct} onChange={(e) => setComum((c) => ({ ...c, descontoPct: Math.min(50, Math.max(0, Number(e.target.value) || 0)) }))} />
+                </label>
+                <label>
+                  <span className="mb-1.5 block text-sm font-semibold text-foreground">Implantação (R$)</span>
+                  <Input
+                    type="number"
+                    min={0}
+                    step={10}
+                    placeholder={calculoPadrao ? `Padrão: ${calculoPadrao.setup}` : 'Padrão'}
+                    value={comum.setupManual ?? ''}
+                    onChange={(e) => setComum((c) => ({ ...c, setupManual: e.target.value === '' ? null : Math.max(0, Number(e.target.value) || 0) }))}
+                  />
+                  <span className="mt-1 block text-xs text-muted-foreground">Deixe vazio para usar o valor padrão. Use 0 para isentar.</span>
                 </label>
                 <label>
                   <span className="mb-1.5 block text-sm font-semibold text-foreground">Validade (dias)</span>

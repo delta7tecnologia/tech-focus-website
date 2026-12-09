@@ -59,7 +59,13 @@ export interface Calculo {
 /** Ajustes comuns a todas as propostas: desconto manual dado pelo técnico. */
 export interface Comum {
   descontoPct: number;
+  /** Implantação combinada com o cliente. Vazio (null) usa o valor padrão da tabela de preços; 0 isenta. */
+  setupManual?: number | null;
 }
+
+/** Troca a implantação calculada pelo valor combinado com o cliente, quando houver. */
+export const comSetupManual = <T extends { setup: number }>(c: T, comum: Comum): T =>
+  comum.setupManual == null ? c : { ...c, setup: Math.round(Math.max(0, comum.setupManual) * 100) / 100 };
 
 export const brl = (v: number) => Number(v || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 export const gb = (v: number) => (v >= 1000 ? (v / 1000).toLocaleString('pt-BR', { maximumFractionDigits: 2 }) + ' TB' : v + ' GB');
