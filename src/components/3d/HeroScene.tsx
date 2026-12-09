@@ -205,20 +205,28 @@ function Rack({ pointer }: { pointer: React.MutableRefObject<Pointer> }) {
     const sw = unidades[1];
     const alvos = [unidades[2], unidades[3], unidades[4], unidades[6]];
     const cores = [ORANGE, SKY, '#e2e8f0', ORANGE];
+    // Cada cabo sai de uma porta do switch, anda rente à borda inferior dele, desce pela calha
+    // da direita (um trilho por cabo, bem juntinhos) e entra no servidor pela lateral do painel.
     return alvos.map((alvo, i) => {
-      const x0 = -PW / 2 + 0.22 + i * 0.3;
-      const x1 = -PW / 2 + 0.2 + i * 0.12;
-            const rx = W / 2 - 0.14 + i * 0.012;
+      const xs = -PW / 2 + 0.3 + i * 0.1; // porta de saída no switch
+      const ys = sw.y - 0.04; // altura da porta (fileira de baixo)
+      const rx = PW / 2 - 0.03 - i * 0.045; // trilho vertical (calha)
+      const z = FZ + 0.045 + i * 0.022; // cada cabo numa camada, sem atravessar o outro
+      const yh = sw.y - U / 2 + 0.035 + i * 0.012; // corredor horizontal rente à borda do switch
+      const yt = alvo.y + 0.03; // altura da porta no servidor
       const pts = [
-        new THREE.Vector3(x0, sw.y - 0.07, FZ + 0.0),
-        new THREE.Vector3(x0, sw.y - 0.1, FZ + 0.09),
-        new THREE.Vector3(rx - 0.25, sw.y - 0.13 - i * 0.025, FZ + 0.13 + i * 0.02),
-        new THREE.Vector3(rx + 0.12, (sw.y + alvo.y) / 2, FZ + 0.15 + i * 0.02),
-        new THREE.Vector3(rx - 0.2, alvo.y + 0.07 - i * 0.01, FZ + 0.13 + i * 0.02),
-        new THREE.Vector3(x1 + 0.1, alvo.y + 0.04, FZ + 0.09),
-        new THREE.Vector3(x1, alvo.y + 0.04, FZ + 0.0),
+        new THREE.Vector3(xs, ys, FZ + 0.0),
+        new THREE.Vector3(xs, ys - 0.015, z * 0.6 + FZ * 0.4 + 0.02),
+        new THREE.Vector3(xs + 0.05, yh, z),
+        new THREE.Vector3(rx - 0.12, yh, z),
+        new THREE.Vector3(rx - 0.02, yh - 0.02, z),
+        new THREE.Vector3(rx, yh - 0.08, z),
+        new THREE.Vector3(rx, yt + 0.1, z),
+        new THREE.Vector3(rx - 0.02, yt + 0.03, z),
+        new THREE.Vector3(rx - 0.1, yt, z - 0.01),
+        new THREE.Vector3(rx - 0.16, yt, FZ + 0.0),
       ];
-      return { curva: new THREE.CatmullRomCurve3(pts, false, 'catmullrom', 0.5), cor: cores[i] };
+      return { curva: new THREE.CatmullRomCurve3(pts, false, 'centripetal'), cor: cores[i] };
     });
   }, [unidades]);
 
@@ -346,7 +354,7 @@ function Rack({ pointer }: { pointer: React.MutableRefObject<Pointer> }) {
       {/* cabos de rede */}
       {cabos.map((c, i) => (
         <mesh key={i}>
-          <tubeGeometry args={[c.curva, 64, 0.011, 8, false]} />
+          <tubeGeometry args={[c.curva, 140, 0.011, 8, false]} />
           <meshStandardMaterial color={c.cor} roughness={0.55} metalness={0.1} />
         </mesh>
       ))}
