@@ -5,7 +5,7 @@
  */
 import { jsPDF } from 'jspdf';
 import logoUrl from '@/assets/site/logo-delta7-dell.png';
-import { brl, TIPOS, type Calculo, type Cliente, type Tipo } from './modelo';
+import { brl, totalPrimeiroMes, TIPOS, type Calculo, type Cliente, type Tipo } from './modelo';
 
 const CONTATO = {
   telefone: '(91) 98237-0332',
@@ -159,6 +159,13 @@ export async function montarPdf(d: DadosPdf): Promise<jsPDF> {
   doc.setTextColor(255); doc.setFont('helvetica', 'bold'); doc.setFontSize(11);
   doc.text('Total mensal', 105, y + 9); doc.setFontSize(15); doc.text(brl(r.mensal), cT, y + 9.3, { align: 'right' });
   y += 22;
+  if (r.setup > 0) {
+    y -= 6;
+    doc.setFont('helvetica', 'bold'); doc.setFontSize(9.5); doc.setTextColor(...TEXT);
+    doc.text('Total no 1º mês (mensal + implantação)', 104, y);
+    doc.text(brl(totalPrimeiroMes(r)), cT, y, { align: 'right' });
+    doc.setFont('helvetica', 'normal'); y += 12;
+  }
 
   // Observações
   if (d.observacoes?.trim()) {

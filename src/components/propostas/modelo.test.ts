@@ -3,6 +3,7 @@ import { deepStrictEqual as igual, ok } from 'node:assert';
 
 const contem = (obj: Record<string, unknown>, parte: Record<string, unknown>) => Object.entries(parte).forEach(([k, v]) => igual(obj[k], v));
 import {
+  totalPrimeiroMes,
   BACKUP_CFG, SUPORTE_CFG, VM_CFG, SERVIDOR_CFG, backupInicial, calcBackup, calcServidor, calcSuporte, calcVm, suportePlano, vmInicial,
 } from './modelo';
 
@@ -77,5 +78,12 @@ describe('locação de servidores', () => {
     const r = calcServidor(SERVIDOR_CFG, cat, { modalidade: 'dedicado', prazo: 12, ger: false, linhas: [{ uid: 'a', modelId: 'm1', qtd: 1, upgrades: [] }] }, semDesc);
     igual(r.itens[0].unit, 1440);
     ok(r.itens.some((i) => i.desc.startsWith('Hospedagem')));
+  });
+});
+
+describe('total no primeiro mês', () => {
+  it('soma mensalidade e implantação', () => {
+    igual(totalPrimeiroMes({ mensal: 249, setup: 150 }), 399);
+    igual(totalPrimeiroMes({ mensal: 100.1, setup: 0.2 }), 100.3);
   });
 });

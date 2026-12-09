@@ -64,6 +64,8 @@ export interface Comum {
 export const brl = (v: number) => Number(v || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 export const gb = (v: number) => (v >= 1000 ? (v / 1000).toLocaleString('pt-BR', { maximumFractionDigits: 2 }) + ' TB' : v + ' GB');
 export const r2 = (v: number) => Math.round(v * 100) / 100;
+/** Mensalidade + implantação: o que a pessoa paga no primeiro mês. */
+export const totalPrimeiroMes = (c: { mensal: number; setup: number }) => r2(c.mensal + c.setup);
 
 const fecharItens = (itens: Item[]) => itens.map((i) => ({ ...i, unit: r2(i.unit), total: r2(i.unit * i.qtd) }));
 const somar = (itens: Item[]) => r2(itens.reduce((a, i) => a + i.total, 0));

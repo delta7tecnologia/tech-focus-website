@@ -5,7 +5,7 @@ import { useToast } from '@/hooks/use-toast';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import {
-  backupInicial, brl, calcBackup, calcServidor, calcSuporte, calcVm, CLIENTE_VAZIO, pedidoParaEstado, servidorInicial, STATUS,
+  backupInicial, brl, totalPrimeiroMes, calcBackup, calcServidor, calcSuporte, calcVm, CLIENTE_VAZIO, pedidoParaEstado, servidorInicial, STATUS,
   suporteInicial, TIPOS, vmInicial, type Calculo, type Cliente, type Comum, type PedidoSite, type Status, type Tipo,
 } from './modelo';
 import { mudarStatusPedido, salvarProposta, useCatalogo, useCfg, useEu, useInvalidarPropostas, type PropostaRow } from './api';
@@ -250,6 +250,7 @@ export default function EditorProposta({ tipo, proposta, pedido, onVoltar }: Pro
                 </ul>
                 <div className="mt-4 space-y-1.5 border-t border-border pt-4 text-sm">
                   <div className="flex justify-between text-muted-foreground"><span>Implantação (uma vez)</span><b className="text-foreground">{brl(calculo.setup)}</b></div>
+                  {calculo.setup > 0 && <div className="flex justify-between font-semibold text-foreground"><span>Total no 1º mês</span><b>{brl(totalPrimeiroMes(calculo))}</b></div>}
                   {calculo.totalExtra && (
                     <div className="flex justify-between text-muted-foreground"><span>{calculo.totalExtra.label}</span><b className="text-foreground">{brl(calculo.totalExtra.valor)}</b></div>
                   )}

@@ -10,7 +10,7 @@ import { rico, simples } from '@/conteudo/Rico';
 import { cn } from '@/lib/utils';
 import { useTemaSite } from '@/components/site/tema';
 import {
-  backupInicial, brl, calcBackup, calcServidor, calcSuporte, calcVm, servidorInicial, suporteInicial, vmInicial,
+  backupInicial, brl, totalPrimeiroMes, calcBackup, calcServidor, calcSuporte, calcVm, servidorInicial, suporteInicial, vmInicial,
   type Calculo, type Tipo,
 } from '@/components/propostas/modelo';
 import { enviarPedido, useCatalogoPublico, useCfg } from '@/components/propostas/api';
@@ -128,7 +128,7 @@ function Simulador({ rota }: { rota: Rota }) {
     const linhas = [
       `Olá! Fiz uma simulação de ${pg.nome} no site${numero ? ` (pedido ${numero})` : ''}.`,
       calculo.whats,
-      `Valor mensal: ${brl(calculo.mensal)}` + (calculo.setup ? ` + ${brl(calculo.setup)} de implantação` : ''),
+      `Valor mensal: ${brl(calculo.mensal)}` + (calculo.setup ? ` + ${brl(calculo.setup)} de implantação (total no 1º mês: ${brl(totalPrimeiroMes(calculo))})` : ''),
       dados.empresa ? `Empresa: ${dados.empresa.trim()}` : '',
     ].filter(Boolean);
     return wa(linhas.join('\n'));
@@ -328,6 +328,7 @@ function Simulador({ rota }: { rota: Rota }) {
             <div className="min-w-0">
               <span className="block text-xs text-d7-soft">Valor mensal</span>
               <b className="text-xl text-d7-fg">{brl(calculo.mensal)}</b>
+              {calculo.setup > 0 && <span className="block text-xs text-d7-soft">+ {brl(calculo.setup)} de implantação</span>}
             </div>
             <a href="#dados" className="inline-flex shrink-0 items-center gap-2 rounded-[10px] bg-d7-orange px-4 py-2.5 text-sm font-semibold text-white">
               Receber proposta <ArrowDown className="h-4 w-4" />
@@ -378,7 +379,10 @@ function Resumo({ c, acao }: { c: Calculo; acao?: boolean }) {
           <b className="text-2xl text-d7-fg" aria-live="polite">{brl(c.mensal)}</b>
         </p>
         {c.setup > 0 && (
-          <p className="mt-1 flex justify-between gap-3 text-sm text-d7-soft"><span>Implantação (uma vez)</span><span>{brl(c.setup)}</span></p>
+          <>
+            <p className="mt-1 flex justify-between gap-3 text-sm text-d7-soft"><span>Implantação (uma vez)</span><span>{brl(c.setup)}</span></p>
+            <p className="mt-2 flex justify-between gap-3 border-t border-d7-line pt-2 text-sm font-semibold text-d7-fg"><span>Total no 1º mês</span><span>{brl(totalPrimeiroMes(c))}</span></p>
+          </>
         )}
         {c.totalExtra && (
           <p className="mt-1 flex justify-between gap-3 text-sm text-d7-soft"><span>{c.totalExtra.label}</span><span>{brl(c.totalExtra.valor)}</span></p>
