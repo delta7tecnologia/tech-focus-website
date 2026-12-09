@@ -7,7 +7,8 @@ import { Tilt3D } from '@/components/3d/Tilt3D';
 
 /** Cartão no estilo "painel de status". Os números são ilustrativos, não dados ao vivo. */
 export const PainelStatus = ({ className = '' }: { className?: string }) => (
-  <Tilt3D max={5} glare={false} className={className}>
+  <div className={className}>
+  <Tilt3D max={5} glare={false}>
     <div className="rounded-2xl border border-d7-line bg-d7-card/90 p-4 shadow-[0_18px_50px_rgb(var(--d7-shadow)/0.25)] backdrop-blur [transform-style:preserve-3d]">
       <div className="mb-3 flex items-center justify-between gap-3 [transform:translateZ(20px)]">
         <span className="text-[13px] font-semibold text-d7-fg">Ambiente monitorado</span>
@@ -31,6 +32,7 @@ export const PainelStatus = ({ className = '' }: { className?: string }) => (
       <p className="mt-2.5 text-[11px] text-d7-muted">Exemplo ilustrativo de painel de acompanhamento.</p>
     </div>
   </Tilt3D>
+  </div>
 );
 
 const TECNOLOGIAS = ['Dell PowerEdge', 'Proxmox VE', 'VMware', 'Zabbix', 'Grafana', 'pfSense', 'Wazuh', 'GLPI', 'Veeam', 'Linux', 'Windows Server'];

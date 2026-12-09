@@ -37,7 +37,7 @@ const HeroSection = () => {
         {cena3d && (
           <div className="relative order-first lg:order-none">
             <HeroStage className="h-[340px] sm:h-[420px] lg:h-[620px] lg:-mx-8 [mask-image:radial-gradient(ellipse_72%_70%_at_50%_50%,#000_58%,transparent_100%)] [-webkit-mask-image:radial-gradient(ellipse_72%_70%_at_50%_50%,#000_58%,transparent_100%)]" />
-            <PainelStatus className="absolute -bottom-2 left-1/2 z-[2] w-[min(340px,92%)] -translate-x-1/2 lg:bottom-4 lg:left-0 lg:translate-x-0" />
+            <PainelStatus className="relative z-[2] mx-auto mt-2 w-[min(340px,100%)] lg:absolute lg:bottom-4 lg:left-0 lg:mx-0 lg:mt-0" />
           </div>
         )}
         </div>
