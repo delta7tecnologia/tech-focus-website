@@ -20,7 +20,7 @@ export const ParallaxLayer = ({
   );
 };
 
-/** Fundo em camadas do hero: piso em perspectiva + brilhos laranja e azul em profundidades diferentes. */
+/** Fundo em camadas do hero: piso em perspectiva e uma luz neutra suave atrás do rack. */
 export const HeroBackdrop = () => (
   <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
     <ParallaxLayer speed={0.08} className="inset-x-0 bottom-0 h-[70%] [perspective:700px]">
@@ -28,14 +28,13 @@ export const HeroBackdrop = () => (
         className="absolute inset-x-[-20%] bottom-[-10%] h-full origin-bottom [transform:rotateX(62deg)] opacity-60"
         style={{
           backgroundImage:
-            'linear-gradient(to right, rgba(56,189,248,0.16) 1px, transparent 1px), linear-gradient(to bottom, rgba(56,189,248,0.16) 1px, transparent 1px)',
+            'linear-gradient(to right, rgba(148,163,184,0.09) 1px, transparent 1px), linear-gradient(to bottom, rgba(148,163,184,0.09) 1px, transparent 1px)',
           backgroundSize: '56px 56px',
           maskImage: 'linear-gradient(to top, #000 10%, transparent 85%)',
           WebkitMaskImage: 'linear-gradient(to top, #000 10%, transparent 85%)',
         }}
       />
     </ParallaxLayer>
-    <ParallaxLayer speed={0.22} className="-right-24 top-10 h-[420px] w-[420px] rounded-full bg-d7-orange/20 blur-[110px]" />
-    <ParallaxLayer speed={0.14} className="-left-32 top-[38%] h-[360px] w-[360px] rounded-full bg-d7-sky/15 blur-[110px]" />
+    <ParallaxLayer speed={0.12} className="-right-10 top-16 h-[520px] w-[620px] rounded-full bg-slate-400/[0.07] blur-[120px]" />
   </div>
 );

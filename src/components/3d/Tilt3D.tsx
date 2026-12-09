@@ -28,7 +28,7 @@ export const Tilt3D = ({
   const escala = useTransform(sh, [0, 1], [1, scale]);
   const gx = useTransform(sx, (v) => v * 100);
   const gy = useTransform(sy, (v) => v * 100);
-  const brilho = useMotionTemplate`radial-gradient(380px circle at ${gx}% ${gy}%, rgba(251,146,60,0.16), transparent 62%)`;
+  const brilho = useMotionTemplate`radial-gradient(380px circle at ${gx}% ${gy}%, rgba(255,255,255,0.07), transparent 62%)`;
 
   if (!fino || reduz) return <div className={cn('h-full', className)}>{children}</div>;
 
