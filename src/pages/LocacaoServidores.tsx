@@ -7,7 +7,6 @@ import SeoBloco from '@/conteudo/SeoBloco';
 import { useBloco } from '@/conteudo/ConteudoProvider';
 import { imagemSegura, rico } from '@/conteudo/Rico';
 import { comIcone } from '@/conteudo/icones';
-import { Tilt3D } from '@/components/3d/Tilt3D';
 
 const LocacaoServidores = () => {
   const h = useBloco('locacao.hero');
@@ -19,7 +18,6 @@ const LocacaoServidores = () => {
     <PublicPage>
       <SeoBloco secao="locacao.seo" />
       <PageHero
-        rack3d
         crumbs={[{ label: 'Soluções', href: '/solucoes' }, { label: 'Locação de Servidores' }]}
         eyebrow={h.eyebrow}
         title={rico(h.titulo)}
@@ -52,13 +50,11 @@ const LocacaoServidores = () => {
         <SectionHead eyebrow={u.eyebrow} title={rico(u.titulo)} />
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {comIcone(u.itens as { icone: string; t: string; d: string }[]).map((x, i) => (
-            <Tilt3D key={i} max={6}>
-              <div className="h-full rounded-[14px] border border-d7-line bg-d7-card p-6 [transform-style:preserve-3d]">
-                <span className="mb-3 block text-d7-orange-t [transform:translateZ(22px)] [&_svg]:h-7 [&_svg]:w-7">{x.icon}</span>
-                <h3 className="mb-1 font-bold [transform:translateZ(12px)]">{x.t}</h3>
-                <p className="text-sm text-d7-soft">{x.d}</p>
-              </div>
-            </Tilt3D>
+            <div key={i} className="rounded-[14px] border border-d7-line bg-d7-card p-6">
+              <span className="mb-3 block text-d7-orange-t [&_svg]:h-7 [&_svg]:w-7">{x.icon}</span>
+              <h3 className="mb-1 font-bold">{x.t}</h3>
+              <p className="text-sm text-d7-soft">{x.d}</p>
+            </div>
           ))}
         </div>
       </Section>

@@ -24,19 +24,6 @@ const useContagem = (tabela: Tabela, pendentes = false) =>
     },
   }).data;
 
-/** Soma propostas novas (tabela propostas, por tipo) com as do modelo antigo. */
-const usePropostas = (tipo: 'backup' | 'suporte' | 'vm' | 'servidor', legado: Tabela) =>
-  useQuery({
-    queryKey: ['admin-count-propostas', tipo],
-    queryFn: async () => {
-      const [novo, antigo] = await Promise.all([
-        (supabase as any).from('propostas').select('*', { count: 'exact', head: true }).eq('tipo', tipo),
-        supabase.from(legado).select('*', { count: 'exact', head: true }),
-      ]);
-      return (novo.count || 0) + (antigo.count || 0);
-    },
-  }).data;
-
 type Indicador = { nome: string; valor?: number; icon: React.ElementType; path: string; destaque?: boolean };
 
 const Grupo = ({ titulo, itens }: { titulo: string; itens: Indicador[] }) => (
@@ -69,10 +56,10 @@ const AdminDashboard = () => {
   const laudos = useContagem('technical_reports');
   const patrimonios = useContagem('assets');
   const pendentes = useContagem('profiles', true);
-  const pBackup = usePropostas('backup', 'commercial_proposals');
-  const pSuporte = usePropostas('suporte', 'it_support_proposals');
-  const pVm = usePropostas('vm', 'vm_proposals');
-  const pServ = usePropostas('servidor', 'server_proposals');
+  const pBackup = useContagem('commercial_proposals');
+  const pSuporte = useContagem('it_support_proposals');
+  const pVm = useContagem('vm_proposals');
+  const pServ = useContagem('server_proposals');
   const avaliacoes = useContagem('testimonials');
   const conteudo = useQuery({ queryKey: QK_CONTEUDO, queryFn: buscarConteudo });
   const servicos = conteudo.data ? (valorDe(conteudo.data, 'servicos.catalogo.lista') as { ativo?: boolean }[]).filter((x) => x.ativo !== false).length : undefined;
