@@ -29,7 +29,7 @@ const Navigation = () => {
   const m = useBloco('geral.menu');
   const marca = useBloco('geral.marca');
   const { tema } = useTemaSite();
-  const logo = imagemSegura(tema === 'light' ? marca.logo_claro || 'padrao:logo-escuro' : marca.logo);
+  const logo = imagemSegura(tema === 'light' ? marca.logo_claro || 'padrao:logo-escuro' : 'padrao:logo');
   const solucoes = (m.solucoes_itens as Record<string, string>[]).map((s) => {
     const Icon = iconeDe(s.icone);
     return { name: s.nome, href: s.link, desc: s.desc, icon: <Icon /> };
