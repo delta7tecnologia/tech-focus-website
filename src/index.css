@@ -263,3 +263,15 @@ html.tema-restrito[data-site-theme='light'] {
   --primary-foreground: 0 0% 100%;
   --ring: 21 90% 48%;
 }
+
+/* Admin no tema claro: o menu lateral continua grafite, com texto claro. */
+html.tema-restrito[data-site-theme='light'] {
+  --sidebar-background: 215 17% 10%;
+  --sidebar-foreground: 213 20% 84%;
+  --sidebar-primary: 21 90% 48%;
+  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-accent: 215 15% 17%;
+  --sidebar-accent-foreground: 210 20% 96%;
+  --sidebar-border: 216 14% 19%;
+  --sidebar-ring: 21 90% 48%;
+}

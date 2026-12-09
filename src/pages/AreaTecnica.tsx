@@ -12,10 +12,8 @@ import TechPendingApproval from '@/components/tech/TechPendingApproval';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { Loader2 } from 'lucide-react';
-import { useTemaAreaTecnica } from '@/components/site/tema';
 
 const AreaTecnica = () => {
-  useTemaAreaTecnica();
   const { user, loading: authLoading } = useAuth();
 
   const { data: profile, isLoading: profileLoading } = useQuery({

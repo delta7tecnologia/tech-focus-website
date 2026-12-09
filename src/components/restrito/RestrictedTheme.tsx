@@ -1,21 +1,31 @@
 import { useLayoutEffect } from 'react';
 import { useLocation } from 'react-router-dom';
+import { useTemaSite } from '@/components/site/tema';
 
-/** Rotas restritas que usam o tema escuro Delta7 (Admin e editores de proposta). A Área Técnica segue o tema claro/escuro do site. */
-const RESTRITAS = [/^\/admin(\/|$)/, /^\/propostas\//];
+/** Rotas restritas (Admin, Área Técnica e editores de proposta). */
+const RESTRITAS = [/^\/admin(\/|$)/, /^\/area-tecnica\/?$/, /^\/propostas\//];
 
 /**
- * Liga a classe `dark` no <html> só nas áreas restritas. Assim janelas, menus e
- * avisos (que abrem fora da página) também ficam no tema escuro, e o site público
- * e as páginas de assinatura continuam como estão.
+ * Nas áreas restritas, aplica no <html> o tema claro/escuro escolhido no site (a classe `dark`
+ * e o atributo do tema). Assim janelas, menus e avisos, que abrem fora da página, seguem o mesmo
+ * tema. O site público e as páginas de assinatura continuam como estão.
  */
 const RestrictedTheme = () => {
   const { pathname } = useLocation();
+  const { tema } = useTemaSite();
+  const ativo = RESTRITAS.some((r) => r.test(pathname));
   useLayoutEffect(() => {
-    const ativo = RESTRITAS.some((r) => r.test(pathname));
-    document.documentElement.classList.toggle('dark', ativo);
-    document.documentElement.classList.toggle('font-inter', ativo);
-  }, [pathname]);
+    const html = document.documentElement;
+    html.classList.toggle('font-inter', ativo);
+    if (!ativo) {
+      html.classList.remove('dark', 'tema-restrito');
+      return;
+    }
+    html.dataset.siteTheme = tema;
+    html.classList.toggle('dark', tema === 'dark');
+    html.classList.add('tema-restrito');
+    return () => { delete html.dataset.siteTheme; };
+  }, [ativo, tema]);
   return null;
 };
 

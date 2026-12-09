@@ -28,6 +28,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { AvisoPedidos, ContadorPedidos, usePedidosNovos } from '@/components/propostas/AvisoPedidos';
 import type { Tipo } from '@/components/propostas/modelo';
+import { BotaoTema } from '@/components/site/tema';
 
 const ROTA_DO_TIPO: Record<Tipo, string> = {
   backup: '/admin/propostas',
@@ -260,8 +261,9 @@ const AdminLayout = () => {
               <h1 className="text-base sm:text-lg font-bold text-foreground truncate leading-tight">{paginaAtual}</h1>
             </div>
           </div>
-          <div className="hidden sm:flex items-center gap-4">
-            <span className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1.5 text-sm text-muted-foreground max-w-[260px]">
+          <div className="flex items-center gap-3">
+            <BotaoTema />
+            <span className="hidden sm:inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1.5 text-sm text-muted-foreground max-w-[260px]">
               <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-primary text-[11px] font-bold uppercase text-white">{user?.email?.[0] ?? 'A'}</span>
               <span className="truncate">{user?.email}</span>
             </span>

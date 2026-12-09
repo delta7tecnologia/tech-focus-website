@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import logoDark from '@/assets/site/logo-delta7-dell.png';
+import logoClaro from '@/assets/site/logo-delta7-dell.png';
+import logoEscuro from '@/assets/site/logo-delta7-dell-escuro.png';
+import { BotaoTema, useTemaSite } from '@/components/site/tema';
 import { useNavigate } from 'react-router-dom';
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -10,6 +12,8 @@ import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 
 const AdminLogin = () => {
+  const { tema } = useTemaSite();
+  const logoDark = tema === 'light' ? logoEscuro : logoClaro;
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
@@ -80,7 +84,8 @@ const AdminLogin = () => {
   };
 
   return (
-    <div className="min-h-screen bg-background bg-[radial-gradient(ellipse_at_top_right,rgba(249,115,22,0.18),transparent_55%),radial-gradient(ellipse_at_bottom_left,rgba(14,165,233,0.08),transparent_50%)] text-foreground flex items-center justify-center p-4">
+    <div className="relative min-h-screen bg-background bg-[radial-gradient(ellipse_at_top_right,rgba(249,115,22,0.18),transparent_55%),radial-gradient(ellipse_at_bottom_left,rgba(14,165,233,0.08),transparent_50%)] text-foreground flex items-center justify-center p-4">
+      <BotaoTema className="absolute right-4 top-4" />
       <Card className="w-full max-w-md border-border/80 bg-card/95 shadow-[0_30px_80px_rgba(0,0,0,0.45)] backdrop-blur">
         <CardHeader className="text-center">
           <img src={logoDark} alt="Delta7" className="h-14 w-auto mx-auto mb-5" />

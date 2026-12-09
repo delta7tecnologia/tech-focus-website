@@ -68,18 +68,6 @@ export function useAplicaTemaSite() {
   useEffect(() => () => { delete document.documentElement.dataset.siteTheme; }, []);
 }
 
-/** Área Técnica: usa o mesmo tema claro/escuro do site, inclusive nas janelas e menus que abrem fora da página. */
-export function useTemaAreaTecnica() {
-  useAplicaTemaSite();
-  const { tema } = useTemaSite();
-  useLayoutEffect(() => {
-    const html = document.documentElement;
-    html.classList.toggle('dark', tema === 'dark');
-    html.classList.add('tema-restrito');
-    return () => { html.classList.remove('tema-restrito', 'dark'); };
-  }, [tema]);
-}
-
 export const BotaoTema = ({ className }: { className?: string }) => {
   const { tema, alternar } = useTemaSite();
   const escuro = tema === 'dark';
