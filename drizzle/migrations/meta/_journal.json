@@ -78,6 +78,13 @@
       "when": 1796440543400,
       "tag": "0010_apply_site_conteudo_schema",
       "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1796828855126,
+      "tag": "0011_security_hardening_links_roles",
+      "breakpoints": true
     }
   ]
 }

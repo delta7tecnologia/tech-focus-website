@@ -10,6 +10,13 @@ Deno.serve(async (req) => {
     return new Response(null, { headers: corsHeaders });
   }
 
+  // Configuração inicial desativada: administradores são definidos apenas pela equipe.
+  return new Response(
+    JSON.stringify({ error: "Operação não permitida" }),
+    { status: 403, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+  );
+
+  // deno-lint-ignore no-unreachable
   try {
     const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
     const supabaseServiceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
