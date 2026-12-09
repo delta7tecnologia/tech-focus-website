@@ -8,6 +8,7 @@ import { CONTATO, wa } from '@/components/site/constants';
 import { useBloco } from '@/conteudo/ConteudoProvider';
 import { rico, simples } from '@/conteudo/Rico';
 import { cn } from '@/lib/utils';
+import { useTemaSite } from '@/components/site/tema';
 import {
   backupInicial, brl, calcBackup, calcServidor, calcSuporte, calcVm, servidorInicial, suporteInicial, vmInicial,
   type Calculo, type Tipo,
@@ -180,6 +181,7 @@ function Simulador({ rota }: { rota: Rota }) {
     }
   };
 
+  const escuro = useTemaSite().tema === 'dark';
   const crumbs = [
     { label: 'Soluções', href: '/solucoes' },
     ...(pg.pagina ? [{ label: pg.pagina.label, href: pg.pagina.href }] : []),
@@ -250,7 +252,7 @@ function Simulador({ rota }: { rota: Rota }) {
           <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_360px]">
             <div className="min-w-0 space-y-5">
               {/* O configurador usa as cores do painel; o wrapper "dark" deixa tudo no tema escuro do site. */}
-              <div className="dark space-y-5 text-foreground">
+              <div className={cn(escuro && 'dark', 'space-y-5 text-foreground')}>
                 {tipo === 'backup' && <ConfBackup cfg={cfg as any} s={estado} set={set} />}
                 {tipo === 'vm' && <ConfVm cfg={cfg as any} s={estado} set={set} />}
                 {tipo === 'suporte' && <ConfSuporte cfg={cfg as any} s={estado} set={set} />}
@@ -264,7 +266,7 @@ function Simulador({ rota }: { rota: Rota }) {
                 <p className="mb-5 text-sm text-d7-soft">{g.form_texto}</p>
                 <div className="grid gap-4 sm:grid-cols-2">
                   <Entrada id="cnpj" rotulo="CNPJ (preenche os dados da empresa)" className="sm:col-span-2">
-                    <div className="dark text-foreground"><CnpjInput onEmpresa={(c) => setDados((d) => ({ ...d, empresa: c.empresa, cidade: c.cidade || d.cidade, email: c.email || d.email, whatsapp: c.telefone || d.whatsapp }))} id="o-cnpj" className={campo} value={dados.cnpj} onChange={mudar('cnpj')} inputMode="numeric" placeholder="00.000.000/0000-00" maxLength={30} /></div>
+                    <div className={cn(escuro && 'dark', 'text-foreground')}><CnpjInput onEmpresa={(c) => setDados((d) => ({ ...d, empresa: c.empresa, cidade: c.cidade || d.cidade, email: c.email || d.email, whatsapp: c.telefone || d.whatsapp }))} id="o-cnpj" className={campo} value={dados.cnpj} onChange={mudar('cnpj')} inputMode="numeric" placeholder="00.000.000/0000-00" maxLength={30} /></div>
                   </Entrada>
                   <Entrada id="nome" rotulo="Seu nome *" erro={erros.nome}>
                     <input id="o-nome" className={campo} value={dados.nome} onChange={mudar('nome')} autoComplete="name" maxLength={120} aria-invalid={!!erros.nome} />
