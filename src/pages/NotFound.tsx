@@ -29,7 +29,7 @@ const NotFound = () => {
         noindex
       />
       <section className="relative overflow-hidden pb-24 pt-[128px]">
-        <AShape className="-bottom-10 -right-16 h-[260px] w-[220px] opacity-20 sm:h-[380px] sm:w-[330px] sm:opacity-60" />
+        <AShape className="-bottom-10 -right-16 h-[260px] w-[220px] opacity-10 sm:h-[380px] sm:w-[330px] sm:opacity-25" />
         <Container className="relative z-[1] max-w-3xl text-center">
           <div className="mx-auto mb-6 grid h-20 w-20 place-items-center rounded-2xl bg-d7-ember text-d7-orange-t">
             <SearchX className="h-10 w-10" />

@@ -6,24 +6,22 @@ import { useBloco } from '@/conteudo/ConteudoProvider';
 import { rico } from '@/conteudo/Rico';
 import { wa } from '@/components/site/constants';
 import { HeroBackdrop } from '@/components/3d/Parallax';
-import { HeroStage, usaCena3D } from '@/components/3d/HeroStage';
 import { cn } from '@/lib/utils';
 import { PainelStatus } from '@/components/site/destaques';
 
 const HeroSection = () => {
   const h = useBloco('inicio.hero');
   const d = useBloco('inicio.dores');
-  const cena3d = React.useMemo(() => usaCena3D(), []);
   return (
   <>
     <section className="relative overflow-hidden bg-d7-bg pb-20 pt-[112px] sm:pb-24 sm:pt-[136px]">
       <HeroBackdrop />
-      <AShape className="-bottom-10 -right-16 h-[240px] w-[200px] opacity-25 sm:h-[440px] sm:w-[380px] sm:opacity-95" />
+      <AShape className="-bottom-10 -right-16 h-[240px] w-[200px] opacity-10 sm:h-[440px] sm:w-[380px] sm:opacity-30" />
       <Container className="relative z-[1]">
-        <div className={cn('grid items-center gap-6', cena3d && 'lg:grid-cols-[minmax(0,1.12fr)_minmax(0,0.88fr)] lg:gap-4')}>
+        <div className={'grid items-center gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-10'}>
         <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
           <LocPill />
-          <h1 className={cn('mb-5 max-w-[860px] text-[38px] font-extrabold leading-[1.05] tracking-[-0.025em] sm:text-6xl [&_em]:not-italic [&_em]:text-d7-orange', cena3d ? 'lg:text-[54px]' : 'lg:text-[64px]')}>
+          <h1 className={'mb-5 max-w-[860px] text-[38px] font-extrabold leading-[1.05] tracking-[-0.025em] sm:text-6xl lg:text-[54px] [&_em]:not-italic [&_em]:text-d7-orange'}>
             {rico(h.titulo)}
           </h1>
           <p className="mb-8 max-w-[720px] text-[17px] text-d7-soft sm:text-xl">{rico(h.texto)}</p>
@@ -34,12 +32,8 @@ const HeroSection = () => {
             <Btn variant="line" to="/solucoes">{h.botao2}</Btn>
           </div>
         </motion.div>
-        {cena3d && (
-          <div className="relative order-first lg:order-none">
-            <HeroStage className="h-[340px] sm:h-[420px] lg:h-[620px] lg:-mx-8 [mask-image:radial-gradient(ellipse_72%_70%_at_50%_50%,#000_58%,transparent_100%)] [-webkit-mask-image:radial-gradient(ellipse_72%_70%_at_50%_50%,#000_58%,transparent_100%)]" />
-            <PainelStatus className="relative z-[2] mx-auto mt-2 w-[min(340px,100%)] lg:absolute lg:bottom-4 lg:left-0 lg:mx-0 lg:mt-0" />
-          </div>
-        )}
+        {/* Painel só no desktop: no celular não ocupa espaço antes do texto */}
+        <PainelStatus className="hidden lg:block" />
         </div>
         <Stats items={h.numeros} />
       </Container>
