@@ -188,7 +188,7 @@ export const PageHero = ({
   return (
   <section className={cn('relative overflow-hidden bg-d7-bg pt-[104px]', compact ? 'pb-12' : 'pb-16 sm:pb-20')}>
     {cena && <HeroBackdrop />}
-    <AShape className="-bottom-10 -right-16 h-[260px] w-[220px] opacity-25 sm:h-[380px] sm:w-[330px] sm:opacity-90" />
+    <AShape className="-bottom-10 -right-16 h-[260px] w-[220px] opacity-10 sm:h-[380px] sm:w-[330px] sm:opacity-25" />
     <Container className="relative z-[1]">
       <div className={cn(cena && 'grid items-center gap-4 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]')}>
       <div>
@@ -223,38 +223,38 @@ export const Stats = ({ items, className }: { items: { v: string; l: string }[];
 export const DiagnosticoCta = () => {
   const c = useBloco('blocos.diagnostico');
   return (
-    <section className="bg-gradient-to-br from-d7-orange to-d7-orange-d py-16 text-white sm:py-[72px]">
+    <section className="border-y border-d7-line bg-d7-bg2 py-16 sm:py-[72px]">
       <Container className="grid items-center gap-9 lg:grid-cols-2">
         <Reveal>
-          {c.selo && <span className="mb-2.5 block text-sm font-semibold uppercase tracking-[0.08em] text-orange-100">{c.selo}</span>}
-          <h2 className="mb-3.5 text-[30px] font-extrabold leading-[1.12] sm:text-[44px]">{rico(c.titulo)}</h2>
-          <p className="mb-5 text-lg text-orange-50 [&_a]:text-white [&_b]:text-white">{rico(c.texto)}</p>
+          {c.selo && <span className="mb-2.5 block text-sm font-semibold uppercase tracking-[0.08em] text-d7-orange-t">{c.selo}</span>}
+          <h2 className="mb-3.5 text-[30px] font-extrabold leading-[1.12] sm:text-[44px] [&_em]:not-italic [&_em]:text-d7-orange">{rico(c.titulo)}</h2>
+          <p className="mb-5 text-lg text-d7-soft [&_a]:text-d7-orange-t">{rico(c.texto)}</p>
           <ul className="grid gap-2.5 font-medium">
             {c.itens.map((t: string, i: number) => (
               <li key={i} className="flex items-center gap-2.5">
-                <CheckCircle2 className="h-5 w-5" />
+                <CheckCircle2 className="h-5 w-5 text-d7-orange-t" />
                 {t}
               </li>
             ))}
           </ul>
         </Reveal>
-        <Reveal delay={0.1} className="rounded-[18px] bg-white p-7 text-slate-900 shadow-[0_20px_50px_rgba(124,45,18,0.35)]">
+        <Reveal delay={0.1} className="rounded-[18px] border border-d7-orange/40 bg-d7-card p-7 shadow-[0_20px_50px_rgb(var(--d7-shadow)/0.25)]">
           <h3 className="text-xl font-bold">{c.card_titulo}</h3>
-          <a href={wa(c.msg)} target="_blank" rel="noopener noreferrer" className="my-1 block text-[28px] font-extrabold text-d7-wa sm:text-[34px]">
+          <a href={wa(c.msg)} target="_blank" rel="noopener noreferrer" className="my-1 block text-[28px] font-extrabold text-d7-orange-t sm:text-[34px]">
             {CONTATO.whatsapp}
           </a>
-          <p className="text-[15px] text-slate-600">
-            <a href={`mailto:${CONTATO.email}`} className="font-bold text-d7-orange-d">{CONTATO.email}</a>
+          <p className="text-[15px] text-d7-soft">
+            <a href={`mailto:${CONTATO.email}`} className="font-bold text-d7-orange-t">{CONTATO.email}</a>
           </p>
           {CONTATO.instagram && (
-            <p className="text-[15px] text-slate-600">
+            <p className="text-[15px] text-d7-soft">
               Instagram{' '}
-              <a href={CONTATO.instagramUrl} target="_blank" rel="noopener noreferrer" className="font-bold text-d7-orange-d">
+              <a href={CONTATO.instagramUrl} target="_blank" rel="noopener noreferrer" className="font-bold text-d7-orange-t">
                 {CONTATO.instagram}
               </a>
             </p>
           )}
-          <p className="text-[15px] text-slate-600">{CONTATO.rua}, {CONTATO.bairro}</p>
+          <p className="text-[15px] text-d7-soft">{CONTATO.rua}, {CONTATO.bairro}</p>
           <Btn variant="wa" className="mt-5 w-full" href={wa(c.msg)}>
             <MessageCircle />
             {c.botao}

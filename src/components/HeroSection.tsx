@@ -18,7 +18,7 @@ const HeroSection = () => {
   <>
     <section className="relative overflow-hidden bg-d7-bg pb-20 pt-[112px] sm:pb-24 sm:pt-[136px]">
       <HeroBackdrop />
-      <AShape className="-bottom-10 -right-16 h-[240px] w-[200px] opacity-25 sm:h-[440px] sm:w-[380px] sm:opacity-95" />
+      <AShape className="-bottom-10 -right-16 h-[240px] w-[200px] opacity-10 sm:h-[440px] sm:w-[380px] sm:opacity-30" />
       <Container className="relative z-[1]">
         <div className={cn('grid items-center gap-6', cena3d && 'lg:grid-cols-[minmax(0,1.12fr)_minmax(0,0.88fr)] lg:gap-4')}>
         <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
