@@ -232,6 +232,37 @@ All colors MUST be HSL.
   .d7-neve { display: none; }
 }
 
+/* Datas comemorativas (src/components/site/AmbienteData.tsx) */
+.d7-particulas i {
+  position: absolute;
+  top: -8vh;
+  border-radius: 2px;
+  opacity: 0.85;
+  line-height: 1;
+  user-select: none;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+.d7-particulas i.d7-cai { animation-name: d7-cai; }
+.d7-particulas i.d7-sobe { top: auto; bottom: -8vh; animation-name: d7-sobe; }
+@keyframes d7-cai {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  50% { transform: translate3d(24px, 54vh, 0) rotate(var(--giro)); }
+  100% { transform: translate3d(-10px, 112vh, 0) rotate(calc(var(--giro) * 2)); }
+}
+@keyframes d7-sobe {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  50% { transform: translate3d(-18px, -54vh, 0) rotate(var(--giro)); }
+  100% { transform: translate3d(14px, -112vh, 0) rotate(calc(var(--giro) * 1.5)); }
+}
+.d7-enfeite { background-repeat: repeat-x; background-size: 192px 48px; background-position: -8px 0; }
+.d7-enfeite-luz { animation: d7-pisca 2.6s ease-in-out infinite; }
+@keyframes d7-pisca { 0%, 100% { filter: brightness(1); } 50% { filter: brightness(1.35); } }
+@media (prefers-reduced-motion: reduce) {
+  .d7-particulas { display: none; }
+  .d7-enfeite-luz { animation: none; }
+}
+
 /* Faixa de tecnologias da home (src/components/site/destaques.tsx) */
 .d7-marquee { animation: d7-marquee 38s linear infinite; }
 .d7-marquee:hover { animation-play-state: paused; }

@@ -286,6 +286,10 @@ export interface AjusteOcasiao {
   acento?: string;
   escuro?: CoresModo;
   claro?: CoresModo;
+  /** Mensagem do cartão de boas-vindas; vazio = mensagem padrão; só espaços = sem cartão. */
+  mensagem?: string;
+  /** false = sem efeitos animados e sem enfeite no topo. */
+  efeitos?: boolean;
 }
 
 export interface ConfigDatas {
@@ -317,6 +321,8 @@ export function normalizarDatas(v: unknown): ConfigDatas | null {
       acento: hexValido(a.acento) ? a.acento.toLowerCase() : undefined,
       escuro: cores(a.escuro),
       claro: cores(a.claro),
+      mensagem: typeof a.mensagem === 'string' ? a.mensagem.slice(0, 220) : undefined,
+      efeitos: a.efeitos === false ? false : undefined,
     };
   }
   return {
@@ -363,4 +369,55 @@ export function ocasiaoAtiva(cfg: ConfigDatas | null, hoje: Date): OcasiaoDef | 
     }
   }
   return null;
+}
+
+// ───────── Ambiente (o que aparece na tela além das cores) ─────────
+
+export interface Ambiente {
+  /** Emojis (ou cores #hex = confete) que caem, sobem ou flutuam pela tela. */
+  particulas: string[];
+  movimento: 'cai' | 'sobe';
+  /** Enfeite pendurado no topo, abaixo do menu. */
+  enfeite: 'luzes' | 'bandeirinhas' | null;
+  coresEnfeite: string[];
+  emoji: string;
+  titulo: string;
+  mensagem: string;
+  /** Enfeite sobre o logo do menu. */
+  chapeu?: 'natal';
+}
+
+export const AMBIENTES: Record<string, Ambiente> = {
+  carnaval: { particulas: ['#c026d3', '#f59e0b', '#22c55e', '#38bdf8', '#ef4444', '🎭', '🎉'], movimento: 'cai', enfeite: 'bandeirinhas', coresEnfeite: ['#c026d3', '#f59e0b', '#22c55e', '#38bdf8'], emoji: '🎭', titulo: 'Bom Carnaval!', mensagem: 'A Delta7 deseja um Carnaval seguro e cheio de alegria. Seus sistemas e backups continuam monitorados durante a folia.' },
+  pascoa: { particulas: ['🥚', '🐰', '🐣', '🌷'], movimento: 'cai', enfeite: null, coresEnfeite: [], emoji: '🐰', titulo: 'Feliz Páscoa!', mensagem: 'Que a Páscoa traga renovação e momentos em família. Equipe Delta7.' },
+  maes: { particulas: ['🌸', '🌷', '💐', '🌺'], movimento: 'cai', enfeite: null, coresEnfeite: [], emoji: '💐', titulo: 'Feliz Dia das Mães!', mensagem: 'A Delta7 homenageia todas as mães, em especial as que fazem empresas acontecer.' },
+  pais: { particulas: ['⭐', '💙', '👔', '🏆'], movimento: 'cai', enfeite: null, coresEnfeite: [], emoji: '👔', titulo: 'Feliz Dia dos Pais!', mensagem: 'A Delta7 deseja um ótimo Dia dos Pais a todos os pais, clientes e parceiros.' },
+  independencia: { particulas: ['#16a34a', '#facc15', '#2563eb', '#16a34a', '#facc15', '🇧🇷'], movimento: 'cai', enfeite: 'bandeirinhas', coresEnfeite: ['#16a34a', '#facc15', '#2563eb', '#ffffff'], emoji: '🇧🇷', titulo: 'Viva o 7 de Setembro!', mensagem: 'A Delta7 celebra a Independência do Brasil com tecnologia a serviço de quem empreende.' },
+  criancas: { particulas: ['🎈', '🧸', '🎈', '⭐'], movimento: 'sobe', enfeite: 'bandeirinhas', coresEnfeite: ['#ef4444', '#facc15', '#22c55e', '#38bdf8', '#a855f7'], emoji: '🎈', titulo: 'Feliz Dia das Crianças!', mensagem: 'Que o dia seja de muita brincadeira. Um abraço de toda a equipe Delta7.' },
+  outubrorosa: { particulas: ['🎀', '🌸', '💗'], movimento: 'cai', enfeite: null, coresEnfeite: [], emoji: '🎀', titulo: 'Outubro Rosa', mensagem: 'Prevenção salva vidas. Faça seus exames e incentive quem você ama a se cuidar.' },
+  blackfriday: { particulas: ['🏷️', '💸', '%'], movimento: 'cai', enfeite: null, coresEnfeite: [], emoji: '🏷️', titulo: 'Black Friday Delta7', mensagem: 'Condições especiais em backup, servidores e suporte. Fale com a gente no WhatsApp e peça seu orçamento.' },
+  novembroazul: { particulas: ['💙', '🎗️', '⭐'], movimento: 'cai', enfeite: null, coresEnfeite: [], emoji: '🎗️', titulo: 'Novembro Azul', mensagem: 'A saúde do homem também precisa de atenção. Cuide-se e faça seus exames em dia.' },
+  natal: { particulas: ['❄️', '❄️', '❄️', '⭐', '🎄'], movimento: 'cai', enfeite: 'luzes', coresEnfeite: ['#ef4444', '#22c55e', '#facc15', '#38bdf8'], emoji: '🎄', titulo: 'Feliz Natal!', mensagem: 'A Delta7 deseja um Natal iluminado e um {ano} cheio de conquistas.', chapeu: 'natal' },
+  anonovo: { particulas: ['#facc15', '#fde68a', '#f59e0b', '✨', '🎆', '#ffffff'], movimento: 'sobe', enfeite: 'luzes', coresEnfeite: ['#facc15', '#fde68a', '#f59e0b', '#ffffff'], emoji: '🎆', titulo: 'Feliz {ano}!', mensagem: 'Que o novo ano traga mais estabilidade, segurança e crescimento para o seu negócio. Conte com a Delta7.' },
+};
+
+/** Tile SVG (repete na horizontal) do enfeite pendurado: fio com lâmpadas ou bandeirinhas. */
+export function svgEnfeite(tipo: 'luzes' | 'bandeirinhas', cores: string[]): string {
+  const W = 64, N = 3;
+  const cor = (i: number) => cores[i % cores.length] || '#f97316';
+  let corpo = '';
+  for (let a = 0; a < N; a++) {
+    const x0 = a * W;
+    corpo += `<path d="M${x0} 6Q${x0 + 32} 22 ${x0 + W} 6" fill="none" stroke="#6b7280" stroke-width="1.6"/>`;
+    if (tipo === 'luzes') {
+      const x = x0 + 32;
+      corpo += `<rect x="${x - 2.5}" y="13" width="5" height="4" rx="1" fill="#4b5563"/><path d="M${x} 16c-5 0-6 8-6 11a6 6 0 0 0 12 0c0-3-1-11-6-11z" fill="${cor(a)}"/><circle cx="${x}" cy="27" r="9" fill="${cor(a)}" opacity=".22"/>`;
+    } else {
+      [[12, 10.9], [32, 14], [52, 10.9]].forEach(([dx, y], k) => {
+        const x = x0 + dx;
+        corpo += `<polygon points="${x - 6.5},${y - 0.5} ${x + 6.5},${y - 0.5} ${x},${y + 15}" fill="${cor(a * 3 + k)}"/>`;
+      });
+    }
+  }
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W * N}" height="48" viewBox="0 0 ${W * N} 48">${corpo}</svg>`;
 }

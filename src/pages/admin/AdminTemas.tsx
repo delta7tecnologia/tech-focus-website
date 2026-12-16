@@ -9,7 +9,7 @@ import { Switch } from '@/components/ui/switch';
 import { QK_CONTEUDO, useTemaConfig, useTemaDatas } from '@/conteudo/ConteudoProvider';
 import {
   CHAVE_DATAS, CHAVE_TEMA, OCASIOES, PRESETS, ajusteDe, avisosContraste, cfgDaOcasiao, configPadrao, datasPadrao, hexValido, ocasiaoAtiva, paleta, periodoDe,
-  type AjusteOcasiao, type ConfigDatas, type ConfigTema, type ModoTema, type OcasiaoDef,
+  AMBIENTES, type AjusteOcasiao, type ConfigDatas, type ConfigTema, type ModoTema, type OcasiaoDef,
 } from '@/lib/temaPersonalizado';
 
 const db = supabase as any;
@@ -141,6 +141,20 @@ const DatasComemorativas = ({ base }: { base: ConfigTema | null }) => {
         {aberto && (
           <div className="grid gap-4 border-t border-border p-4 lg:grid-cols-[minmax(0,340px)_1fr]">
             <div className="space-y-3">
+              <label className="flex items-center gap-2 text-sm">
+                <Switch checked={aj.efeitos !== false} onCheckedChange={(v) => ajusta(def.id, (a) => ({ ...a, efeitos: v ? undefined : false }))} />
+                Efeitos na tela ({AMBIENTES[def.id].particulas.filter((g) => !g.startsWith('#')).slice(0, 4).join(' ')}{AMBIENTES[def.id].enfeite ? ' + enfeite no topo' : ''})
+              </label>
+              <label className="block space-y-1 text-xs">
+                Mensagem do cartão ({'{ano}'} vira o próximo ano; apague tudo e deixe um espaço para não mostrar)
+                <textarea
+                  rows={3}
+                  maxLength={220}
+                  value={aj.mensagem ?? AMBIENTES[def.id].mensagem}
+                  onChange={(e) => ajusta(def.id, (a) => ({ ...a, mensagem: e.target.value }))}
+                  className="w-full rounded border border-border bg-background px-2 py-1 text-sm"
+                />
+              </label>
               <div className="grid grid-cols-2 gap-3 text-xs">
                 <label className="space-y-1">Início (todo ano)
                   <input type="date" value={`${ano}-${(aj.inicio ?? ini.slice(5))}`} onChange={(e) => e.target.value && ajusta(def.id, (a) => ({ ...a, inicio: e.target.value.slice(5), fim: a.fim ?? fim.slice(5) }))} className="w-full rounded border border-border bg-background px-2 py-1" />

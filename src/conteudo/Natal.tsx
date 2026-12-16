@@ -3,6 +3,7 @@ import React, { useMemo, useState } from 'react';
 import { X } from 'lucide-react';
 import { useBloco } from './ConteudoProvider';
 import { rico, troca } from './Rico';
+import { useOcasiaoAtiva } from '@/components/site/ocasiao';
 
 const diaMes = (t: string) => {
   const m = String(t || '').match(/^\s*(\d{1,2})\s*\/\s*(\d{1,2})/);
@@ -20,7 +21,9 @@ export function dentroDoPeriodo(inicio: string, fim: string, hoje = new Date()) 
 
 export function useNatal() {
   const n = useBloco('geral.natal');
-  const ativo = !!n.ligado && dentroDoPeriodo(n.inicio, n.fim);
+  // Havendo uma data comemorativa do painel de Temas em vigor, ela cuida do clima da página.
+  const ocasiao = useOcasiaoAtiva();
+  const ativo = !ocasiao && !!n.ligado && dentroDoPeriodo(n.inicio, n.fim);
   return { ativo, neve: ativo && !!n.neve, faixa: ativo ? String(n.faixa || '').trim() : '' };
 }
 

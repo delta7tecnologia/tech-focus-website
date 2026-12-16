@@ -13,6 +13,7 @@ import { CONTATO, wa } from './constants';
 import { useBloco, useConteudoPronto } from '@/conteudo/ConteudoProvider';
 import { rico } from '@/conteudo/Rico';
 import { FaixaNatal, Neve } from '@/conteudo/Natal';
+import AmbienteData from './AmbienteData';
 import { usePrefersReducedMotion } from '@/components/3d/hooks';
 import { HeroBackdrop } from '@/components/3d/Parallax';
 import { useAplicaTemaSite } from './tema';
@@ -36,6 +37,7 @@ export const PublicPage = ({ children }: { children: React.ReactNode }) => {
         <Footer />
         <WhatsAppButton />
         <FaixaNatal />
+        <AmbienteData />
       </div>
     </PageTransition>
   );

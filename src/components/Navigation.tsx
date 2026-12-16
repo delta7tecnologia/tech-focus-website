@@ -1,3 +1,4 @@
+import { EnfeiteLogo } from '@/components/site/AmbienteData';
 import React, { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, X, ChevronDown, MessageCircle, Headset } from 'lucide-react';
@@ -69,7 +70,8 @@ const Navigation = () => {
         Pular para o conteúdo
       </a>
       <nav aria-label="Navegação principal" className="mx-auto flex h-[72px] max-w-[1180px] items-center gap-4 px-4 sm:px-6">
-        <Link to="/" className="shrink-0" aria-label="Delta7 Tecnologia, início">
+        <Link to="/" className="relative shrink-0" aria-label="Delta7 Tecnologia, início">
+          <EnfeiteLogo />
           {logo ? <img src={logo} alt={marca.logo_alt} width={420} height={160} className="h-10 w-auto sm:h-11" /> : <b className="text-xl">{marca.logo_alt}</b>}
         </Link>
 

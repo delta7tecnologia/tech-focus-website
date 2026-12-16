@@ -72,3 +72,15 @@ describe('datas comemorativas', () => {
     OCASIOES.forEach((o) => expect(avisosContraste({ ...configPadrao(), ...o.cfg })).toEqual([]));
   });
 });
+
+import { AMBIENTES, svgEnfeite } from './temaPersonalizado';
+describe('ambiente das datas', () => {
+  it('toda data tem ambiente e enfeite válido', () => {
+    OCASIOES.forEach((o) => {
+      const a = AMBIENTES[o.id];
+      expect(a, o.id).toBeTruthy();
+      expect(a.particulas.length).toBeGreaterThan(0);
+      if (a.enfeite) expect(svgEnfeite(a.enfeite, a.coresEnfeite)).toContain('<svg');
+    });
+  });
+});
