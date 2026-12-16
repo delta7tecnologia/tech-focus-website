@@ -4,6 +4,7 @@ import { LINKS } from '@/components/site/constants';
 import { useBloco } from '@/conteudo/ConteudoProvider';
 import { imagemSegura, rico } from '@/conteudo/Rico';
 import { iconeDe } from '@/conteudo/icones';
+import GaleriaEquipe from '@/components/site/GaleriaEquipe';
 
 /** Quem somos: Dell Expert Elite, números e a estrutura física em Paragominas. */
 const About = () => {
@@ -64,6 +65,8 @@ const About = () => {
           </div>
         </>
       )}
+
+      <GaleriaEquipe />
     </Section>
   );
 };

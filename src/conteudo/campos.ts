@@ -470,6 +470,29 @@ export const PAGINAS: PaginaConteudo[] = [
         },
       },
       {
+        id: 'inicio.equipe',
+        titulo: 'Galeria da equipe',
+        dica: 'Fotos da equipe Delta7 trabalhando. Aparece logo abaixo de "Nossa estrutura", na página inicial e em Quem somos.',
+        campos: {
+          eyebrow: T('Texto pequeno', 'Nossa equipe'),
+          titulo: T('Título', 'Quem cuida da TI da sua empresa'),
+          sub: P('Subtítulo', 'A equipe da Delta7 atendendo chamados, monitorando ambientes e montando projetos aqui em Paragominas.'),
+          fotos: {
+            tipo: 'fotos', rotulo: 'Fotos da equipe', dica: 'Fotos na horizontal. A primeira aparece em destaque. Oito fotos preenchem a galeria completa.',
+            padrao: [
+              { url: 'padrao:equipe-1', alt: 'Técnico da Delta7 trabalhando no computador, com o letreiro da empresa ao fundo' },
+              { url: 'padrao:equipe-2', alt: 'Dois técnicos da Delta7 resolvendo um atendimento juntos' },
+              { url: 'padrao:equipe-3', alt: 'Equipe técnica da Delta7 acompanhando chamados e monitoramento na sala técnica' },
+              { url: 'padrao:equipe-4', alt: 'Técnica da Delta7 atendendo chamados no painel de suporte' },
+              { url: 'padrao:equipe-5', alt: 'Catálogo de serviços da Delta7 aberto no monitor da equipe' },
+              { url: 'padrao:equipe-6', alt: 'Técnico da Delta7 trabalhando no teclado na sala técnica' },
+              { url: 'padrao:equipe-7', alt: 'Técnicos da Delta7 em suas estações de trabalho' },
+              { url: 'padrao:equipe-8', alt: 'Mousepad com a marca Delta7 Dell Expert Network' },
+            ],
+          },
+        },
+      },
+      {
         id: 'inicio.clientes',
         titulo: 'Clientes',
         dica: 'Os clientes em si ficam em Admin → Clientes.',
