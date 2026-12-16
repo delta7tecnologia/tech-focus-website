@@ -9,6 +9,8 @@ import { useBloco } from '@/conteudo/ConteudoProvider';
 import { rico } from '@/conteudo/Rico';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { evento } from '@/lib/rastreamento';
+import { BarraFixa, FundoAnimado, PainelDiagnostico } from './efeitos';
+import { FaixaTecnologias } from '@/components/site/destaques';
 import { OFERTAS, ofertaPorSlug, type Oferta } from './ofertas';
 
 /** "31/12/2026 23:59" → Date (null se inválida). */
@@ -163,16 +165,18 @@ const Oferta = () => {
   return (
     <PublicPage>
       <div className="pt-[72px]"><FaixaCampanha /></div>
+      <BarraFixa texto={`${o.nome}: ${camp.ativa && camp.texto ? camp.texto : 'sem custo e sem compromisso'}`} cta={o.cta} onClick={abrir} />
 
       {/* Topo: promessa + cartão de ação */}
       <section className="relative border-b border-d7-line bg-d7-bg py-12 sm:py-[72px]">
-        <Container className="grid items-center gap-10 lg:grid-cols-[1.15fr_0.85fr]">
+        <FundoAnimado />
+        <Container className="relative grid items-center gap-10 lg:grid-cols-[1.15fr_0.85fr]">
           <Reveal>
             <Eyebrow>{o.selo}</Eyebrow>
-            <h1 className="mb-5 text-[34px] font-extrabold leading-[1.08] tracking-tight sm:text-[48px] [&_em]:not-italic [&_em]:text-d7-orange-t">{rico(o.titulo)}</h1>
+            <h1 className="d7-onda mb-5 text-[34px] font-extrabold leading-[1.08] tracking-tight sm:text-[48px] [&_em]:not-italic [&_em]:text-d7-orange-t">{rico(o.titulo)}</h1>
             <p className="mb-7 max-w-[56ch] text-lg text-d7-soft">{o.sub}</p>
             <div className="flex flex-wrap gap-3">
-              <button type="button" onClick={abrir} className="inline-flex items-center justify-center gap-2.5 rounded-[10px] bg-d7-orange px-6 py-3.5 text-base font-bold text-white transition-colors hover:bg-d7-orange-d focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-d7-orange-t focus-visible:ring-offset-2 focus-visible:ring-offset-d7-bg">
+              <button type="button" onClick={abrir} className="d7-anel d7-brilho inline-flex items-center justify-center gap-2.5 rounded-[10px] bg-d7-orange px-6 py-3.5 text-base font-bold text-white transition-colors hover:bg-d7-orange-d focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-d7-orange-t focus-visible:ring-offset-2 focus-visible:ring-offset-d7-bg">
                 {o.cta} <ArrowRight className="h-5 w-5" />
               </button>
               {o.simulador && <Btn to={o.simulador.to} variant="line"><Calculator /> {o.simulador.texto}</Btn>}
@@ -197,6 +201,8 @@ const Oferta = () => {
           </Reveal>
         </Container>
       </section>
+
+      <FaixaTecnologias />
 
       {/* Antes x depois */}
       <Section alt>
@@ -224,8 +230,21 @@ const Oferta = () => {
         </div>
       </Section>
 
-      {/* O que está incluído */}
+      {/* O diagnóstico por dentro */}
       <Section>
+        <div className="grid items-center gap-10 lg:grid-cols-2">
+          <Reveal>
+            <Eyebrow>Por dentro</Eyebrow>
+            <h2 className="mb-4 text-[28px] font-extrabold leading-tight sm:text-4xl">O que a equipe olha na sua empresa</h2>
+            <p className="mb-6 text-[17px] text-d7-soft">Em vez de achismo, uma checagem por área, com o resultado explicado em linguagem simples e a lista do que fazer primeiro.</p>
+            <button type="button" onClick={abrir} className="d7-anel inline-flex items-center gap-2.5 rounded-[10px] bg-d7-orange px-6 py-3.5 font-bold text-white hover:bg-d7-orange-d">{o.cta} <ArrowRight className="h-5 w-5" /></button>
+          </Reveal>
+          <Reveal delay={0.08}><PainelDiagnostico /></Reveal>
+        </div>
+      </Section>
+
+      {/* O que está incluído */}
+      <Section alt>
         <SectionHead eyebrow="O que está incluso" title="Tudo explicado, sem letra miúda" />
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {o.inclui.map((i, k) => (
@@ -271,7 +290,7 @@ const Oferta = () => {
         <SectionHead eyebrow="Dúvidas frequentes" title="Perguntas antes de chamar" />
         <div className="mx-auto grid max-w-3xl gap-3">
           {o.faq.map((f) => (
-            <details key={f.q} className="group rounded-xl border border-d7-line bg-d7-card p-5 open:border-d7-orange/50">
+            <details key={f.q} className="d7-faq group rounded-xl border border-d7-line bg-d7-card p-5 open:border-d7-orange/50">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold">
                 {f.q}<span className="text-xl text-d7-orange-t transition-transform group-open:rotate-45" aria-hidden="true">+</span>
               </summary>
@@ -286,7 +305,7 @@ const Oferta = () => {
         <Container>
           <h2 className="mx-auto mb-4 max-w-3xl text-[30px] font-extrabold leading-tight sm:text-[42px]">Pronto para ter a TI <em className="not-italic text-d7-orange-t">funcionando</em>, sem dor de cabeça?</h2>
           <p className="mx-auto mb-7 max-w-xl text-lg text-d7-soft">Chame a equipe agora. É rápido, é grátis para começar e a conversa é com gente de Paragominas.</p>
-          <button type="button" onClick={abrir} className="inline-flex items-center gap-2.5 rounded-[10px] bg-d7-orange px-7 py-4 text-lg font-bold text-white hover:bg-d7-orange-d">{o.cta} <ArrowRight className="h-5 w-5" /></button>
+          <button type="button" onClick={abrir} className="d7-anel d7-brilho inline-flex items-center gap-2.5 rounded-[10px] bg-d7-orange px-7 py-4 text-lg font-bold text-white hover:bg-d7-orange-d">{o.cta} <ArrowRight className="h-5 w-5" /></button>
           <nav aria-label="Outras ofertas" className="mt-10 flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm text-d7-muted">
             {OFERTAS.filter((x) => x.slug !== o.slug).map((x) => (
               <Link key={x.slug} to={`/oferta/${x.slug}`} className="hover:text-d7-fg hover:underline">{x.nome}</Link>

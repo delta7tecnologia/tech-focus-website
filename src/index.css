@@ -306,3 +306,57 @@ html.tema-restrito[data-site-theme='light'] {
   --sidebar-border: 216 14% 19%;
   --sidebar-ring: 21 90% 48%;
 }
+
+/* Efeitos das páginas de venda (src/pages/oferta/efeitos.tsx) */
+.d7-orb { position: absolute; border-radius: 9999px; filter: blur(70px); opacity: 0.38; will-change: transform; animation: d7-orb 18s ease-in-out infinite alternate; }
+.d7-orb.b { animation-duration: 24s; animation-delay: -6s; opacity: 0.26; }
+.d7-orb.c { animation-duration: 30s; animation-delay: -12s; opacity: 0.2; }
+@keyframes d7-orb {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(7%, 10%, 0) scale(1.12); }
+  100% { transform: translate3d(-6%, 4%, 0) scale(0.94); }
+}
+.d7-pontos {
+  background-image: radial-gradient(rgb(var(--d7-muted) / 0.35) 1px, transparent 1px);
+  background-size: 26px 26px;
+  mask-image: linear-gradient(to bottom, #000 30%, transparent 95%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 30%, transparent 95%);
+}
+/* Sublinhado ondulado nas palavras em destaque do título */
+.d7-onda em {
+  text-decoration: underline wavy rgb(var(--d7-orange));
+  text-decoration-thickness: 2px;
+  text-underline-offset: 7px;
+  text-decoration-skip-ink: none;
+}
+/* Anel pulsante nos botões principais */
+.d7-anel { position: relative; isolation: isolate; }
+.d7-anel::after {
+  content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit;
+  box-shadow: 0 0 0 0 rgb(var(--d7-orange) / 0.55);
+  animation: d7-anel 2.4s ease-out infinite;
+}
+@keyframes d7-anel { 0% { box-shadow: 0 0 0 0 rgb(var(--d7-orange) / 0.55); } 70%, 100% { box-shadow: 0 0 0 16px rgb(var(--d7-orange) / 0); } }
+.d7-brilho { position: relative; overflow: hidden; }
+.d7-brilho::before {
+  content: ''; position: absolute; inset: 0 auto 0 -60%; width: 40%;
+  background: linear-gradient(100deg, transparent, rgb(255 255 255 / 0.35), transparent);
+  transform: skewX(-20deg); animation: d7-brilho 3.6s ease-in-out infinite;
+}
+@keyframes d7-brilho { 0%, 55% { left: -60%; } 100% { left: 130%; } }
+/* Painel de diagnóstico: linhas aparecem em sequência e as barras enchem */
+.d7-linha { opacity: 0; transform: translateY(6px); }
+.d7-diag.visto .d7-linha { animation: d7-surge 0.5s ease-out forwards; animation-delay: calc(var(--i) * 0.7s); }
+@keyframes d7-surge { to { opacity: 1; transform: none; } }
+.d7-barra > i { display: block; height: 100%; width: 0; border-radius: inherit; background: rgb(var(--d7-orange)); }
+.d7-diag.visto .d7-barra > i { animation: d7-enche 1.2s ease-out forwards; animation-delay: calc(var(--i) * 0.7s + 0.2s); }
+@keyframes d7-enche { to { width: var(--w); } }
+.d7-cursor { display: inline-block; width: 8px; height: 1.05em; margin-left: 3px; vertical-align: -2px; background: rgb(var(--d7-orange-t)); animation: d7-pisca-cursor 1s steps(2) infinite; }
+@keyframes d7-pisca-cursor { 50% { opacity: 0; } }
+details.d7-faq[open] > p { animation: d7-surge 0.35s ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  .d7-orb, .d7-anel::after, .d7-brilho::before, .d7-cursor { animation: none; }
+  .d7-linha { opacity: 1; transform: none; }
+  .d7-diag.visto .d7-linha, .d7-diag.visto .d7-barra > i { animation: none; }
+  .d7-barra > i { width: var(--w); }
+}
