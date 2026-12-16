@@ -50,6 +50,7 @@ import SignItSupportProposal from "./pages/SignItSupportProposal";
 import ValidateItSupportProposal from "./pages/ValidateItSupportProposal";
 import RestrictedTheme from "./components/restrito/RestrictedTheme";
 import TemaPersonalizado from "./components/site/TemaPersonalizado";
+import Rastreamento from "./components/site/Rastreamento";
 import Oferta from "./pages/oferta/Oferta";
 import AdminTemas from "./pages/admin/AdminTemas";
 import { ConteudoProvider } from "./conteudo/ConteudoProvider";
@@ -68,6 +69,7 @@ const App = () => (
           <RouteScroll />
           <RestrictedTheme />
           <TemaPersonalizado />
+          <Rastreamento />
           <StructuredData />
           <Routes>
             <Route path="/" element={<Index />} />

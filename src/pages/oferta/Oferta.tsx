@@ -8,6 +8,7 @@ import { CONTATO, wa } from '@/components/site/constants';
 import { useBloco } from '@/conteudo/ConteudoProvider';
 import { rico } from '@/conteudo/Rico';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import { evento } from '@/lib/rastreamento';
 import { OFERTAS, ofertaPorSlug, type Oferta } from './ofertas';
 
 /** "31/12/2026 23:59" → Date (null se inválida). */
@@ -88,6 +89,7 @@ const FormContato = ({ oferta, aberto, onClose }: { oferta: Oferta; aberto: bool
       equip.trim() ? `Equipamentos: ${equip.trim()}` : '',
       `Página: ${oferta.nome}${o ? ` (origem: ${o})` : ''}`,
     ].filter((x, i) => x !== '' || i === 1);
+    evento('Lead', { content_name: oferta.nome });
     window.open(wa(linhas.join('\n')), '_blank', 'noopener,noreferrer');
     onClose();
   };
@@ -133,7 +135,7 @@ const Oferta = () => {
   const o = ofertaPorSlug(slug);
   const camp = useCampanha();
   const [form, setForm] = useState(false);
-  const abrir = () => setForm(true);
+  const abrir = () => { evento('Contact', { content_name: o.nome }); setForm(true); };
 
   useEffect(() => {
     const antes = document.title;
