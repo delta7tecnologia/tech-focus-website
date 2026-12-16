@@ -9,7 +9,7 @@ import { useBloco } from '@/conteudo/ConteudoProvider';
 import { rico } from '@/conteudo/Rico';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { evento } from '@/lib/rastreamento';
-import { BarraFixa, FundoAnimado, PainelDiagnostico } from './efeitos';
+import { AbasInclui, BarraFixa, BarraProgresso, CtaBtn, FaixaNumeros, FundoAnimado, HistoriaPassos, Inclina, PainelDiagnostico, Spot, TituloAnimado } from './efeitos';
 import { FaixaTecnologias } from '@/components/site/destaques';
 import { OFERTAS, ofertaPorSlug, type Oferta } from './ofertas';
 
@@ -153,6 +153,7 @@ const Oferta = () => {
   const base = ofertaPorSlug(slug);
   const o = useOfertaEditavel(base);
   const camp = useCampanha();
+  const numeros = useBloco('inicio.hero').numeros as { v: string; l: string }[];
   const [form, setForm] = useState(false);
   const abrir = () => { evento('Contact', { content_name: o.nome }); setForm(true); };
 
@@ -164,6 +165,7 @@ const Oferta = () => {
 
   return (
     <PublicPage>
+      <BarraProgresso />
       <div className="pt-[72px]"><FaixaCampanha /></div>
       <BarraFixa texto={`${o.nome}: ${camp.ativa && camp.texto ? camp.texto : 'sem custo e sem compromisso'}`} cta={o.cta} onClick={abrir} />
 
@@ -173,17 +175,15 @@ const Oferta = () => {
         <Container className="relative grid items-center gap-10 lg:grid-cols-[1.15fr_0.85fr]">
           <Reveal>
             <Eyebrow>{o.selo}</Eyebrow>
-            <h1 className="d7-onda mb-5 text-[34px] font-extrabold leading-[1.08] tracking-tight sm:text-[48px] [&_em]:not-italic [&_em]:text-d7-orange-t">{rico(o.titulo)}</h1>
+            <TituloAnimado texto={o.titulo} className="mb-5 text-[34px] font-extrabold leading-[1.08] tracking-tight sm:text-[48px]" />
             <p className="mb-7 max-w-[56ch] text-lg text-d7-soft">{o.sub}</p>
             <div className="flex flex-wrap gap-3">
-              <button type="button" onClick={abrir} className="d7-anel d7-brilho inline-flex items-center justify-center gap-2.5 rounded-[10px] bg-d7-orange px-6 py-3.5 text-base font-bold text-white transition-colors hover:bg-d7-orange-d focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-d7-orange-t focus-visible:ring-offset-2 focus-visible:ring-offset-d7-bg">
-                {o.cta} <ArrowRight className="h-5 w-5" />
-              </button>
+              <CtaBtn onClick={abrir}>{o.cta} <ArrowRight className="h-5 w-5" /></CtaBtn>
               {o.simulador && <Btn to={o.simulador.to} variant="line"><Calculator /> {o.simulador.texto}</Btn>}
             </div>
             <Confianca />
           </Reveal>
-          <Reveal delay={0.08} className="rounded-2xl border border-d7-orange/40 bg-d7-card p-6 shadow-[0_20px_50px_rgb(var(--d7-shadow)/0.25)] sm:p-7">
+          <Reveal delay={0.08}><Inclina className="rounded-2xl border border-d7-orange/40 bg-d7-card p-6 shadow-[0_20px_50px_rgb(var(--d7-shadow)/0.25)] sm:p-7">
             <h2 className="mb-1 text-xl font-bold">O que você recebe</h2>
             <p className="mb-4 text-sm text-d7-muted">{camp.ativa && camp.texto ? camp.texto : 'Sem compromisso para começar.'}</p>
             <ul className="mb-6 grid gap-3">
@@ -198,9 +198,13 @@ const Oferta = () => {
               <MessageCircle className="h-5 w-5" /> Chamar no WhatsApp
             </button>
             <p className="mt-3 text-center text-xs text-d7-muted">Resposta da equipe em horário comercial · {CONTATO.local}</p>
-          </Reveal>
+          </Inclina></Reveal>
         </Container>
       </section>
+
+      <Section>
+        <FaixaNumeros itens={numeros} />
+      </Section>
 
       <FaixaTecnologias />
 
@@ -208,22 +212,22 @@ const Oferta = () => {
       <Section alt>
         <SectionHead eyebrow="Reconhece alguma?" title={<>Ou a TI trabalha <em className="not-italic text-d7-orange-t">por você</em>, ou você trabalha por ela</>} />
         <div className="grid gap-5 md:grid-cols-2">
-          <Reveal className="rounded-2xl border border-d7-line bg-d7-card p-6 sm:p-7">
+          <Reveal><Spot className="h-full rounded-2xl border border-d7-line bg-d7-card p-6 sm:p-7">
             <h3 className="mb-4 text-lg font-bold">Hoje, talvez</h3>
             <ul className="grid gap-3">
               {o.dores.map((t) => (
                 <li key={t} className="flex items-start gap-2.5 text-[15px] text-d7-soft"><XCircle className="mt-0.5 h-[18px] w-[18px] shrink-0 text-red-500" />{t}</li>
               ))}
             </ul>
-          </Reveal>
-          <Reveal delay={0.06} className="rounded-2xl border-2 border-d7-orange bg-d7-card p-6 sm:p-7">
+          </Spot></Reveal>
+          <Reveal delay={0.06}><Spot className="h-full rounded-2xl border-2 border-d7-orange bg-d7-card p-6 sm:p-7">
             <h3 className="mb-4 text-lg font-bold">Com a Delta7</h3>
             <ul className="grid gap-3">
               {o.depois.map((t) => (
                 <li key={t} className="flex items-start gap-2.5 text-[15px]"><CheckCircle2 className="mt-0.5 h-[18px] w-[18px] shrink-0 text-d7-check" />{t}</li>
               ))}
             </ul>
-          </Reveal>
+          </Spot></Reveal>
         </div>
         <div className="mt-8 text-center">
           <button type="button" onClick={abrir} className="inline-flex items-center gap-2.5 rounded-[10px] bg-d7-orange px-6 py-3.5 font-bold text-white hover:bg-d7-orange-d">{o.cta} <ArrowRight className="h-5 w-5" /></button>
@@ -237,7 +241,7 @@ const Oferta = () => {
             <Eyebrow>Por dentro</Eyebrow>
             <h2 className="mb-4 text-[28px] font-extrabold leading-tight sm:text-4xl">O que a equipe olha na sua empresa</h2>
             <p className="mb-6 text-[17px] text-d7-soft">Em vez de achismo, uma checagem por área, com o resultado explicado em linguagem simples e a lista do que fazer primeiro.</p>
-            <button type="button" onClick={abrir} className="d7-anel inline-flex items-center gap-2.5 rounded-[10px] bg-d7-orange px-6 py-3.5 font-bold text-white hover:bg-d7-orange-d">{o.cta} <ArrowRight className="h-5 w-5" /></button>
+            <CtaBtn onClick={abrir}>{o.cta} <ArrowRight className="h-5 w-5" /></CtaBtn>
           </Reveal>
           <Reveal delay={0.08}><PainelDiagnostico /></Reveal>
         </div>
@@ -246,14 +250,7 @@ const Oferta = () => {
       {/* O que está incluído */}
       <Section alt>
         <SectionHead eyebrow="O que está incluso" title="Tudo explicado, sem letra miúda" />
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {o.inclui.map((i, k) => (
-            <Reveal key={i.t} delay={(k % 3) * 0.05} className="h-full rounded-xl border border-d7-line bg-d7-card p-5">
-              <h3 className="mb-1.5 flex items-center gap-2 font-bold"><CheckCircle2 className="h-5 w-5 text-d7-orange-t" />{i.t}</h3>
-              <p className="text-[15px] text-d7-soft">{i.d}</p>
-            </Reveal>
-          ))}
-        </div>
+        <AbasInclui itens={o.inclui} />
       </Section>
 
       {o.planos && <PlanosSuporte alt />}
@@ -261,15 +258,7 @@ const Oferta = () => {
       {/* Como funciona */}
       <Section alt={!o.planos}>
         <SectionHead eyebrow="Como funciona" title="Do primeiro contato à proposta em 3 passos" />
-        <ol className="grid gap-5 md:grid-cols-3">
-          {o.passos.map((p, i) => (
-            <Reveal key={p.t} delay={i * 0.06} className="relative rounded-2xl border border-d7-line bg-d7-card p-6">
-              <span className="mb-3 grid h-10 w-10 place-items-center rounded-full bg-d7-orange text-lg font-extrabold text-white">{i + 1}</span>
-              <h3 className="mb-1.5 text-lg font-bold">{p.t}</h3>
-              <p className="text-[15px] text-d7-soft">{p.d}</p>
-            </Reveal>
-          ))}
-        </ol>
+        <HistoriaPassos passos={o.passos} />
       </Section>
 
       <Testimonials />
@@ -305,7 +294,7 @@ const Oferta = () => {
         <Container>
           <h2 className="mx-auto mb-4 max-w-3xl text-[30px] font-extrabold leading-tight sm:text-[42px]">Pronto para ter a TI <em className="not-italic text-d7-orange-t">funcionando</em>, sem dor de cabeça?</h2>
           <p className="mx-auto mb-7 max-w-xl text-lg text-d7-soft">Chame a equipe agora. É rápido, é grátis para começar e a conversa é com gente de Paragominas.</p>
-          <button type="button" onClick={abrir} className="d7-anel d7-brilho inline-flex items-center gap-2.5 rounded-[10px] bg-d7-orange px-7 py-4 text-lg font-bold text-white hover:bg-d7-orange-d">{o.cta} <ArrowRight className="h-5 w-5" /></button>
+          <CtaBtn onClick={abrir} className="!px-7 !py-4 !text-lg">{o.cta} <ArrowRight className="h-5 w-5" /></CtaBtn>
           <nav aria-label="Outras ofertas" className="mt-10 flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm text-d7-muted">
             {OFERTAS.filter((x) => x.slug !== o.slug).map((x) => (
               <Link key={x.slug} to={`/oferta/${x.slug}`} className="hover:text-d7-fg hover:underline">{x.nome}</Link>
