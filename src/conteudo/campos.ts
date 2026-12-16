@@ -266,7 +266,7 @@ export const PAGINAS: PaginaConteudo[] = [
         titulo: 'Rastreamento de anúncios',
         dica: 'Cole aqui os códigos para medir os anúncios. Em branco = nada é carregado.',
         campos: {
-          pixel_meta: T('ID do Pixel da Meta (Facebook/Instagram)', '', 'Só os números, ex.: 1234567890123456. Fica em Gerenciador de Eventos > Fontes de dados > Web.'),
+          pixel_meta: T('ID do Pixel da Meta (Facebook/Instagram)', '1188844163607601', 'Só os números, ex.: 1234567890123456. Fica em Gerenciador de Eventos > Fontes de dados > Web.'),
           ga4: T('ID do Google Analytics 4', '', 'Começa com G-, ex.: G-ABC123XYZ.'),
         },
       },
