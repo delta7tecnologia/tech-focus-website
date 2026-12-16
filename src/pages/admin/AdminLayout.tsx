@@ -25,6 +25,7 @@ import {
   PencilLine,
   ShieldCheck,
   Palette,
+  Megaphone,
 } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
@@ -54,6 +55,7 @@ const sections: MenuSection[] = [
     label: 'Site',
     items: [
       { name: 'Conteúdo do site', icon: PencilLine, path: '/admin/conteudo' },
+      { name: 'Páginas de venda', icon: Megaphone, path: '/admin/conteudo?p=ofertas' },
       { name: 'Avaliações', icon: Star, path: '/admin/avaliacoes' },
       { name: 'FAQ', icon: HelpCircle, path: '/admin/faq' },
       { name: 'Clientes', icon: Building2, path: '/admin/clientes' },
@@ -202,7 +204,11 @@ const AdminLayout = () => {
               )}
               <div className="space-y-0.5">
                 {section.items.map((item) => {
-                  const active = location.pathname === item.path;
+                  const [caminho, consulta] = item.path.split('?');
+                  const emVendas = new URLSearchParams(location.search).get('p') === 'ofertas';
+                  const active = consulta
+                    ? location.pathname === caminho && emVendas
+                    : location.pathname === caminho && !(caminho === '/admin/conteudo' && emVendas);
                   return (
                     <Link
                       key={item.path}

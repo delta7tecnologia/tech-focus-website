@@ -2,6 +2,7 @@
 // O "padrao" de cada campo é o texto que o site mostra enquanto ninguém editar.
 // Formatação nos textos: *laranja*, **negrito**, [texto do link](https://...) e quebra de linha.
 import type { Campo, PaginaConteudo, Secao, SubCampo } from './tipos';
+import { OFERTAS } from '@/pages/oferta/ofertas';
 
 const T = (rotulo: string, padrao: string, dica?: string): Campo => ({ tipo: 'texto', rotulo, padrao, dica });
 const P = (rotulo: string, padrao: string, dica?: string): Campo => ({ tipo: 'paragrafo', rotulo, padrao, dica });
@@ -251,6 +252,19 @@ export const PAGINAS: PaginaConteudo[] = [
         },
       },
       {
+        id: 'geral.whatsapp',
+        titulo: 'Botão flutuante do WhatsApp',
+        campos: { msg: T(MSG, 'Olá! Vim pelo site da Delta7 e gostaria de mais informações.') },
+      },
+    ],
+  },
+
+  {
+    id: 'ofertas',
+    titulo: 'Páginas de venda e anúncios',
+    rota: '/oferta/diagnostico-gratis',
+    secoes: [
+      {
         id: 'geral.campanha',
         titulo: 'Campanha das páginas de venda',
         dica: 'Faixa de oferta no topo das páginas /oferta/... Só mostra contagem e vagas quando você preenche, para nunca prometer prazo falso.',
@@ -270,14 +284,34 @@ export const PAGINAS: PaginaConteudo[] = [
           ga4: T('ID do Google Analytics 4', '', 'Começa com G-, ex.: G-ABC123XYZ.'),
         },
       },
-      {
-        id: 'geral.whatsapp',
-        titulo: 'Botão flutuante do WhatsApp',
-        campos: { msg: T(MSG, 'Olá! Vim pelo site da Delta7 e gostaria de mais informações.') },
-      },
+      ...OFERTAS.map((o): Secao => ({
+        id: `oferta.${o.slug}`,
+        titulo: `Página de venda: ${o.nome} (/oferta/${o.slug})`,
+        dica: 'Textos da página de venda. Use *palavra* para destacar em laranja. Só afirme o que a Delta7 realmente entrega.',
+        campos: {
+          selo: T('Selo acima do título', o.selo),
+          titulo: T('Título', o.titulo),
+          sub: P('Subtítulo', o.sub),
+          cta: T('Texto do botão principal', o.cta),
+          msg: T('Mensagem que já vai escrita no WhatsApp', o.msg),
+          dores: L('Dores: "Hoje, talvez"', o.dores),
+          depois: L('Soluções: "Com a Delta7"', o.depois),
+          inclui: IT('O que está incluso', [
+            { k: 't', rotulo: 'Título', tipo: 'texto' },
+            { k: 'd', rotulo: 'Descrição', tipo: 'texto' },
+          ], o.inclui, { resumo: 't' }),
+          passos: IT('Como funciona (passos)', [
+            { k: 't', rotulo: 'Título', tipo: 'texto' },
+            { k: 'd', rotulo: 'Descrição', tipo: 'texto' },
+          ], o.passos, { resumo: 't' }),
+          faq: IT('Perguntas frequentes', [
+            { k: 'q', rotulo: 'Pergunta', tipo: 'texto' },
+            { k: 'a', rotulo: 'Resposta', tipo: 'paragrafo' },
+          ], o.faq, { resumo: 'q' }),
+        },
+      })),
     ],
   },
-
   {
     id: 'blocos',
     titulo: 'Blocos que aparecem em várias páginas',

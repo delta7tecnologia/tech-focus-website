@@ -130,9 +130,26 @@ const Confianca = () => (
   </ul>
 );
 
+/** Textos da página: o que foi editado em Admin > Conteúdo > Páginas de venda, ou o padrão de ofertas.ts. */
+function useOfertaEditavel(base: Oferta): Oferta {
+  const c = useBloco(`oferta.${base.slug}`);
+  return useMemo(() => {
+    const s = (v: unknown, d: string) => (typeof v === 'string' && v.trim() ? v : d);
+    const lista = (v: unknown, d: string[]) => (Array.isArray(v) ? v.filter((x) => typeof x === 'string' && x.trim()) as string[] : d);
+    const itens = <T extends Record<string, string>>(v: unknown, d: T[]): T[] => (Array.isArray(v) ? (v as T[]) : d);
+    return {
+      ...base,
+      selo: s(c.selo, base.selo), titulo: s(c.titulo, base.titulo), sub: s(c.sub, base.sub), cta: s(c.cta, base.cta), msg: s(c.msg, base.msg),
+      dores: lista(c.dores, base.dores), depois: lista(c.depois, base.depois),
+      inclui: itens(c.inclui, base.inclui), passos: itens(c.passos, base.passos), faq: itens(c.faq, base.faq),
+    };
+  }, [c, base]);
+}
+
 const Oferta = () => {
   const { slug } = useParams();
-  const o = ofertaPorSlug(slug);
+  const base = ofertaPorSlug(slug);
+  const o = useOfertaEditavel(base);
   const camp = useCampanha();
   const [form, setForm] = useState(false);
   const abrir = () => { evento('Contact', { content_name: o.nome }); setForm(true); };
