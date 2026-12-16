@@ -5,6 +5,7 @@ import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { CAMPOS, SECOES, chaveDe } from './campos';
 import type { Campo } from './tipos';
+import { CHAVE_TEMA, normalizarConfig, type ConfigTema } from '@/lib/temaPersonalizado';
 import { aplicarContato } from '@/components/site/constants';
 
 const db = supabase as any;
@@ -86,6 +87,12 @@ export function blocoDe(valores: Mapa, secao: string): Record<string, any> {
   const s = SECOES[secao];
   if (!s) throw new Error(`Seção de conteúdo desconhecida: ${secao}`);
   return Object.fromEntries(Object.keys(s.campos).map((k) => [k, valorDe(valores, chaveDe(secao, k))]));
+}
+
+/** Tema personalizado salvo pelo admin (null = visual padrão). */
+export function useTemaConfig(): ConfigTema | null {
+  const { valores } = useContext(Ctx);
+  return useMemo(() => normalizarConfig(valores[CHAVE_TEMA]), [valores]);
 }
 
 export const useConteudoPronto = () => useContext(Ctx).pronto;

@@ -26,6 +26,14 @@ const sistemaEscuro = () =>
 
 const efetivo = (p: Preferencia): TemaSite => (p === 'sistema' ? (sistemaEscuro() ? 'dark' : 'light') : p === 'claro' ? 'light' : 'dark');
 
+// Modo fixado pelo admin (painel de temas). null = cada visitante escolhe.
+let forcado: TemaSite | null = null;
+export function definirModoForcado(m: TemaSite | null) {
+  if (forcado === m) return;
+  forcado = m;
+  ouvintes.forEach((f) => f());
+}
+
 let atual: Preferencia = typeof window === 'undefined' ? 'sistema' : ler();
 
 const assinar = (fn: () => void) => {
@@ -55,8 +63,9 @@ export function useTemaSite() {
     sistemaEscuro,
     () => true,
   );
-  const tema: TemaSite = pref === 'sistema' ? (sistema ? 'dark' : 'light') : efetivo(pref);
-  return { tema, preferencia: pref, alternar: () => definirTema(tema === 'dark' ? 'claro' : 'escuro') };
+  const fixo = useSyncExternalStore(assinar, () => forcado, () => null);
+  const tema: TemaSite = fixo ?? (pref === 'sistema' ? (sistema ? 'dark' : 'light') : efetivo(pref));
+  return { tema, preferencia: pref, fixo: fixo !== null, alternar: () => definirTema(tema === 'dark' ? 'claro' : 'escuro') };
 }
 
 /** Liga o tema no <html> enquanto uma página pública está na tela. */
@@ -69,7 +78,8 @@ export function useAplicaTemaSite() {
 }
 
 export const BotaoTema = ({ className }: { className?: string }) => {
-  const { tema, alternar } = useTemaSite();
+  const { tema, alternar, fixo } = useTemaSite();
+  if (fixo) return null;
   const escuro = tema === 'dark';
   return (
     <button

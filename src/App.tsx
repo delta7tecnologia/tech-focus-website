@@ -49,6 +49,8 @@ import ValidateProposal from "./pages/ValidateProposal";
 import SignItSupportProposal from "./pages/SignItSupportProposal";
 import ValidateItSupportProposal from "./pages/ValidateItSupportProposal";
 import RestrictedTheme from "./components/restrito/RestrictedTheme";
+import TemaPersonalizado from "./components/site/TemaPersonalizado";
+import AdminTemas from "./pages/admin/AdminTemas";
 import { ConteudoProvider } from "./conteudo/ConteudoProvider";
 import RouteScroll from "./components/RouteScroll";
 
@@ -64,6 +66,7 @@ const App = () => (
         <BrowserRouter>
           <RouteScroll />
           <RestrictedTheme />
+          <TemaPersonalizado />
           <StructuredData />
           <Routes>
             <Route path="/" element={<Index />} />
@@ -104,6 +107,7 @@ const App = () => (
               <Route path="links" element={<AdminLinks />} />
               <Route path="tecnicos" element={<AdminTechnicians />} />
               <Route path="permissoes" element={<AdminPermissoes />} />
+              <Route path="temas" element={<AdminTemas />} />
               <Route path="faq" element={<AdminFaq />} />
               <Route path="patrimonios" element={<PatrimoniosModulo />} />
               <Route path="arquivos" element={<AdminFiles />} />
