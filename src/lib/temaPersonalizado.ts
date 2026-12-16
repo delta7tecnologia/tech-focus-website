@@ -220,3 +220,147 @@ export function avisosContraste(cfg: ConfigTema): AvisoContraste[] {
   if (botao < 2.5) out.push({ onde: 'Cor de destaque', texto: `Texto branco sobre botões dessa cor fica difícil de ler (contraste ${botao.toFixed(1)}:1). Escolha uma cor mais escura.` });
   return out;
 }
+
+// ───────── Datas comemorativas ─────────
+// Cada data tem um período e uma paleta. Dentro do período (e com a data ligada) o site troca de cores
+// sozinho e volta ao tema normal depois. O modo (claro/escuro/visitante) continua o do tema base.
+
+export const CHAVE_DATAS = 'tema.datas';
+
+export interface OcasiaoDef {
+  id: string;
+  nome: string;
+  emoji: string;
+  /** Período padrão no ano informado: [início, fim] como 'AAAA-MM-DD'. */
+  periodo: (ano: number) => [string, string];
+  cfg: Omit<ConfigTema, 'versao' | 'modo' | 'preset'>;
+  /** Texto do período para mostrar no painel. */
+  descricao: string;
+}
+
+const p2 = (n: number) => String(n).padStart(2, '0');
+const iso = (d: Date) => `${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}`;
+const somaDias = (d: Date, n: number) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+
+export function pascoa(ano: number): Date {
+  const a = ano % 19, b = Math.floor(ano / 100), c = ano % 100;
+  const d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25);
+  const g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30;
+  const i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7;
+  const m = Math.floor((a + 11 * h + 22 * l) / 451);
+  const mes = Math.floor((h + l - 7 * m + 114) / 31), dia = ((h + l - 7 * m + 114) % 31) + 1;
+  return new Date(ano, mes - 1, dia);
+}
+
+/** n-ésimo dia da semana (0 = domingo) do mês (1 a 12). */
+const enesimo = (ano: number, mes: number, diaSemana: number, n: number) => {
+  const primeiro = new Date(ano, mes - 1, 1);
+  const desloc = (diaSemana - primeiro.getDay() + 7) % 7;
+  return new Date(ano, mes - 1, 1 + desloc + 7 * (n - 1));
+};
+
+const fixo = (ini: string, fim: string) => (ano: number): [string, string] => {
+  const virada = fim < ini;
+  return [`${ano}-${ini}`, `${virada ? ano + 1 : ano}-${fim}`];
+};
+
+export const OCASIOES: OcasiaoDef[] = [
+  { id: 'carnaval', nome: 'Carnaval', emoji: '🎭', descricao: 'Sábado a quarta de cinzas', periodo: (a) => { const p = pascoa(a); return [iso(somaDias(p, -51)), iso(somaDias(p, -46))]; }, cfg: { acento: '#c026d3', escuro: { fundo: '#130d16', texto: '#f8f3fa' }, claro: { fundo: '#faf5fb', texto: '#2a1230' } } },
+  { id: 'pascoa', nome: 'Páscoa', emoji: '🐰', descricao: 'Semana da Páscoa', periodo: (a) => { const p = pascoa(a); return [iso(somaDias(p, -7)), iso(somaDias(p, 1))]; }, cfg: { acento: '#b45309', escuro: { fundo: '#150f0b', texto: '#faf4ee' }, claro: { fundo: '#faf6f1', texto: '#2b1a0e' } } },
+  { id: 'maes', nome: 'Dia das Mães', emoji: '💐', descricao: 'Dez dias até o 2º domingo de maio', periodo: (a) => { const d = enesimo(a, 5, 0, 2); return [iso(somaDias(d, -10)), iso(d)]; }, cfg: { acento: '#db2777', escuro: { fundo: '#150d11', texto: '#fbf3f6' }, claro: { fundo: '#fcf5f8', texto: '#2d0f1d' } } },
+  { id: 'pais', nome: 'Dia dos Pais', emoji: '👔', descricao: 'Dez dias até o 2º domingo de agosto', periodo: (a) => { const d = enesimo(a, 8, 0, 2); return [iso(somaDias(d, -10)), iso(d)]; }, cfg: { acento: '#1d4ed8', escuro: { fundo: '#0b0f18', texto: '#f1f5fb' }, claro: { fundo: '#f4f7fc', texto: '#0f1b33' } } },
+  { id: 'independencia', nome: 'Independência', emoji: '🇧🇷', descricao: '1º a 7 de setembro', periodo: fixo('09-01', '09-07'), cfg: { acento: '#16a34a', escuro: { fundo: '#0b130e', texto: '#f2f8f4' }, claro: { fundo: '#f3f9f5', texto: '#0f2a1a' } } },
+  { id: 'criancas', nome: 'Dia das Crianças', emoji: '🧸', descricao: '5 a 12 de outubro', periodo: fixo('10-05', '10-12'), cfg: { acento: '#0891b2', escuro: { fundo: '#0a1214', texto: '#f0f8fa' }, claro: { fundo: '#f2fafc', texto: '#0c2a33' } } },
+  { id: 'outubrorosa', nome: 'Outubro Rosa', emoji: '🎀', descricao: 'Outubro inteiro', periodo: fixo('10-01', '10-31'), cfg: { acento: '#db2777', escuro: { fundo: '#150d11', texto: '#fbf3f6' }, claro: { fundo: '#fcf5f8', texto: '#2d0f1d' } } },
+  { id: 'blackfriday', nome: 'Black Friday', emoji: '🏷️', descricao: 'Quinta antes da Black Friday até a Cyber Monday', periodo: (a) => { const bf = somaDias(enesimo(a, 11, 4, 4), 1); return [iso(somaDias(bf, -1)), iso(somaDias(bf, 3))]; }, cfg: { acento: '#ca8a04', escuro: { fundo: '#09090a', texto: '#f7f7f5' }, claro: { fundo: '#f5f5f2', texto: '#141412' } } },
+  { id: 'novembroazul', nome: 'Novembro Azul', emoji: '💙', descricao: 'Novembro inteiro', periodo: fixo('11-01', '11-30'), cfg: { acento: '#2563eb', escuro: { fundo: '#0b0f17', texto: '#f1f5fb' }, claro: { fundo: '#f5f8fc', texto: '#0f1b2d' } } },
+  { id: 'natal', nome: 'Natal', emoji: '🎄', descricao: '1º a 26 de dezembro', periodo: fixo('12-01', '12-26'), cfg: { acento: '#dc2626', escuro: { fundo: '#0f1410', texto: '#f6f3ee' }, claro: { fundo: '#f7f5f0', texto: '#1a2a1c' } } },
+  { id: 'anonovo', nome: 'Ano Novo', emoji: '🎆', descricao: '27 de dezembro a 2 de janeiro', periodo: fixo('12-27', '01-02'), cfg: { acento: '#ca8a04', escuro: { fundo: '#0e0d0a', texto: '#faf7ef' }, claro: { fundo: '#faf8f2', texto: '#241d08' } } },
+];
+
+export interface AjusteOcasiao {
+  ativo: boolean;
+  /** 'MM-DD'; vazio = período padrão. */
+  inicio?: string;
+  fim?: string;
+  acento?: string;
+  escuro?: CoresModo;
+  claro?: CoresModo;
+}
+
+export interface ConfigDatas {
+  versao: 1;
+  /** Liga/desliga a troca automática. */
+  automatico: boolean;
+  /** Fixa uma data agora, mesmo fora do período (id) — serve para testar ou estender. */
+  forcar: string | null;
+  itens: Record<string, AjusteOcasiao>;
+}
+
+// Nunca configurado = desligado, para o site não mudar de cara sozinho antes de o admin ligar.
+export const datasPadrao = (): ConfigDatas => ({ versao: 1, automatico: false, forcar: null, itens: {} });
+
+const MMDD = /^\d{2}-\d{2}$/;
+
+export function normalizarDatas(v: unknown): ConfigDatas | null {
+  if (!v || typeof v !== 'object') return null;
+  const o = v as Record<string, any>;
+  const itens: Record<string, AjusteOcasiao> = {};
+  for (const def of OCASIOES) {
+    const a = o.itens?.[def.id];
+    if (!a || typeof a !== 'object') continue;
+    const cores = (c: any): CoresModo | undefined => (c && hexValido(c.fundo) && hexValido(c.texto) ? { fundo: c.fundo.toLowerCase(), texto: c.texto.toLowerCase() } : undefined);
+    itens[def.id] = {
+      ativo: a.ativo === true,
+      inicio: typeof a.inicio === 'string' && MMDD.test(a.inicio) ? a.inicio : undefined,
+      fim: typeof a.fim === 'string' && MMDD.test(a.fim) ? a.fim : undefined,
+      acento: hexValido(a.acento) ? a.acento.toLowerCase() : undefined,
+      escuro: cores(a.escuro),
+      claro: cores(a.claro),
+    };
+  }
+  return {
+    versao: 1,
+    automatico: o.automatico !== false,
+    forcar: typeof o.forcar === 'string' && OCASIOES.some((d) => d.id === o.forcar) ? o.forcar : null,
+    itens,
+  };
+}
+
+/** Cada data vem ligada; o interruptor geral (automatico) é que decide se a troca acontece. */
+export const ajusteDe = (cfg: ConfigDatas, id: string): AjusteOcasiao => cfg.itens[id] ?? { ativo: true };
+
+/** Período efetivo (considera datas personalizadas) para o ano, como [início, fim] 'AAAA-MM-DD'. */
+export function periodoDe(def: OcasiaoDef, ajuste: AjusteOcasiao, ano: number): [string, string] {
+  if (ajuste.inicio && ajuste.fim) return fixo(ajuste.inicio, ajuste.fim)(ano);
+  return def.periodo(ano);
+}
+
+/** Paleta da data (com ajustes do admin) no formato de tema base. */
+export function cfgDaOcasiao(def: OcasiaoDef, ajuste: AjusteOcasiao, base: ConfigTema | null): ConfigTema {
+  return {
+    versao: 1,
+    modo: base?.modo ?? 'visitante',
+    preset: undefined,
+    acento: ajuste.acento ?? def.cfg.acento,
+    escuro: ajuste.escuro ?? def.cfg.escuro,
+    claro: ajuste.claro ?? def.cfg.claro,
+  };
+}
+
+/** Qual data comemorativa vale em `hoje` (a primeira da lista que bater), ou null. */
+export function ocasiaoAtiva(cfg: ConfigDatas | null, hoje: Date): OcasiaoDef | null {
+  const c = cfg ?? datasPadrao();
+  if (c.forcar) return OCASIOES.find((d) => d.id === c.forcar) ?? null;
+  if (!c.automatico) return null;
+  const dia = iso(hoje);
+  for (const def of OCASIOES) {
+    const aj = ajusteDe(c, def.id);
+    if (!aj.ativo) continue;
+    for (const ano of [hoje.getFullYear(), hoje.getFullYear() - 1]) {
+      const [ini, fim] = periodoDe(def, aj, ano);
+      if (dia >= ini && dia <= fim) return def;
+    }
+  }
+  return null;
+}

@@ -5,10 +5,11 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/hooks/use-toast';
 import { supabase } from '@/integrations/supabase/client';
-import { QK_CONTEUDO, useTemaConfig } from '@/conteudo/ConteudoProvider';
+import { Switch } from '@/components/ui/switch';
+import { QK_CONTEUDO, useTemaConfig, useTemaDatas } from '@/conteudo/ConteudoProvider';
 import {
-  CHAVE_TEMA, PRESETS, avisosContraste, configPadrao, hexValido, paleta,
-  type ConfigTema, type ModoTema,
+  CHAVE_DATAS, CHAVE_TEMA, OCASIOES, PRESETS, ajusteDe, avisosContraste, cfgDaOcasiao, configPadrao, datasPadrao, hexValido, ocasiaoAtiva, paleta, periodoDe,
+  type AjusteOcasiao, type ConfigDatas, type ConfigTema, type ModoTema, type OcasiaoDef,
 } from '@/lib/temaPersonalizado';
 
 const db = supabase as any;
@@ -75,6 +76,138 @@ const Previa = ({ cfg, modo }: { cfg: ConfigTema; modo: 'escuro' | 'claro' }) =>
     </div>
   </div>
 );
+
+const fmt = (iso: string) => iso.split('-').reverse().slice(0, 2).join('/');
+
+const DatasComemorativas = ({ base }: { base: ConfigTema | null }) => {
+  const salvoDatas = useTemaDatas();
+  const qc = useQueryClient();
+  const { toast } = useToast();
+  const [cfg, setCfg] = useState<ConfigDatas>(() => salvoDatas ?? datasPadrao());
+  const [sujo, setSujo] = useState(false);
+  const [aberta, setAberta] = useState<string | null>(null);
+  useEffect(() => { if (!sujo) setCfg(salvoDatas ?? datasPadrao()); }, [salvoDatas, sujo]);
+
+  const ano = new Date().getFullYear();
+  const hoje = new Date();
+  const ativaHoje = ocasiaoAtiva(cfg, hoje);
+
+  const ajusta = (id: string, f: (a: AjusteOcasiao) => AjusteOcasiao) => {
+    setCfg((c) => ({ ...c, itens: { ...c.itens, [id]: f(ajusteDe(c, id)) } }));
+    setSujo(true);
+  };
+
+  const salvar = useMutation({
+    mutationFn: async () => {
+      const { error } = await db.from('site_conteudo').upsert([{ chave: CHAVE_DATAS, valor: cfg }], { onConflict: 'chave' });
+      if (error) throw error;
+    },
+    onSuccess: () => { setSujo(false); qc.invalidateQueries({ queryKey: QK_CONTEUDO }); toast({ title: 'Datas comemorativas salvas' }); },
+    onError: (e: any) => toast({ title: 'Não foi possível salvar', description: e?.message, variant: 'destructive' }),
+  });
+  const restaurar = useMutation({
+    mutationFn: async () => {
+      const { error } = await db.from('site_conteudo').delete().eq('chave', CHAVE_DATAS);
+      if (error) throw error;
+    },
+    onSuccess: () => { setSujo(false); setCfg(datasPadrao()); qc.invalidateQueries({ queryKey: QK_CONTEUDO }); toast({ title: 'Datas restauradas ao padrão' }); },
+    onError: (e: any) => toast({ title: 'Não foi possível restaurar', description: e?.message, variant: 'destructive' }),
+  });
+
+  const linha = (def: OcasiaoDef) => {
+    const aj = ajusteDe(cfg, def.id);
+    const [ini, fim] = periodoDe(def, aj, ano);
+    const pal = cfgDaOcasiao(def, aj, base);
+    const aviso = avisosContraste(pal);
+    const ativa = ativaHoje?.id === def.id;
+    const aberto = aberta === def.id;
+    return (
+      <div key={def.id} className={`rounded-lg border ${ativa ? 'border-primary' : 'border-border'}`}>
+        <div className="flex flex-wrap items-center gap-3 p-3">
+          <Switch checked={aj.ativo} onCheckedChange={(v) => ajusta(def.id, (a) => ({ ...a, ativo: v }))} aria-label={`Ligar ${def.nome}`} />
+          <span className="text-lg">{def.emoji}</span>
+          <div className="min-w-[140px] flex-1 text-sm">
+            <b>{def.nome}</b>
+            <span className="block text-xs text-muted-foreground">{fmt(ini)} a {fmt(fim)} · {def.descricao}</span>
+          </div>
+          <div className="flex h-6 w-24 overflow-hidden rounded">
+            <span className="flex-1" style={{ background: pal.escuro.fundo }} />
+            <span className="flex-1" style={{ background: pal.claro.fundo }} />
+            <span className="flex-1" style={{ background: pal.acento }} />
+          </div>
+          {ativa && <span className="rounded bg-primary/15 px-2 py-0.5 text-xs font-medium text-primary">No ar agora</span>}
+          <Button size="sm" variant="outline" onClick={() => setAberta(aberto ? null : def.id)}>{aberto ? 'Fechar' : 'Ajustar'}</Button>
+        </div>
+        {aberto && (
+          <div className="grid gap-4 border-t border-border p-4 lg:grid-cols-[minmax(0,340px)_1fr]">
+            <div className="space-y-3">
+              <div className="grid grid-cols-2 gap-3 text-xs">
+                <label className="space-y-1">Início (todo ano)
+                  <input type="date" value={`${ano}-${(aj.inicio ?? ini.slice(5))}`} onChange={(e) => e.target.value && ajusta(def.id, (a) => ({ ...a, inicio: e.target.value.slice(5), fim: a.fim ?? fim.slice(5) }))} className="w-full rounded border border-border bg-background px-2 py-1" />
+                </label>
+                <label className="space-y-1">Fim
+                  <input type="date" value={`${ano}-${(aj.fim ?? fim.slice(5))}`} onChange={(e) => e.target.value && ajusta(def.id, (a) => ({ ...a, fim: e.target.value.slice(5), inicio: a.inicio ?? ini.slice(5) }))} className="w-full rounded border border-border bg-background px-2 py-1" />
+                </label>
+              </div>
+              <Cor rotulo="Destaque" valor={pal.acento} onChange={(v) => ajusta(def.id, (a) => ({ ...a, acento: v }))} />
+              <Cor rotulo="Fundo escuro" valor={pal.escuro.fundo} onChange={(v) => ajusta(def.id, (a) => ({ ...a, escuro: { ...pal.escuro, fundo: v } }))} />
+              <Cor rotulo="Texto escuro" valor={pal.escuro.texto} onChange={(v) => ajusta(def.id, (a) => ({ ...a, escuro: { ...pal.escuro, texto: v } }))} />
+              <Cor rotulo="Fundo claro" valor={pal.claro.fundo} onChange={(v) => ajusta(def.id, (a) => ({ ...a, claro: { ...pal.claro, fundo: v } }))} />
+              <Cor rotulo="Texto claro" valor={pal.claro.texto} onChange={(v) => ajusta(def.id, (a) => ({ ...a, claro: { ...pal.claro, texto: v } }))} />
+              {aviso.map((a) => <p key={a.onde + a.texto} className="flex gap-2 text-xs"><TriangleAlert className="h-4 w-4 shrink-0 text-amber-500" />{a.onde}: {a.texto}</p>)}
+              <div className="flex gap-2">
+                <Button size="sm" variant="outline" onClick={() => { setCfg((c) => { const { [def.id]: _, ...resto } = c.itens; return { ...c, itens: resto }; }); setSujo(true); }}>Voltar ao padrão</Button>
+              </div>
+            </div>
+            <div className="grid gap-3 md:grid-cols-2">
+              <Previa cfg={pal} modo="escuro" />
+              <Previa cfg={pal} modo="claro" />
+            </div>
+          </div>
+        )}
+      </div>
+    );
+  };
+
+  return (
+    <Card><CardContent className="space-y-4 p-5">
+      <div>
+        <h2 className="font-semibold">Datas comemorativas</h2>
+        <p className="text-sm text-muted-foreground">
+          Nas datas ligadas, o site troca de cores sozinho e volta ao tema normal quando o período acaba. Se duas datas se cruzam, vale a que aparece primeiro na lista.
+        </p>
+      </div>
+      <div className="flex flex-wrap items-center gap-x-6 gap-y-3 rounded-lg bg-muted/40 p-3 text-sm">
+        <label className="flex items-center gap-2">
+          <Switch checked={cfg.automatico} onCheckedChange={(v) => { setCfg((c) => ({ ...c, automatico: v })); setSujo(true); }} />
+          Trocar automaticamente
+        </label>
+        <label className="flex items-center gap-2">
+          Aplicar agora (teste ou prorrogação):
+          <select
+            value={cfg.forcar ?? ''}
+            onChange={(e) => { setCfg((c) => ({ ...c, forcar: e.target.value || null })); setSujo(true); }}
+            className="rounded border border-border bg-background px-2 py-1"
+          >
+            <option value="">Nenhuma (seguir o calendário)</option>
+            {OCASIOES.map((o) => <option key={o.id} value={o.id}>{o.emoji} {o.nome}</option>)}
+          </select>
+        </label>
+        <span className="text-xs text-muted-foreground">
+          Hoje: {ativaHoje ? `${ativaHoje.emoji} ${ativaHoje.nome}` : 'tema normal'}
+        </span>
+      </div>
+      <div className="space-y-2">{OCASIOES.map(linha)}</div>
+      <div className="flex flex-wrap items-center gap-3">
+        <Button onClick={() => salvar.mutate()} disabled={salvar.isPending || !sujo}>{salvar.isPending ? 'Salvando…' : 'Salvar datas'}</Button>
+        <Button variant="outline" onClick={() => restaurar.mutate()} disabled={restaurar.isPending || (!salvoDatas && !sujo)}>
+          <RotateCcw className="mr-2 h-4 w-4" /> Voltar ao padrão
+        </Button>
+        {sujo && <span className="text-xs text-muted-foreground">Alterações ainda não salvas</span>}
+      </div>
+    </CardContent></Card>
+  );
+};
 
 const AdminTemas = () => {
   const salvo = useTemaConfig();
@@ -208,6 +341,8 @@ const AdminTemas = () => {
           </p>
         </div>
       </div>
+
+      <DatasComemorativas base={salvo} />
     </div>
   );
 };

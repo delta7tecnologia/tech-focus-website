@@ -5,7 +5,7 @@ import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { CAMPOS, SECOES, chaveDe } from './campos';
 import type { Campo } from './tipos';
-import { CHAVE_TEMA, normalizarConfig, type ConfigTema } from '@/lib/temaPersonalizado';
+import { CHAVE_DATAS, CHAVE_TEMA, normalizarConfig, normalizarDatas, type ConfigDatas, type ConfigTema } from '@/lib/temaPersonalizado';
 import { aplicarContato } from '@/components/site/constants';
 
 const db = supabase as any;
@@ -93,6 +93,12 @@ export function blocoDe(valores: Mapa, secao: string): Record<string, any> {
 export function useTemaConfig(): ConfigTema | null {
   const { valores } = useContext(Ctx);
   return useMemo(() => normalizarConfig(valores[CHAVE_TEMA]), [valores]);
+}
+
+/** Datas comemorativas configuradas pelo admin (null = nunca configurado: valem os padrões). */
+export function useTemaDatas(): ConfigDatas | null {
+  const { valores } = useContext(Ctx);
+  return useMemo(() => normalizarDatas(valores[CHAVE_DATAS]), [valores]);
 }
 
 export const useConteudoPronto = () => useContext(Ctx).pronto;
