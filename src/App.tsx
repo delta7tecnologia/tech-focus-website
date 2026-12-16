@@ -50,6 +50,7 @@ import SignItSupportProposal from "./pages/SignItSupportProposal";
 import ValidateItSupportProposal from "./pages/ValidateItSupportProposal";
 import RestrictedTheme from "./components/restrito/RestrictedTheme";
 import TemaPersonalizado from "./components/site/TemaPersonalizado";
+import AvisoCookies from "./components/site/AvisoCookies";
 import Rastreamento from "./components/site/Rastreamento";
 import Oferta from "./pages/oferta/Oferta";
 import AdminTemas from "./pages/admin/AdminTemas";
@@ -70,6 +71,7 @@ const App = () => (
           <RestrictedTheme />
           <TemaPersonalizado />
           <Rastreamento />
+          <AvisoCookies />
           <StructuredData />
           <Routes>
             <Route path="/" element={<Index />} />

@@ -1,3 +1,4 @@
+import { definirConsentimento } from '@/lib/consentimento';
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Facebook, Instagram, Linkedin, MessageCircle, ArrowUp, Settings, ArrowUpRight } from 'lucide-react';
@@ -93,6 +94,7 @@ const Footer = () => {
           <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
             <Link to="/politica-privacidade" className="hover:text-d7-fg">Política de Privacidade</Link>
             <Link to="/termos-uso" className="hover:text-d7-fg">Termos de Uso</Link>
+            <button type="button" onClick={() => definirConsentimento(null)} className="hover:text-d7-fg">Cookies</button>
             <Link to="/admin/login" className="inline-flex items-center gap-1 opacity-60 hover:text-d7-fg hover:opacity-100">
               <Settings className="h-3.5 w-3.5" /> Admin
             </Link>
