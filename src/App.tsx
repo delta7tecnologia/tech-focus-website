@@ -50,6 +50,7 @@ import SignItSupportProposal from "./pages/SignItSupportProposal";
 import ValidateItSupportProposal from "./pages/ValidateItSupportProposal";
 import RestrictedTheme from "./components/restrito/RestrictedTheme";
 import TemaPersonalizado from "./components/site/TemaPersonalizado";
+import Oferta from "./pages/oferta/Oferta";
 import AdminTemas from "./pages/admin/AdminTemas";
 import { ConteudoProvider } from "./conteudo/ConteudoProvider";
 import RouteScroll from "./components/RouteScroll";
@@ -91,6 +92,8 @@ const App = () => (
             <Route path="/validar-laudo/:hash" element={<ValidateReport />} />
             <Route path="/validar-proposta/:hash" element={<ValidateProposal />} />
             <Route path="/propostas/vm" element={<PropostaVm />} />
+            <Route path="/oferta" element={<Navigate to="/oferta/diagnostico-gratis" replace />} />
+            <Route path="/oferta/:slug" element={<Oferta />} />
             <Route path="/orcamento" element={<Navigate to="/orcamento/backup" replace />} />
             <Route path="/orcamento/:tipo" element={<Orcamento />} />
             <Route path="/propostas/locacao/catalogo" element={<Navigate to="/admin/catalogo-servidores" replace />} />

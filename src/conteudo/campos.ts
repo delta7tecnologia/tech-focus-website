@@ -251,6 +251,17 @@ export const PAGINAS: PaginaConteudo[] = [
         },
       },
       {
+        id: 'geral.campanha',
+        titulo: 'Campanha das páginas de venda',
+        dica: 'Faixa de oferta no topo das páginas /oferta/... Só mostra contagem e vagas quando você preenche, para nunca prometer prazo falso.',
+        campos: {
+          ativo: { tipo: 'sim', rotulo: 'Mostrar a faixa de campanha', padrao: false },
+          texto: T('Texto da oferta', 'Condição especial para novos clientes'),
+          prazo: T('Termina em (dia/mês/ano hora:minuto)', '', 'Ex.: 31/12/2026 23:59. Com data, aparece a contagem regressiva; vencida, a faixa some sozinha.'),
+          vagas: T('Vagas restantes (só o número)', '', 'Deixe em branco para não mostrar. Use só se o limite for real.'),
+        },
+      },
+      {
         id: 'geral.whatsapp',
         titulo: 'Botão flutuante do WhatsApp',
         campos: { msg: T(MSG, 'Olá! Vim pelo site da Delta7 e gostaria de mais informações.') },
