@@ -1,5 +1,5 @@
 // Páginas de venda (/oferta/:slug). Só afirmações que a Delta7 já faz no site; preço só onde já existe tabela
-// publicada (planos de suporte). Prazo e vagas reais são ligados em Admin > Conteúdo > Campanha das páginas de venda.
+// publicada (planos de suporte e gerador do backup). Prazo e vagas reais são ligados em Admin > Conteúdo > Campanha das páginas de venda.
 export interface Oferta {
   slug: string;
   nome: string;
@@ -19,6 +19,20 @@ export interface Oferta {
   planos?: boolean;
   /** Faixa de preço "a partir de" (texto livre, só quando existe valor publicado) */
   aPartirDe?: string;
+  /** Mostra a seção "O que a equipe olha na sua empresa" (painel do diagnóstico). */
+  porDentro?: boolean;
+  /** Mostra a faixa e o texto da campanha do painel (padrão: sim). */
+  campanha?: boolean;
+  /** Frase curta da barra fixa e do cartão do topo, no lugar de "sem custo e sem compromisso". */
+  nota?: string;
+  /** Título da seção "Como funciona". */
+  passosTitulo?: string;
+  /** Caixa de segurança antes das perguntas. */
+  semRisco?: { t: string; d: string };
+  /** Chamada final: título (*destaque* em laranja) e texto. */
+  fechamento?: { t: string; d: string };
+  /** Conversa de exemplo no "Como funciona" (ilustrativa). */
+  conversa?: { eu: boolean; t: string }[];
 }
 
 const PASSOS_PADRAO = [
@@ -66,45 +80,63 @@ export const OFERTAS: Oferta[] = [
       { q: 'Preciso ter TI estruturada?', a: 'Não. Atendemos desde quem tem 2 computadores até empresas com servidores e filiais.' },
     ],
     simulador: { texto: 'Simular suporte mensal', to: '/orcamento/suporte' },
+    porDentro: true,
   },
   {
     slug: 'backup',
     nome: 'Backup em nuvem',
-    selo: 'Backup em Nuvem Delta7',
-    titulo: 'Se o servidor queimar ou pegar *ransomware*, a sua empresa volta a funcionar.',
-    sub: 'Backup automático, criptografado e monitorado 24/7 pela equipe Delta7, com servidores no Brasil. Simule o seu plano em 2 minutos.',
-    cta: 'Quero proteger meus dados',
-    msg: 'Olá! Quero saber mais sobre o Backup em Nuvem da Delta7.',
+    selo: 'Backup em nuvem para empresas de Paragominas',
+    titulo: 'Quanto custa ter uma cópia dos arquivos da sua empresa *fora dela*?',
+    sub: 'A partir de R$ 149 por mês: 500 GB no servidor em nuvem da Delta7 pra guardar a cópia de 1 servidor da sua empresa. A implantação é paga uma vez só, a partir de R$ 150. Se o computador ou o servidor queimar ou for roubado, os dados da sua empresa têm uma cópia guardada em outro lugar.',
+    cta: 'Quero o valor pra minha empresa',
+    msg: 'Olá! Vi o backup em nuvem a partir de R$ 149 e quero saber o valor pra minha empresa.',
     dores: [
-      'Backup em HD externo que ninguém lembra de fazer',
-      'Servidor ou computador com todos os arquivos da empresa, sem cópia',
-      'Ransomware criptografando tudo de uma vez',
-      'Nunca testaram se dá para restaurar',
-      'Perder dias de trabalho por uma falha de disco',
+      'O backup fica num HD do lado do servidor',
+      'A cópia depende de alguém lembrar de fazer',
+      'Os arquivos da empresa estão num computador só',
+      'Ninguém conferiu se a cópia volta quando precisa',
+      'Num roubo ou incêndio, o original e a cópia podem ir juntos',
     ],
     depois: [
-      'Cópia diária automática, sem depender de ninguém lembrar',
-      'Dados criptografados e guardados fora da empresa',
-      'Monitoramento 24/7 e alerta quando algo falha',
-      'Servidores no Brasil, em linha com a LGPD',
-      'Equipe local para ajudar na restauração',
+      'Cópia automática todo dia, sem ninguém precisar lembrar',
+      'Arquivos criptografados e guardados fora da empresa, em servidores no Brasil',
+      'A equipe de Paragominas acompanha os backups e vai atrás quando algum falha',
+      'Teste de restauração periódico, pra saber que a cópia volta',
+      'Restauração feita com você, sem cobrança',
     ],
     inclui: [
-      { t: 'Backup diário automático', d: 'Roda sozinho, todos os dias.' },
-      { t: 'Criptografia', d: 'Seus dados protegidos no envio e no armazenamento.' },
-      { t: 'Monitoramento 24/7', d: 'A equipe acompanha e avisa quando há falha.' },
-      { t: 'Portal de acompanhamento', d: 'Veja o status dos seus backups quando quiser.' },
-      { t: 'Servidores no Brasil', d: 'Apoio à conformidade com a LGPD.' },
-      { t: 'Suporte para restaurar', d: 'Ajuda de quem conhece o seu ambiente.' },
+      { t: 'Cópia todo dia', d: 'Roda sozinha, sem depender de alguém lembrar.' },
+      { t: 'Guardado fora da empresa', d: 'Criptografado antes do envio, em servidores no Brasil.' },
+      { t: 'Acompanhamento da equipe', d: 'A Delta7 confere os backups e vai atrás quando algum falha.' },
+      { t: 'Restauração sem cobrança', d: 'Precisou recuperar, a equipe restaura com você e não cobra por isso.' },
+      { t: 'Sem multa pra sair', d: 'Você fica porque o serviço é bom, não por causa de contrato.' },
+      { t: 'Portal do cliente', d: 'Acompanhe como estão os seus backups quando quiser.' },
     ],
-    passos: PASSOS_PADRAO,
+    passos: [
+      { t: 'Você chama no WhatsApp', d: 'Conta quantos servidores e computadores quer proteger. Quem responde é gente da equipe.' },
+      { t: 'Você recebe a proposta', d: 'Com o espaço, os equipamentos e o valor por mês. O valor final é confirmado pela equipe.' },
+      { t: 'A Delta7 configura', d: 'Faz a implantação e deixa a cópia rodando todo dia. Daí em diante, a equipe acompanha.' },
+    ],
+    passosTitulo: 'Do primeiro contato ao backup rodando',
+    conversa: [
+      { eu: true, t: 'Oi! Vi o backup em nuvem a partir de R$ 149 e quero saber o valor.' },
+      { eu: false, t: 'Olá! Aqui é a Delta7. É pra servidor, pra computadores ou os dois?' },
+      { eu: true, t: 'Um servidor e 6 computadores.' },
+      { eu: false, t: 'Certo! Vou montar a sua proposta.' },
+    ],
     faq: [
-      { q: 'Como sei o valor do meu plano?', a: 'Use o simulador: ele calcula pelo volume de dados e você envia o pedido. O valor final é confirmado após o diagnóstico do ambiente.' },
-      { q: 'Meus dados ficam seguros?', a: 'Ficam criptografados e em servidores no Brasil, com monitoramento da equipe Delta7.' },
-      { q: 'Funciona com servidor e com computadores?', a: 'Sim. Avaliamos o seu ambiente e indicamos a melhor configuração.' },
-      { q: 'Quem restaura se eu perder um arquivo?', a: 'A equipe Delta7 ajuda na restauração.' },
+      { q: 'Quanto custa?', a: 'A partir de R$ 149 por mês, com 500 GB na nuvem da Delta7 pra cópia de 1 servidor da sua empresa. Cada servidor a mais custa R$ 30 por mês, e cada computador ou notebook, R$ 15. A implantação é paga uma vez, a partir de R$ 150, conforme o que precisar configurar. O valor final é confirmado na proposta.' },
+      { q: 'Já tenho backup no contrato de TI. Por que outro?', a: 'O do contrato fica aí na empresa, numa mídia externa. O da nuvem fica fora. Num roubo ou incêndio, o que está no mesmo lugar do servidor pode ir junto.' },
+      { q: 'Pago pra restaurar?', a: 'Não. A restauração não é cobrada.' },
+      { q: 'Meus arquivos ficam seguros?', a: 'Eles são criptografados antes do envio e ficam em servidores no Brasil.' },
+      { q: 'Tem fidelidade?', a: 'Não tem multa pra sair. A Delta7 quer que você fique pela qualidade do serviço.' },
+      { q: 'Tem desconto no plano anual?', a: 'Tem. No plano anual, o valor fica 10% menor.' },
     ],
-    simulador: { texto: 'Simular meu plano de backup', to: '/orcamento/backup' },
+    simulador: { texto: 'Simular o valor do meu backup', to: '/orcamento/backup' },
+    campanha: false,
+    nota: 'a partir de R$ 149 por mês',
+    semRisco: { t: 'Sem multa pra sair', d: 'Você recebe a proposta por escrito antes de fechar. Se um dia não fizer mais sentido, pode sair sem pagar multa.' },
+    fechamento: { t: 'Quer saber quanto fica pra *sua empresa*?', d: 'Chame a equipe no WhatsApp ou simule o valor no site. A conversa é com gente de Paragominas.' },
   },
   {
     slug: 'suporte',

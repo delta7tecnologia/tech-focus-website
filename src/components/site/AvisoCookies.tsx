@@ -11,13 +11,15 @@ const AvisoCookies = () => {
   const medindo = idPixelValido(String(r.pixel_meta || '')) || idGaValido(String(r.ga4 || ''));
   const restrito = /^\/(admin|area-tecnica|propostas|assinar|validar)/.test(pathname);
   if (!medindo || restrito || escolha) return null;
+  // Nas páginas de venda (quem chega de anúncio), o aviso fica compacto e acima da barra fixa, sem cobrir o botão principal.
+  const oferta = pathname.startsWith('/oferta');
   return (
-    <div role="dialog" aria-label="Aviso de cookies" className="fixed inset-x-3 bottom-3 z-[70] mx-auto max-w-3xl rounded-2xl border border-d7-line2 bg-d7-card p-4 text-d7-fg shadow-[0_12px_40px_rgb(var(--d7-shadow)/0.4)] sm:flex sm:items-center sm:gap-5 sm:p-5">
-      <p className="mb-3 flex-1 text-sm text-d7-soft sm:mb-0">
-        Usamos cookies para medir o desempenho do site e dos nossos anúncios. Você escolhe se permite. Saiba mais na{' '}
+    <div role="dialog" aria-label="Aviso de cookies" className={`fixed inset-x-3 z-[70] mx-auto max-w-3xl rounded-2xl border border-d7-line2 bg-d7-card text-d7-fg shadow-[0_12px_40px_rgb(var(--d7-shadow)/0.4)] sm:flex sm:items-center sm:gap-5 sm:p-5 ${oferta ? 'bottom-[84px] flex items-center gap-3 p-3 lg:bottom-3' : 'bottom-3 p-4'}`}>
+      <p className={`flex-1 text-d7-soft sm:mb-0 ${oferta ? 'mb-0 text-xs sm:text-sm' : 'mb-3 text-sm'}`}>
+        {oferta ? 'Usamos cookies para medir os anúncios.' : 'Usamos cookies para medir o desempenho do site e dos nossos anúncios. Você escolhe se permite.'} Saiba mais na{' '}
         <Link to="/politica-privacidade" className="font-semibold text-d7-orange-t underline">Política de Privacidade</Link>.
       </p>
-      <div className="flex gap-2.5">
+      <div className={`flex gap-2.5 ${oferta ? 'shrink-0 flex-col sm:flex-row' : ''}`}>
         <button type="button" onClick={() => definirConsentimento('recusado')} className="flex-1 rounded-[10px] border border-d7-line2 px-4 py-2.5 text-sm font-semibold hover:bg-d7-card2 sm:flex-none">
           Recusar
         </button>

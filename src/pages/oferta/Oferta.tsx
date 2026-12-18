@@ -9,9 +9,8 @@ import { useBloco } from '@/conteudo/ConteudoProvider';
 import { rico } from '@/conteudo/Rico';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { evento } from '@/lib/rastreamento';
-import { AbasInclui, BarraFixa, BarraProgresso, CtaBtn, FaixaNumeros, FundoAnimado, HistoriaPassos, Inclina, PainelDiagnostico, Spot, TituloAnimado } from './efeitos';
-import { FaixaTecnologias } from '@/components/site/destaques';
-import { OFERTAS, ofertaPorSlug, type Oferta } from './ofertas';
+import { AbasInclui, BarraFixa, BarraProgresso, CtaBtn, FaixaNumeros, FundoAnimado, HistoriaPassos, Inclina, PainelDiagnostico, Spot } from './efeitos';
+import { ofertaPorSlug, type Oferta } from './ofertas';
 
 /** "31/12/2026 23:59" → Date (null se inválida). */
 export function lerPrazo(t: string): Date | null {
@@ -38,6 +37,13 @@ function origem(): string {
 }
 
 const p2 = (n: number) => String(n).padStart(2, '0');
+
+/** "Texto com *destaque*" → o destaque em laranja, sublinhado. Sem animação: o título aparece inteiro na hora. */
+export const comDestaque = (texto: string) =>
+  texto.split(/(\*[^*]+\*)/).filter(Boolean).map((p, k) =>
+    p.startsWith('*') && p.endsWith('*')
+      ? <em key={k} className="not-italic text-d7-orange-t underline decoration-d7-orange decoration-wavy decoration-2 underline-offset-[7px]">{p.slice(1, -1)}</em>
+      : <React.Fragment key={k}>{p}</React.Fragment>);
 
 const useCampanha = () => {
   const c = useBloco('geral.campanha');
@@ -152,7 +158,10 @@ const Oferta = () => {
   const { slug } = useParams();
   const base = ofertaPorSlug(slug);
   const o = useOfertaEditavel(base);
-  const camp = useCampanha();
+  const campPainel = useCampanha();
+  // Oferta com campanha: false (ex.: backup) não mostra a faixa nem o texto da campanha do painel.
+  const camp = o.campanha === false ? { ...campPainel, ativa: false } : campPainel;
+  const nota = camp.ativa && camp.texto ? camp.texto : (o.nota ?? 'sem custo e sem compromisso');
   const numeros = useBloco('inicio.hero').numeros as { v: string; l: string }[];
   const [form, setForm] = useState(false);
   const abrir = () => { evento('Contact', { content_name: o.nome }); setForm(true); };
@@ -166,26 +175,26 @@ const Oferta = () => {
   return (
     <PublicPage>
       <BarraProgresso />
-      <div className="pt-[72px]"><FaixaCampanha /></div>
-      <BarraFixa texto={`${o.nome}: ${camp.ativa && camp.texto ? camp.texto : 'sem custo e sem compromisso'}`} cta={o.cta} onClick={abrir} />
+      <div className="pt-[72px]">{o.campanha !== false && <FaixaCampanha />}</div>
+      <BarraFixa texto={`${o.nome}: ${nota}`} cta={o.cta} onClick={abrir} />
 
       {/* Topo: promessa + cartão de ação */}
       <section className="relative border-b border-d7-line bg-d7-bg py-12 sm:py-[72px]">
         <FundoAnimado />
         <Container className="relative grid items-center gap-10 lg:grid-cols-[1.15fr_0.85fr]">
-          <Reveal>
+          <div>
             <Eyebrow>{o.selo}</Eyebrow>
-            <TituloAnimado texto={o.titulo} className="mb-5 text-[34px] font-extrabold leading-[1.08] tracking-tight sm:text-[48px]" />
+            <h1 className="mb-5 text-[34px] font-extrabold leading-[1.08] tracking-tight sm:text-[48px]">{comDestaque(o.titulo)}</h1>
             <p className="mb-7 max-w-[56ch] text-lg text-d7-soft">{o.sub}</p>
             <div className="flex flex-wrap gap-3">
               <CtaBtn onClick={abrir}>{o.cta} <ArrowRight className="h-5 w-5" /></CtaBtn>
               {o.simulador && <Btn to={o.simulador.to} variant="line"><Calculator /> {o.simulador.texto}</Btn>}
             </div>
             <Confianca />
-          </Reveal>
+          </div>
           <Reveal delay={0.08}><Inclina className="rounded-2xl border border-d7-orange/40 bg-d7-card p-6 shadow-[0_20px_50px_rgb(var(--d7-shadow)/0.25)] sm:p-7">
             <h2 className="mb-1 text-xl font-bold">O que você recebe</h2>
-            <p className="mb-4 text-sm text-d7-muted">{camp.ativa && camp.texto ? camp.texto : 'Sem compromisso para começar.'}</p>
+            <p className="mb-4 text-sm text-d7-muted">{camp.ativa && camp.texto ? camp.texto : (o.nota ? `${o.nota[0].toUpperCase()}${o.nota.slice(1)}.` : 'Sem compromisso para começar.')}</p>
             <ul className="mb-6 grid gap-3">
               {o.inclui.slice(0, 5).map((i) => (
                 <li key={i.t} className="flex items-start gap-2.5 text-[15px]">
@@ -205,8 +214,6 @@ const Oferta = () => {
       <Section>
         <FaixaNumeros itens={numeros} />
       </Section>
-
-      <FaixaTecnologias />
 
       {/* Antes x depois */}
       <Section alt>
@@ -235,7 +242,7 @@ const Oferta = () => {
       </Section>
 
       {/* O diagnóstico por dentro */}
-      <Section>
+      {o.porDentro && <Section>
         <div className="grid items-center gap-10 lg:grid-cols-2">
           <Reveal>
             <Eyebrow>Por dentro</Eyebrow>
@@ -245,7 +252,7 @@ const Oferta = () => {
           </Reveal>
           <Reveal delay={0.08}><PainelDiagnostico /></Reveal>
         </div>
-      </Section>
+      </Section>}
 
       {/* O que está incluído */}
       <Section alt>
@@ -257,8 +264,8 @@ const Oferta = () => {
 
       {/* Como funciona */}
       <Section alt={!o.planos}>
-        <SectionHead eyebrow="Como funciona" title="Do primeiro contato à proposta em 3 passos" />
-        <HistoriaPassos passos={o.passos} />
+        <SectionHead eyebrow="Como funciona" title={o.passosTitulo ?? 'Do primeiro contato à proposta em 3 passos'} />
+        <HistoriaPassos passos={o.passos} conversa={o.conversa} />
       </Section>
 
       <Testimonials />
@@ -268,8 +275,8 @@ const Oferta = () => {
         <Reveal className="mx-auto flex max-w-3xl flex-col items-center gap-4 rounded-2xl border border-d7-line bg-d7-card p-8 text-center sm:flex-row sm:text-left">
           <ShieldCheck className="h-14 w-14 shrink-0 text-d7-orange-t" aria-hidden="true" />
           <div>
-            <h2 className="mb-1.5 text-2xl font-extrabold">Sem custo e sem compromisso para começar</h2>
-            <p className="text-d7-soft">Você conversa com a equipe, recebe a avaliação e a proposta por escrito e só segue se fizer sentido para o seu negócio. Zero pressão.</p>
+            <h2 className="mb-1.5 text-2xl font-extrabold">{o.semRisco?.t ?? 'Sem custo e sem compromisso para começar'}</h2>
+            <p className="text-d7-soft">{o.semRisco?.d ?? 'Você conversa com a equipe, recebe a avaliação e a proposta por escrito e só segue se fizer sentido para o seu negócio.'}</p>
           </div>
         </Reveal>
       </Section>
@@ -292,14 +299,9 @@ const Oferta = () => {
       {/* Fechamento */}
       <section className="border-t border-d7-line bg-d7-bg py-16 pb-28 text-center sm:py-20 sm:pb-20">
         <Container>
-          <h2 className="mx-auto mb-4 max-w-3xl text-[30px] font-extrabold leading-tight sm:text-[42px]">Pronto para ter a TI <em className="not-italic text-d7-orange-t">funcionando</em>, sem dor de cabeça?</h2>
-          <p className="mx-auto mb-7 max-w-xl text-lg text-d7-soft">Chame a equipe agora. É rápido, é grátis para começar e a conversa é com gente de Paragominas.</p>
+          <h2 className="mx-auto mb-4 max-w-3xl text-[30px] font-extrabold leading-tight sm:text-[42px]">{o.fechamento ? comDestaque(o.fechamento.t) : <>Pronto para ter a TI <em className="not-italic text-d7-orange-t">funcionando</em>, sem dor de cabeça?</>}</h2>
+          <p className="mx-auto mb-7 max-w-xl text-lg text-d7-soft">{o.fechamento?.d ?? 'Chame a equipe agora. É rápido, é grátis para começar e a conversa é com gente de Paragominas.'}</p>
           <CtaBtn onClick={abrir} className="!px-7 !py-4 !text-lg">{o.cta} <ArrowRight className="h-5 w-5" /></CtaBtn>
-          <nav aria-label="Outras ofertas" className="mt-10 flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm text-d7-muted">
-            {OFERTAS.filter((x) => x.slug !== o.slug).map((x) => (
-              <Link key={x.slug} to={`/oferta/${x.slug}`} className="hover:text-d7-fg hover:underline">{x.nome}</Link>
-            ))}
-          </nav>
         </Container>
       </section>
 

@@ -28,7 +28,7 @@ export const CONTATO = {
   facebookUrl: 'https://www.facebook.com/delta7tecnologia',
   linkedinUrl: 'https://www.linkedin.com/company/delta7tecnologia',
   googleNota: '4,9',
-  googleTotal: '52',
+  googleTotal: '53',
 };
 
 export const LINKS: Record<string, string> = {

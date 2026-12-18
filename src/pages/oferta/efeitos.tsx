@@ -216,14 +216,16 @@ export const FaixaNumeros = ({ itens }: { itens: { v: string; l: string }[] }) =
 );
 
 // ───────── Como funciona: passos à esquerda, cena à direita que troca ao rolar ─────────
-const VisualConversa = () => (
+export type Fala = { eu: boolean; t: string };
+const CONVERSA_PADRAO: Fala[] = [
+  { eu: true, t: 'Oi! Quero entender como está a TI da minha empresa.' },
+  { eu: false, t: 'Olá! Aqui é a Delta7. Quantos computadores vocês têm hoje?' },
+  { eu: true, t: 'Uns 8, com um servidor.' },
+  { eu: false, t: 'Perfeito, vamos agendar o diagnóstico.' },
+];
+const VisualConversa = ({ conversa = CONVERSA_PADRAO }: { conversa?: Fala[] }) => (
   <div className="flex h-full flex-col justify-center gap-3 p-6 text-sm">
-    {[
-      { eu: true, t: 'Oi! Quero entender como está a TI da minha empresa.' },
-      { eu: false, t: 'Olá! Aqui é a Delta7. Quantos computadores vocês têm hoje?' },
-      { eu: true, t: 'Uns 8, com um servidor.' },
-      { eu: false, t: 'Perfeito, vamos agendar o diagnóstico.' },
-    ].map((b, i) => (
+    {conversa.map((b, i) => (
       <div key={i} className={`d7-balao max-w-[82%] rounded-2xl px-4 py-2.5 ${b.eu ? 'self-end bg-d7-orange text-white' : 'self-start border border-d7-line bg-d7-card2 text-d7-fg'}`} style={{ ['--i' as string]: i } as CSSProperties}>{b.t}</div>
     ))}
     <p className="mt-1 text-center text-xs text-d7-muted">Exemplo ilustrativo de conversa</p>
@@ -266,9 +268,9 @@ const VisualProposta = () => (
   </div>
 );
 
-const VISUAIS = [VisualConversa, VisualHub, VisualProposta];
+const VISUAIS: Array<(p: { conversa?: Fala[] }) => JSX.Element> = [VisualConversa, VisualHub, VisualProposta];
 
-export const HistoriaPassos = ({ passos }: { passos: { t: string; d: string }[] }) => {
+export const HistoriaPassos = ({ passos, conversa }: { passos: { t: string; d: string }[]; conversa?: Fala[] }) => {
   const [ativo, setAtivo] = useState(0);
   const refs = useRef<(HTMLLIElement | null)[]>([]);
   useEffect(() => {
@@ -290,7 +292,7 @@ export const HistoriaPassos = ({ passos }: { passos: { t: string; d: string }[] 
                 <span className="mb-3 grid h-10 w-10 place-items-center rounded-full bg-d7-orange text-lg font-extrabold text-white">{i + 1}</span>
                 <h3 className="mb-1.5 text-xl font-bold">{p.t}</h3>
                 <p className="text-d7-soft">{p.d}</p>
-                <div className="mt-5 h-[300px] overflow-hidden rounded-xl border border-d7-line bg-d7-bg2 lg:hidden"><V /></div>
+                <div className="mt-5 h-[300px] overflow-hidden rounded-xl border border-d7-line bg-d7-bg2 lg:hidden"><V conversa={conversa} /></div>
               </div>
             </li>
           );
@@ -300,7 +302,7 @@ export const HistoriaPassos = ({ passos }: { passos: { t: string; d: string }[] 
         <div className="sticky top-[140px] h-[360px] overflow-hidden rounded-2xl border border-d7-line bg-d7-bg2 shadow-[0_20px_50px_rgb(var(--d7-shadow)/0.25)]">
           {passos.map((p, i) => {
             const V = VISUAIS[i % VISUAIS.length];
-            return <div key={p.t} aria-hidden={ativo !== i} className={`d7-historia-visual ${ativo === i ? 'ativo' : ''}`}>{ativo === i && <V />}</div>;
+            return <div key={p.t} aria-hidden={ativo !== i} className={`d7-historia-visual ${ativo === i ? 'ativo' : ''}`}>{ativo === i && <V conversa={conversa} />}</div>;
           })}
         </div>
       </div>
