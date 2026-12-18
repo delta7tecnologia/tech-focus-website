@@ -557,6 +557,7 @@ h1 em,h2 em,.frase em{background:linear-gradient(95deg,var(--acento),color-mix(i
 </head>
 <body>
 <div class="progresso" aria-hidden="true"></div>
+<div class="aviso-topo" data-some-em="2027-01-10T23:59:00-03:00">Implantação grátis pra quem fechar até 10/01, às 23h59</div>
 <header class="cabecalho">
   <div class="caixa cabecalho-linha">
     <a class="marca" href="#topo"><img src="/logo-branco.png" alt="Delta7 Soluções em Tecnologia"></a>
@@ -573,10 +574,11 @@ h1 em,h2 em,.frase em{background:linear-gradient(95deg,var(--acento),color-mix(i
       <h1>Quanto custa ter uma cópia dos arquivos da empresa <em>fora dela</em>?</h1>
       <p class="sub">A partir de R$ 149 por mês: 500 GB no servidor em nuvem da Delta7 pra guardar a cópia de 1 servidor da sua empresa. Se o computador ou o servidor queimar ou for roubado, os dados da sua empresa têm uma cópia guardada em outro lugar.</p>
       <div class="acoes">
-        <a class="botao" data-contato data-icone="whats" href="#">Quero o valor pra minha empresa</a>
+        <a class="botao" data-contato data-icone="whats" href="#"><span data-some-em="2027-01-10T23:59:00-03:00">Quero a implantação grátis</span><span data-aparece-em="2027-01-10T23:59:00-03:00">Quero o valor pra minha empresa</span></a>
         <a class="botao botao-2" href="#como">Ver como funciona</a>
       </div>
-      <p class="nota">Implantação paga uma vez só, a partir de R$ 150. Sem multa pra sair.</p>
+      <p class="nota" data-some-em="2027-01-10T23:59:00-03:00">Implantação grátis pra quem fechar até 10/01. Depois volta a ser paga, a partir de R$ 150. Sem multa pra sair.</p>
+      <p class="nota" data-aparece-em="2027-01-10T23:59:00-03:00">Implantação paga uma vez só, a partir de R$ 150. Sem multa pra sair.</p>
     </div>
     <div class="topo-visual" data-flutua>
       <div class="v-palco">
@@ -742,8 +744,14 @@ h1 em,h2 em,.frase em{background:linear-gradient(95deg,var(--acento),color-mix(i
       </ul>
       <div class="preco"><small>R$</small><strong>149</strong></div>
       <p class="parcela">por mês, menos de R$ 5 por dia</p>
-      <a class="botao" data-contato data-icone="whats" href="#">Quero o valor pra minha empresa</a>
-      <p class="nota">Implantação paga uma vez, a partir de R$ 150. Servidor a mais: R$ 30 por mês. Computador ou notebook: R$ 15 por mês cada. No plano anual, 10% a menos. Valores de referência, confirmados na proposta.</p>
+      <div data-some-em="2027-01-10T23:59:00-03:00">
+        <p class="etiqueta">Implantação grátis até 10/01</p>
+        <div class="contagem" data-ate="2027-01-10T23:59:00-03:00">
+          <div><b data-d>00</b><small>dias</small></div><div><b data-h>00</b><small>horas</small></div><div><b data-m>00</b><small>min</small></div><div><b data-s>00</b><small>seg</small></div>
+        </div>
+      </div>
+      <a class="botao" data-contato data-icone="whats" href="#"><span data-some-em="2027-01-10T23:59:00-03:00">Quero a implantação grátis</span><span data-aparece-em="2027-01-10T23:59:00-03:00">Quero o valor pra minha empresa</span></a>
+      <p class="nota"><span data-some-em="2027-01-10T23:59:00-03:00">Implantação grátis pra quem fechar até 10/01, às 23h59 (depois, a partir de R$ 150).</span><span data-aparece-em="2027-01-10T23:59:00-03:00">Implantação paga uma vez, a partir de R$ 150.</span> Servidor a mais: R$ 30 por mês. Computador ou notebook: R$ 15 por mês cada. No plano anual, 10% a menos. Valores de referência, confirmados na proposta.</p>
     </div></div>
   </div>
 </section>
@@ -794,7 +802,8 @@ h1 em,h2 em,.frase em{background:linear-gradient(95deg,var(--acento),color-mix(i
   <div class="caixa">
     <h2>Quer saber quanto fica pra <em>sua empresa</em>?</h2>
     <p>Conte quantos servidores e computadores tem aí. A conversa é com gente de Paragominas.</p>
-    <a class="botao" data-contato data-icone="whats" href="#">Quero o valor pra minha empresa</a>
+    <p data-some-em="2027-01-10T23:59:00-03:00"><strong>Fechando até 10/01, a implantação é grátis.</strong></p>
+    <a class="botao" data-contato data-icone="whats" href="#"><span data-some-em="2027-01-10T23:59:00-03:00">Quero a implantação grátis</span><span data-aparece-em="2027-01-10T23:59:00-03:00">Quero o valor pra minha empresa</span></a>
   </div>
 </section>
 
@@ -806,9 +815,11 @@ h1 em,h2 em,.frase em{background:linear-gradient(95deg,var(--acento),color-mix(i
     <nav><a href="/politica-privacidade">Privacidade</a><a href="/">Site da Delta7</a></nav>
   </div>
 </footer>
-<div class="barra-fixa"><a class="botao" data-contato data-icone="whats" href="#">Quero o valor no WhatsApp</a></div>
+<div class="barra-fixa"><a class="botao" data-contato data-icone="whats" href="#"><span data-some-em="2027-01-10T23:59:00-03:00">Quero a implantação grátis</span><span data-aparece-em="2027-01-10T23:59:00-03:00">Quero o valor no WhatsApp</span></a></div>
 <script>
-const CONTATO = "https://wa.me/5591982370332?text=" + encodeURIComponent("Oi! Vi o backup em nuvem a partir de R$ 149 e quero saber o valor pra minha empresa.");
+const CONTATO = "https://wa.me/5591982370332?text=" + encodeURIComponent(Date.now() < Date.parse("2027-01-10T23:59:00-03:00")
+  ? "Oi! Vi o backup em nuvem com implantação grátis até 10/01 e quero garantir pra minha empresa."
+  : "Oi! Vi o backup em nuvem a partir de R$ 149 e quero saber o valor pra minha empresa.");
 </script>
 <script>
 /* ===== BASE · PÁGINAS PRO ===== */
