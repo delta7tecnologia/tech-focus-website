@@ -161,7 +161,7 @@ export const PAGINAS: PaginaConteudo[] = [
           facebook_url: K('Link do Facebook', 'https://www.facebook.com/delta7tecnologia'),
           linkedin_url: K('Link do LinkedIn', 'https://www.linkedin.com/company/delta7tecnologia'),
           google_nota: T('Nota no Google', '4,9'),
-          google_total: T('Quantidade de avaliações no Google', '52'),
+          google_total: T('Quantidade de avaliações no Google', '53'),
           google_url: K('Link das avaliações no Google', 'https://maps.app.goo.gl/5RbmwEGGWdrSRcqVA'),
           portal_chamados: K('Portal de Chamados', 'https://www.app.delta7tecnologia.com.br/front/login.php'),
           portal_backup: K('Portal do Backup', 'https://backup.delta7tecnologia.com.br/'),
@@ -381,7 +381,7 @@ export const PAGINAS: PaginaConteudo[] = [
           sub: P('Subtítulo', 'Nuvem gerenciada de ponta a ponta pela equipe Delta7, com servidores no Brasil e monitoramento 24/7.'),
           ...Object.fromEntries(Object.entries(card({
             tag: 'Mais vendido', titulo: 'Backup em Nuvem',
-            desc: 'Se o servidor queimar, for roubado ou pegar ransomware, sua empresa volta a funcionar. Backup profissional, sem dor de cabeça.',
+            desc: 'Se o servidor queimar ou for roubado, os dados da sua empresa têm uma cópia guardada fora dela. Backup profissional, sem dor de cabeça.',
             itens: ['Backup automático diário, incremental e completo', 'Criptografia de ponta a ponta', 'Servidores, máquinas virtuais, bancos de dados e arquivos', 'Servidores no Brasil, adequados à LGPD', 'Equipe Delta7 monitora cada backup 24/7', 'Testes periódicos de restauração'],
             ideal: '**Portal do cliente:** acompanhe seus backups online em [backup.delta7tecnologia.com.br](https://backup.delta7tecnologia.com.br/)',
           })).map(([k, v]) => [`backup_${k}`, { ...v, rotulo: `Backup · ${v.rotulo}` }])),
@@ -465,13 +465,18 @@ export const PAGINAS: PaginaConteudo[] = [
         id: 'inicio.hero',
         titulo: 'Topo (primeira tela)',
         campos: {
-          titulo: T('Título', 'A TI da sua empresa *funcionando*, sem dor de cabeça.'),
-          texto: P('Texto', 'Backup em nuvem, servidores VPS e servidores Dell para locação ou compra, além de suporte técnico, segurança e sistemas **em um só lugar**. Planos de suporte a partir de **R$ 225/mês**.'),
+          titulo: T('Título', 'Um departamento de TI pelo preço de uma *conta de luz*'),
+          texto: P('Texto', 'Suporte de TI mensal para empresas de Paragominas: chamados ilimitados no local e remotos, antivírus, backup de dados e monitoramento 24/7. Planos a partir de **R$ 225/mês**.'),
           botao1: T('Botão principal', 'Quero um diagnóstico gratuito'),
           botao1_msg: T(MSG, 'Olá! Quero agendar o diagnóstico de TI gratuito para minha empresa.'),
-          botao2: T('Segundo botão', 'Ver catálogo completo'),
+          botao2: T('Segundo botão', 'Ver planos e preços'),
+          prova: T('Linha abaixo dos botões', '4,9 no Google, com 53 avaliações · Mais de 10 anos em Paragominas'),
+          foto: I('Foto ao lado do título', 'padrao:equipe-3'),
+          foto_alt: T('Descrição da foto', 'Equipe da Delta7 trabalhando na sala técnica'),
+          selo1: T('Selo 1 sobre a foto', 'Técnico no local'),
+          selo2: T('Selo 2 sobre a foto', 'Chamados ilimitados'),
           numeros: IT('Números em destaque', S_STATS, [
-            { v: '+10 anos', l: 'no mercado' }, { v: '3h', l: 'SLA médio no local' }, { v: '24/7', l: 'monitoramento' }, { v: '4,9 ★', l: '52 avaliações no Google' },
+            { v: '+10 anos', l: 'no mercado' }, { v: '3h', l: 'técnico no local, em média' }, { v: '24/7', l: 'monitoramento' }, { v: '4,9 ★', l: '53 avaliações no Google' },
           ], { resumo: 'v' }),
         },
       },
@@ -483,6 +488,28 @@ export const PAGINAS: PaginaConteudo[] = [
           titulo: T('Título', 'Cada hora com a TI parada é dinheiro perdido'),
           dores: L('Problemas', ['Computador travando e a equipe parada esperando o técnico', 'Medo de perder os arquivos da empresa por vírus ou defeito', 'Internet e rede caindo no meio do expediente', 'Técnico que some depois do serviço e não resolve de vez', 'Não saber quantos equipamentos tem nem o estado de cada um', 'Antivírus pirata ou vencido em todas as máquinas']),
           fechamento: T('Frase final', 'A Delta7 resolve isso com *suporte contínuo e prevenção*, não só quando quebra.'),
+        },
+      },
+      {
+        id: 'inicio.frase',
+        titulo: 'Frase grande que acende ao rolar',
+        campos: {
+          frase: T('Frase', 'Mensalidade fixa, chamados ilimitados e *um técnico aqui em Paragominas*'),
+        },
+      },
+      {
+        id: 'inicio.passos',
+        titulo: 'Como funciona (passos que mudam ao rolar)',
+        campos: {
+          eyebrow: T('Texto pequeno acima do título', 'Como funciona'),
+          titulo: T('Título', 'Do diagnóstico ao suporte *rodando*'),
+          passos: IT('Passos', S_RECURSO, [
+            { icone: 'search', t: 'Um técnico avalia a sua empresa', d: 'Computadores, rede, backup e segurança, numa visita sem custo e sem compromisso.' },
+            { icone: 'file', t: 'Relatório de riscos e o plano certo', d: 'Você vê o que está em risco e o plano pelo número de equipamentos.' },
+            { icone: 'message', t: 'Pede pelo WhatsApp ou pelo app', d: 'Chamados ilimitados, remotos, por telefone ou no local.' },
+            { icone: 'activity', t: 'Alerta antes de parar', d: 'Disco, memória, temperatura e antivírus acompanhados 24 horas por dia.' },
+            { icone: 'wrench', t: 'Técnico aqui em Paragominas', d: 'Quando precisa ir até a empresa, a equipe chega em 3 horas, em média.' },
+          ], { resumo: 't' }),
         },
       },
       {
@@ -635,11 +662,11 @@ export const PAGINAS: PaginaConteudo[] = [
         campos: {
           eyebrow: T('Selo', 'Backup em Nuvem Delta7'),
           titulo: T('Título', 'Seus dados *protegidos*, mesmo no pior dia da sua empresa.'),
-          texto: P('Texto', 'Se o servidor queimar, for roubado ou pegar **ransomware**, sua empresa volta a funcionar. Backup profissional, automático, criptografado e monitorado 24/7 pela equipe Delta7.'),
+          texto: P('Texto', 'Se o servidor queimar, for roubado ou pegar **ransomware**, os dados da sua empresa têm uma cópia guardada fora dela. Backup profissional, automático, criptografado e monitorado 24/7 pela equipe Delta7.'),
           botao1: T('Botão do simulador', 'Simular meu plano'),
           botao2: T('Botão do portal', 'Acessar Sistema'),
           numeros: IT('Números em destaque', S_STATS, [
-            { v: 'Diário', l: 'backup automático' }, { v: '24/7', l: 'monitoramento' }, { v: 'LGPD', l: 'servidores no Brasil' }, { v: '4,9 ★', l: '52 avaliações no Google' },
+            { v: 'Diário', l: 'backup automático' }, { v: '24/7', l: 'monitoramento' }, { v: 'LGPD', l: 'servidores no Brasil' }, { v: '4,9 ★', l: '53 avaliações no Google' },
           ], { resumo: 'v' }),
         },
       },
@@ -914,7 +941,7 @@ export const PAGINAS: PaginaConteudo[] = [
     titulo: 'Depoimentos',
     rota: '/depoimentos',
     secoes: [
-      seo('depoimentos.seo', 'Depoimentos de Clientes | Delta7 Tecnologia', 'Veja o que os clientes falam da Delta7 Tecnologia. Nota 4,9 de 5 com 52 avaliações no Google.'),
+      seo('depoimentos.seo', 'Depoimentos de Clientes | Delta7 Tecnologia', 'Veja o que os clientes falam da Delta7 Tecnologia. Nota 4,9 de 5 com 53 avaliações no Google.'),
       {
         id: 'depoimentos.hero',
         titulo: 'Topo',

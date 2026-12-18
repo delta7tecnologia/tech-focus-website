@@ -20,7 +20,7 @@ export const PainelStatus = ({ className = '' }: { className?: string }) => (
       </div>
       <div className="grid grid-cols-3 gap-2 text-[11px] text-d7-muted [transform:translateZ(12px)]">
         {[
-          { i: <Activity />, v: '99,9%', l: 'disponibilidade' },
+          { i: <Activity />, v: '3h', l: 'técnico no local, em média' },
           { i: <DatabaseBackup />, v: 'Diário', l: 'backup verificado' },
           { i: <ShieldCheck />, v: '24/7', l: 'monitoramento' },
         ].map((m) => (

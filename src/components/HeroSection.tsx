@@ -1,16 +1,16 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight, TriangleAlert } from 'lucide-react';
-import { AShape, Btn, Container, LocPill, Reveal, Section, SectionHead, Stats } from '@/components/site/ui';
+import { AShape, Btn, Container, LocPill, Reveal, Section, SectionHead } from '@/components/site/ui';
 import { useBloco } from '@/conteudo/ConteudoProvider';
-import { rico } from '@/conteudo/Rico';
+import { imagemSegura, rico } from '@/conteudo/Rico';
 import { wa } from '@/components/site/constants';
 import { HeroBackdrop } from '@/components/3d/Parallax';
 import { cn } from '@/lib/utils';
-import { PainelStatus } from '@/components/site/destaques';
 
 const HeroSection = () => {
   const h = useBloco('inicio.hero');
+  const foto = imagemSegura(h.foto);
   return (
     <section className="relative overflow-hidden bg-d7-bg pb-20 pt-[112px] sm:pb-24 sm:pt-[136px]">
       <HeroBackdrop />
@@ -27,13 +27,29 @@ const HeroSection = () => {
             <Btn href={wa(h.botao1_msg)}>
               {h.botao1} <ArrowRight />
             </Btn>
-            <Btn variant="line" to="/solucoes">{h.botao2}</Btn>
+            <Btn variant="line" href="#planos">{h.botao2}</Btn>
           </div>
+          {h.prova && <p className="mt-6 text-[15px] text-d7-muted">{h.prova}</p>}
         </motion.div>
-        {/* Painel só no desktop: no celular não ocupa espaço antes do texto */}
-        <PainelStatus className="hidden lg:block" />
+        {foto && (
+          <motion.div
+            initial={{ opacity: 0, y: 24, scale: 0.97 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: 0.7, delay: 0.15 }}
+            className="relative mx-auto w-full max-w-[520px] lg:max-w-none"
+          >
+            <img
+              src={foto}
+              alt={h.foto_alt || ''}
+              width={1400}
+              height={933}
+              className="aspect-[4/3] w-full rounded-3xl border border-d7-line object-cover shadow-[0_30px_80px_-30px_rgb(var(--d7-orange)/0.45)]"
+            />
+            {h.selo1 && <span className="absolute -left-2 top-5 rounded-full border border-d7-line bg-d7-card/90 px-4 py-2 text-sm font-semibold backdrop-blur sm:-left-5"><span className="mr-2 inline-block h-2 w-2 rounded-full bg-d7-orange" />{h.selo1}</span>}
+            {h.selo2 && <span className="absolute -right-2 bottom-5 rounded-full border border-d7-line bg-d7-card/90 px-4 py-2 text-sm font-semibold backdrop-blur sm:-right-5"><span className="mr-2 inline-block h-2 w-2 rounded-full bg-d7-orange" />{h.selo2}</span>}
+          </motion.div>
+        )}
         </div>
-        <Stats items={h.numeros} />
       </Container>
     </section>
 

@@ -103,12 +103,12 @@ export const ServidoresDell = ({ alt = true }: { alt?: boolean }) => {
   );
 };
 
-export const PlanosSuporte = ({ alt = true, id = 'planos' }: { alt?: boolean; id?: string }) => {
+export const PlanosSuporte = ({ alt = true, id = 'planos', titulo }: { alt?: boolean; id?: string; titulo?: string }) => {
   const c = useBloco('blocos.planos');
   const planos = c.planos as { nome: string; faixa: string; preco: string; destaque?: boolean }[];
   return (
     <Section id={id} alt={alt}>
-      <SectionHead eyebrow={c.eyebrow} title={rico(c.titulo)} sub={rico(c.sub)} />
+      <SectionHead eyebrow={c.eyebrow} title={rico(titulo ?? c.titulo)} sub={rico(c.sub)} />
       <div className={cn('mx-auto grid max-w-[1000px] gap-7 md:gap-5', planos.length >= 3 ? 'md:grid-cols-3' : 'md:grid-cols-2')}>
         {planos.map((p, i) => (
           <Reveal key={i} delay={i * 0.06}>
@@ -159,12 +159,13 @@ export const PlanosSuporte = ({ alt = true, id = 'planos' }: { alt?: boolean; id
   );
 };
 
-export const ComoFunciona = ({ alt = false }: { alt?: boolean }) => {
-  const c = useBloco('blocos.como_funciona');
+export const ComoFunciona = ({ alt = false, bloco = 'blocos.como_funciona' }: { alt?: boolean; bloco?: string }) => {
+  const c = useBloco(bloco);
+  const poucos = (c.passos as unknown[]).length <= 3;
   return (
     <Section alt={alt}>
       <SectionHead eyebrow={c.eyebrow} title={rico(c.titulo)} />
-      <ol className="grid grid-cols-2 gap-x-4 gap-y-8 text-center sm:grid-cols-3 lg:grid-cols-6">
+      <ol className={cn('grid gap-x-4 gap-y-8 text-center', poucos ? 'mx-auto max-w-[900px] sm:grid-cols-3' : 'grid-cols-2 sm:grid-cols-3 lg:grid-cols-6')}>
         {(c.passos as Record<string, string>[]).map((p, i) => {
           const Icon = iconeDe(p.icone);
           return (
