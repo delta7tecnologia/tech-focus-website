@@ -2,7 +2,7 @@ import React from 'react';
 import SeoBloco from '@/conteudo/SeoBloco';
 import HeroSection, { DoresSection } from '@/components/HeroSection';
 import OfertasHome from '@/components/site/OfertasHome';
-import { PlanosSuporte } from '@/components/site/sections';
+import { CarrosChefe, PlanosSuporte } from '@/components/site/sections';
 import { FraseAcende, NumerosGrandes, PassosRolagem } from '@/components/home/BlocosHome';
 import About from '@/components/About';
 import ClientsSection from '@/components/ClientsSection';
@@ -22,6 +22,7 @@ const Index = () => (
     <PassosRolagem />
     <Testimonials />
     <PlanosSuporte titulo="Escolha o plano pelo número de *equipamentos*" />
+    <CarrosChefe />
     <About />
     <ClientsSection />
     <OfertasHome />

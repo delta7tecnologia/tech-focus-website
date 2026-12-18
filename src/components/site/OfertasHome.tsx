@@ -1,8 +1,7 @@
-import { ArrowRight, DatabaseBackup, Fingerprint, LayoutGrid, Server } from 'lucide-react';
+import { ArrowRight, Fingerprint, LayoutGrid, Server } from 'lucide-react';
 import { Reveal, Section, SectionHead } from './ui';
 
 const ITENS = [
-  { to: '/lp/backup.html', icon: DatabaseBackup, t: 'Backup em nuvem', d: 'Cópia diária dos arquivos, criptografada, guardada fora da empresa. A partir de R$ 149/mês.', destaque: false, link: 'Ver o backup' },
   { to: '/oferta/servidores', icon: Server, t: 'Servidores Dell e VPS', d: 'Locação, compra ou VPS, com instalação e suporte da equipe.', destaque: false, link: 'Ver os servidores' },
   { to: '/ponto-eletronico', icon: Fingerprint, t: 'Ponto eletrônico', d: 'Ponto pelo celular, com reconhecimento facial, dentro da Portaria 671.', destaque: false, link: 'Ver o ponto' },
   { to: '/solucoes', icon: LayoutGrid, t: 'Todos os serviços', d: 'Redes, firewall, monitoramento, LGPD e o catálogo completo da Delta7.', destaque: false, link: 'Ver todos' },
@@ -12,7 +11,7 @@ const ITENS = [
 const OfertasHome = () => (
   <Section>
     <SectionHead eyebrow="Além do suporte" title="Outros serviços da Delta7" />
-    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    <div className="grid gap-4 sm:grid-cols-3">
       {ITENS.map((i, k) => (
         <Reveal key={i.to} delay={k * 0.05} className="h-full">
           <a
