@@ -262,3 +262,22 @@ export async function salvarContratoNaProposta(id: string, config: Record<string
   const { error } = await db.from('propostas').update({ config }).eq('id', id);
   if (error) throw error;
 }
+
+const soDigitos = (v?: string | null) => String(v || '').replace(/\D/g, '');
+const mesmoTexto = (a?: string | null, b?: string | null) => !!a && !!b && a.trim().toLowerCase() === b.trim().toLowerCase();
+
+/** Outras propostas do mesmo cliente (por CNPJ ou nome da empresa), de qualquer serviço, para unir no contrato. */
+export function usePropostasDoCliente(p: PropostaRow) {
+  return useQuery({
+    queryKey: ['propostas-cliente', p.id],
+    queryFn: async (): Promise<PropostaRow[]> => {
+      const { data, error } = await db.from('propostas').select('*').neq('id', p.id).order('created_at', { ascending: false }).limit(500);
+      if (error) throw error;
+      const cnpj = soDigitos(p.cliente?.cnpj);
+      return ((data ?? []) as PropostaRow[]).filter((o) =>
+        o.config?.calculo && o.status !== 'recusada' &&
+        (cnpj ? soDigitos(o.cliente?.cnpj) === cnpj : mesmoTexto(o.cliente?.empresa, p.cliente?.empresa)),
+      );
+    },
+  });
+}

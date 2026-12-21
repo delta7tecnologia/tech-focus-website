@@ -2,9 +2,9 @@ import React, { useState } from 'react';
 import { FileSignature, Loader2, Download } from 'lucide-react';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { useToast } from '@/hooks/use-toast';
-import { salvarContratoNaProposta, useInvalidarPropostas, type PropostaRow } from './api';
-import { baixarContrato, criarSnapshot, type ContratoSnapshot, type DadosContratoExtra } from './contrato';
-import { brl } from './modelo';
+import { salvarContratoNaProposta, useInvalidarPropostas, usePropostasDoCliente, type PropostaRow } from './api';
+import { baixarContrato, criarSnapshot, servicosDoContrato, type ContratoSnapshot, type DadosContratoExtra } from './contrato';
+import { brl, TIPOS } from './modelo';
 
 const CHAVE_CNPJ = 'd7-contrato-cnpj-contratada';
 const campo = 'h-10 w-full rounded-lg border border-input bg-background px-3 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring';
@@ -22,6 +22,11 @@ export default function ContratoDialog({ proposta, onFechar }: { proposta: Propo
   const calculo = proposta.config?.calculo;
   const [refazer, setRefazer] = useState(!existente);
   const [ocupado, setOcupado] = useState(false);
+  const { data: outras = [], isLoading: carregandoOutras } = usePropostasDoCliente(proposta);
+  const [juntar, setJuntar] = useState<string[]>(() => (existente?.servicos ?? []).slice(1).map((x) => x.proposta));
+  const escolhidas = outras.filter((o) => juntar.includes(o.numero));
+  const totalMensal = Number(proposta.mensal) + escolhidas.reduce((a, o) => a + Number(o.mensal), 0);
+  const alternar = (numero: string) => setJuntar((j) => (j.includes(numero) ? j.filter((x) => x !== numero) : [...j, numero]));
   const [f, setF] = useState<DadosContratoExtra>(() => ({
     cnpjContratada: existente?.contratada.cnpj ?? localStorage.getItem(CHAVE_CNPJ) ?? '',
     endereco: existente?.contratante.endereco ?? '',
@@ -50,9 +55,14 @@ export default function ContratoDialog({ proposta, onFechar }: { proposta: Propo
     setOcupado(true);
     try {
       localStorage.setItem(CHAVE_CNPJ, f.cnpjContratada.trim());
-      const snap = criarSnapshot({ numero: proposta.numero, tipo: proposta.tipo, cliente: proposta.cliente, calculo }, f);
+      const snap = criarSnapshot(
+        { numero: proposta.numero, tipo: proposta.tipo, cliente: proposta.cliente, calculo }, f,
+        escolhidas.map((o) => ({ numero: o.numero, tipo: o.tipo, cliente: o.cliente, calculo: o.config.calculo })),
+      );
       await salvarContratoNaProposta(proposta.id, { ...proposta.config, contrato: snap });
-      invalidar(proposta.tipo);
+      // As propostas unidas só ganham uma referência ao contrato (ele fica gravado na principal).
+      await Promise.all(escolhidas.map((o) => salvarContratoNaProposta(o.id, { ...o.config, contrato_unificado: snap.numero })));
+      new Set([proposta.tipo, ...escolhidas.map((o) => o.tipo)]).forEach((t) => invalidar(t));
       await baixarContrato(snap);
       toast({ title: 'Contrato gerado', description: `Nº ${snap.numero}` });
       onFechar();
@@ -78,7 +88,8 @@ export default function ContratoDialog({ proposta, onFechar }: { proposta: Propo
         ) : existente && !refazer ? (
           <div className="space-y-3">
             <p className="text-sm text-muted-foreground">
-              Contrato <b className="text-foreground">{existente.numero}</b> emitido em {new Date(existente.emissao).toLocaleDateString('pt-BR')}.
+              Contrato <b className="text-foreground">{existente.numero}</b> emitido em {new Date(existente.emissao).toLocaleDateString('pt-BR')}
+              {' '}({servicosDoContrato(existente).map((x) => TIPOS[x.tipo].curto).join(' + ')}, {brl(existente.mensal)}/mês).
               Baixar novamente traz exatamente a mesma versão.
             </p>
             <div className="flex flex-wrap gap-2">
@@ -93,6 +104,25 @@ export default function ContratoDialog({ proposta, onFechar }: { proposta: Propo
         ) : (
           <form onSubmit={gerar} className="space-y-3">
             {existente && <p className="rounded-lg bg-amber-500/10 p-2.5 text-xs text-amber-600 dark:text-amber-300">A nova versão substitui o contrato gravado anteriormente com os valores atuais da proposta.</p>}
+            <fieldset className="space-y-2 rounded-lg border border-border p-3">
+              <legend className="px-1 text-sm font-medium text-foreground">Unir outros serviços do mesmo cliente</legend>
+              {carregandoOutras ? (
+                <p className="text-xs text-muted-foreground">Procurando propostas deste cliente…</p>
+              ) : outras.length === 0 ? (
+                <p className="text-xs text-muted-foreground">Nenhuma outra proposta deste cliente (mesmo CNPJ ou empresa). Crie a proposta do outro serviço e volte aqui.</p>
+              ) : (
+                outras.map((o) => (
+                  <label key={o.id} className="flex cursor-pointer items-center gap-2 text-sm text-foreground">
+                    <input type="checkbox" checked={juntar.includes(o.numero)} onChange={() => alternar(o.numero)} className="h-4 w-4 accent-[hsl(var(--primary))]" />
+                    <span className="flex-1"><b>{TIPOS[o.tipo].curto}</b> · {o.numero}</span>
+                    <span className="text-muted-foreground">{brl(Number(o.mensal))}/mês</span>
+                  </label>
+                ))
+              )}
+              {escolhidas.length > 0 && (
+                <p className="border-t border-border pt-2 text-sm font-semibold text-foreground">Total do contrato: {brl(totalMensal)}/mês</p>
+              )}
+            </fieldset>
             <Campo rotulo="Endereço completo da contratante">
               <input className={campo} value={f.endereco} onChange={set('endereco')} placeholder="Rua, nº, bairro, cidade-UF, CEP" />
             </Campo>

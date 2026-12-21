@@ -29,8 +29,19 @@ export interface DadosContratoExtra {
 
 export interface Clausula { titulo: string; texto: string[] }
 
+/** Um serviço (proposta) dentro do contrato. Contratos podem unir vários. */
+export interface ServicoContrato {
+  tipo: Tipo;
+  proposta: string;
+  itens: Calculo['itens'];
+  desconto: number;
+  descontoLabel: string;
+  mensal: number;
+  setup: number;
+}
+
 export interface ContratoSnapshot {
-  versao: 1;
+  versao: 1 | 2;
   numero: string;
   emissao: string;
   tipo: Tipo;
@@ -45,7 +56,17 @@ export interface ContratoSnapshot {
   diaVencimento: number;
   inicio: string;
   clausulas: Clausula[];
+  /** Versão 2: serviços unificados no mesmo contrato (o 1º é a proposta principal). */
+  servicos?: ServicoContrato[];
 }
+
+export interface PropostaParaContrato { numero: string; tipo: Tipo; cliente: Cliente; calculo: Calculo }
+
+/** Serviços do contrato, também para contratos antigos (versão 1, um serviço só). */
+export const servicosDoContrato = (s: ContratoSnapshot): ServicoContrato[] =>
+  s.servicos?.length
+    ? s.servicos
+    : [{ tipo: s.tipo, proposta: s.numero.replace(/^CT-/, ''), itens: s.itens, desconto: s.desconto, descontoLabel: s.descontoLabel, mensal: s.mensal, setup: s.setup }];
 
 const OBJETO: Record<Tipo, string> = {
   backup: 'prestação de serviço de backup em nuvem gerenciado, com cópias automáticas, criptografadas e monitoradas dos dados indicados pela CONTRATANTE',
@@ -73,19 +94,25 @@ const ESPECIFICAS: Record<Tipo, string[]> = {
   ],
 };
 
-export function montarClausulas(tipo: Tipo, x: { mensal: number; setup: number; prazoMeses: number; diaVencimento: number; inicio: string }): Clausula[] {
+export function montarClausulas(tipos: Tipo[], x: { mensal: number; setup: number; prazoMeses: number; diaVencimento: number; inicio: string }): Clausula[] {
   const inicio = new Date(x.inicio + 'T12:00:00').toLocaleDateString('pt-BR');
+  const varios = tipos.length > 1;
+  const objeto = varios
+    ? `prestação dos seguintes serviços: ${tipos.map((t, i) => `(${String.fromCharCode(97 + i)}) ${OBJETO[t]}`).join('; ')}`
+    : OBJETO[tipos[0]];
+  const especificas = (parte: 0 | 1) =>
+    tipos.flatMap((t) => (parte === 0 ? ESPECIFICAS[t].slice(0, 1) : ESPECIFICAS[t].slice(1)).map((tx) => (varios ? `${TIPOS[t].nome}: ${tx}` : tx)));
   return [
     { titulo: 'CLÁUSULA 1ª · DO OBJETO', texto: [
-      `O presente contrato tem por objeto a ${OBJETO[tipo]}, conforme os itens descritos no quadro "Itens contratados" deste instrumento.`,
+      `O presente contrato tem por objeto a ${objeto}, conforme os itens descritos no quadro "Itens contratados" deste instrumento.`,
     ] },
     { titulo: 'CLÁUSULA 2ª · DO PREÇO E DO PAGAMENTO', texto: [
-      `Pelos serviços, a CONTRATANTE pagará à CONTRATADA o valor mensal de ${brl(x.mensal)}, com vencimento todo dia ${x.diaVencimento} de cada mês.`,
+      `Pelos serviços, a CONTRATANTE pagará à CONTRATADA o valor mensal${varios ? ' total' : ''} de ${brl(x.mensal)}${varios ? ', correspondente à soma dos serviços descritos no quadro "Itens contratados"' : ''}, com vencimento todo dia ${x.diaVencimento} de cada mês.`,
       x.setup > 0
         ? `A implantação será cobrada uma única vez, no valor de ${brl(x.setup)}, junto com a primeira mensalidade.`
         : 'Não há cobrança de implantação.',
       'Os valores serão reajustados anualmente pela variação do IPCA/IBGE, ou índice que o substitua.',
-      'O atraso no pagamento implicará multa de 2% e juros de 1% ao mês, e, após 15 dias, permite a suspensão dos serviços mediante aviso prévio.',
+      'O atraso no pagamento superior a 15 dias permite a suspensão dos serviços mediante aviso prévio, até a regularização.',
     ] },
     { titulo: 'CLÁUSULA 3ª · DA VIGÊNCIA', texto: [
       `Este contrato vigora por ${x.prazoMeses} meses a partir de ${inicio}, renovando-se automaticamente por iguais períodos, salvo manifestação contrária de qualquer das partes com 30 dias de antecedência.`,
@@ -93,19 +120,19 @@ export function montarClausulas(tipo: Tipo, x: { mensal: number; setup: number; 
     { titulo: 'CLÁUSULA 4ª · DAS OBRIGAÇÕES DA CONTRATADA', texto: [
       'Executar os serviços com qualidade técnica, por profissionais qualificados, dentro dos níveis de serviço do plano.',
       'Manter sigilo sobre todas as informações e dados da CONTRATANTE a que tiver acesso.',
-      ...ESPECIFICAS[tipo].slice(0, 1),
+      ...especificas(0),
     ] },
     { titulo: 'CLÁUSULA 5ª · DAS OBRIGAÇÕES DA CONTRATANTE', texto: [
       'Efetuar os pagamentos nas datas acordadas.',
       'Fornecer acesso, informações e condições necessárias para a execução dos serviços.',
-      ...ESPECIFICAS[tipo].slice(1),
+      ...especificas(1),
     ] },
     { titulo: 'CLÁUSULA 6ª · DA PROTEÇÃO DE DADOS', texto: [
       'As partes tratarão os dados pessoais envolvidos neste contrato conforme a Lei nº 13.709/2018 (LGPD), apenas para as finalidades aqui previstas, adotando medidas de segurança adequadas.',
     ] },
     { titulo: 'CLÁUSULA 7ª · DA RESCISÃO', texto: [
-      'Qualquer das partes pode rescindir este contrato mediante aviso prévio por escrito de 30 dias.',
-      `A rescisão pela CONTRATANTE antes do fim do prazo de ${x.prazoMeses} meses, sem justa causa, implica multa de 20% sobre as mensalidades restantes.`,
+      'Qualquer das partes pode rescindir este contrato, a qualquer tempo e sem multa, mediante aviso prévio por escrito de 30 dias, quitados os valores devidos até a data do encerramento.',
+      ...(varios ? ['A rescisão pode ser total ou apenas de um dos serviços contratados; neste caso, o contrato segue vigente para os demais, com o valor mensal ajustado.'] : []),
       'O descumprimento de cláusula contratual, não sanado em 10 dias após notificação, autoriza a rescisão imediata pela parte prejudicada.',
     ] },
     { titulo: 'CLÁUSULA 8ª · DO FORO', texto: [
@@ -114,29 +141,37 @@ export function montarClausulas(tipo: Tipo, x: { mensal: number; setup: number; 
   ];
 }
 
-export function criarSnapshot(p: { numero: string; tipo: Tipo; cliente: Cliente; calculo: Calculo }, extra: DadosContratoExtra): ContratoSnapshot {
-  const c = p.calculo;
+export function criarSnapshot(principal: PropostaParaContrato, extra: DadosContratoExtra, adicionais: PropostaParaContrato[] = []): ContratoSnapshot {
+  const todas = [principal, ...adicionais];
+  const servicos: ServicoContrato[] = todas.map((p) => ({
+    tipo: p.tipo, proposta: p.numero, itens: p.calculo.itens, desconto: p.calculo.desconto,
+    descontoLabel: p.calculo.descontoLabel, mensal: p.calculo.mensal, setup: p.calculo.setup,
+  }));
+  const soma = (k: 'mensal' | 'setup' | 'desconto') => Math.round(servicos.reduce((a, x) => a + Number(x[k] || 0), 0) * 100) / 100;
+  const mensal = soma('mensal'), setup = soma('setup');
+  const tipos = servicos.map((x) => x.tipo).filter((t, i, a) => a.indexOf(t) === i);
   return {
-    versao: 1,
-    numero: `CT-${p.numero}`,
+    versao: 2,
+    numero: `CT-${principal.numero}`,
     emissao: new Date().toISOString(),
-    tipo: p.tipo,
+    tipo: principal.tipo,
     contratada: { ...CONTRATADA, cnpj: extra.cnpjContratada.trim() },
     contratante: {
-      ...p.cliente,
+      ...principal.cliente,
       endereco: extra.endereco.trim(),
       representante: extra.representante.trim(),
       cpfRepresentante: extra.cpfRepresentante.trim(),
     },
-    itens: c.itens,
-    desconto: c.desconto,
-    descontoLabel: c.descontoLabel,
-    mensal: c.mensal,
-    setup: c.setup,
+    itens: servicos.flatMap((x) => x.itens),
+    desconto: soma('desconto'),
+    descontoLabel: servicos.length > 1 ? 'Descontos' : principal.calculo.descontoLabel,
+    mensal,
+    setup,
     prazoMeses: extra.prazoMeses,
     diaVencimento: extra.diaVencimento,
     inicio: extra.inicio,
-    clausulas: montarClausulas(p.tipo, { mensal: c.mensal, setup: c.setup, ...extra }),
+    clausulas: montarClausulas(tipos, { mensal, setup, ...extra }),
+    servicos,
   };
 }
 
@@ -167,7 +202,9 @@ export async function montarContratoPdf(s: ContratoSnapshot): Promise<jsPDF> {
   const LOGO = await logoDataUrl().catch(() => null);
   const W = 210, H = 297, M = 18, L = W - 2 * M;
   const limite = H - 22;
-  const t = TIPOS[s.tipo];
+  const servicos = servicosDoContrato(s);
+  const tipos = servicos.map((x) => x.tipo).filter((tp, i, a) => a.indexOf(tp) === i);
+  const varios = servicos.length > 1;
 
   const rodape = () => {
     const n = doc.getNumberOfPages();
@@ -202,8 +239,8 @@ export async function montarContratoPdf(s: ContratoSnapshot): Promise<jsPDF> {
   doc.text(`Emitido em ${new Date(s.emissao).toLocaleDateString('pt-BR')}`, W - M, 28, { align: 'right' });
 
   y = 52;
-  paragrafo(t.pdf, { negrito: true, tam: 9, cor: ORANGE }); y += 1;
-  paragrafo(`Contrato de ${t.nome}`, { negrito: true, tam: 16 }); y += 4;
+  paragrafo(tipos.map((tp) => TIPOS[tp].pdf).join(' + '), { negrito: true, tam: 9, cor: ORANGE }); y += 1;
+  paragrafo(tipos.length > 1 ? 'Contrato de Serviços de TI' : `Contrato de ${TIPOS[tipos[0]].nome}`, { negrito: true, tam: 16 }); y += 4;
 
   // Partes
   const cd = s.contratada, ct = s.contratante;
@@ -233,13 +270,17 @@ export async function montarContratoPdf(s: ContratoSnapshot): Promise<jsPDF> {
     y += 8;
   };
   cab();
-  const linhas = s.itens.map((i) => ({ desc: i.desc, qtd: String(i.qtd ?? ''), total: (i as { incl?: boolean }).incl ? 'incluso' : brl(i.total) }));
-  if (s.desconto) linhas.push({ desc: s.descontoLabel || 'Desconto', qtd: '', total: '- ' + brl(s.desconto) });
+  type Linha = { desc: string; qtd: string; total: string; grupo?: boolean };
+  const linhas: Linha[] = servicos.flatMap((sv) => {
+    const ls: Linha[] = sv.itens.map((i) => ({ desc: i.desc, qtd: String(i.qtd ?? ''), total: (i as { incl?: boolean }).incl ? 'incluso' : brl(i.total) }));
+    if (sv.desconto) ls.push({ desc: sv.descontoLabel || 'Desconto', qtd: '', total: '- ' + brl(sv.desconto) });
+    return varios ? [{ desc: `${TIPOS[sv.tipo].nome} · proposta ${sv.proposta}`, qtd: '', total: brl(sv.mensal) + '/mês', grupo: true }, ...ls] : ls;
+  });
   linhas.forEach((i) => {
-    doc.setFont('helvetica', 'normal'); doc.setFontSize(9); doc.setTextColor(...TEXT);
+    doc.setFont('helvetica', i.grupo ? 'bold' : 'normal'); doc.setFontSize(9); doc.setTextColor(...(i.grupo ? ORANGE : TEXT));
     const ls: string[] = doc.splitTextToSize(i.desc, 100);
     const h = ls.length * 4.4 + 3;
-    if (y + h > limite) { novaPagina(); y += 5; cab(); doc.setFont('helvetica', 'normal'); doc.setFontSize(9); doc.setTextColor(...TEXT); }
+    if (y + h > limite) { novaPagina(); y += 5; cab(); doc.setFont('helvetica', i.grupo ? 'bold' : 'normal'); doc.setFontSize(9); doc.setTextColor(...(i.grupo ? ORANGE : TEXT)); }
     doc.text(ls, M + 3, y); doc.text(i.qtd, cQ, y, { align: 'center' }); doc.text(i.total, cT, y, { align: 'right' });
     doc.setDrawColor(226, 232, 240); doc.line(M, y + h - 4, W - M, y + h - 4);
     y += h;
@@ -272,7 +313,7 @@ export async function montarContratoPdf(s: ContratoSnapshot): Promise<jsPDF> {
   });
 
   // Assinaturas
-  if (y + 62 > limite) novaPagina();
+  if (y + 82 > limite) novaPagina();
   y += 4;
   paragrafo('E, por estarem de acordo, as partes assinam o presente contrato em duas vias de igual teor, ou eletronicamente.');
   y += 6;
@@ -300,7 +341,7 @@ export async function montarContratoPdf(s: ContratoSnapshot): Promise<jsPDF> {
 }
 
 export const nomeArquivoContrato = (s: ContratoSnapshot) =>
-  `Contrato ${TIPOS[s.tipo].curto} ${s.numero} ${s.contratante.empresa || s.contratante.nome}`
+  `Contrato ${servicosDoContrato(s).map((x) => TIPOS[x.tipo].curto).filter((x, i, a) => a.indexOf(x) === i).join(' + ')} ${s.numero} ${s.contratante.empresa || s.contratante.nome}`
     .normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Za-z0-9 ._-]/g, '').replace(/\s+/g, ' ').trim() + '.pdf';
 
 export async function baixarContrato(s: ContratoSnapshot) {

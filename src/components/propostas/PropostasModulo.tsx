@@ -243,6 +243,7 @@ function Lista({ tipo, euId, admin, onAbrir }: { tipo: Tipo; euId?: string; admi
                     <span className="flex flex-wrap items-center gap-2">
                       <b className="text-d7-orange-t">{p.numero}</b>
                       <Selo s={p.status}>{STATUS[p.status]}</Selo>
+                      {p.config?.contrato_unificado && <span className="rounded-full bg-emerald-500/15 px-2 py-0.5 text-[11px] font-semibold text-emerald-600 dark:text-emerald-300">no contrato {p.config.contrato_unificado}</span>}
                       {p.config?.contrato && <span className="rounded-full bg-emerald-500/15 px-2 py-0.5 text-[11px] font-semibold text-emerald-600 dark:text-emerald-300">contrato {p.config.contrato.numero}</span>}
                       {p.pedido_origem && <span className="text-xs text-muted-foreground">pedido {p.pedido_origem}</span>}
                     </span>
