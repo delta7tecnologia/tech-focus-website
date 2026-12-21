@@ -1,6 +1,6 @@
 import React, { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
 import {
-  Copy, Download, FilePlus, Inbox, Loader2, Pencil, RefreshCw, Search, Settings2, Trash2, History, FileText,
+  Copy, Download, FilePlus, Inbox, Loader2, Pencil, RefreshCw, Search, Settings2, Trash2, History, FileText, FileSignature,
 } from 'lucide-react';
 import { useQueryClient } from '@tanstack/react-query';
 import { useToast } from '@/hooks/use-toast';
@@ -9,6 +9,7 @@ import { brl, pedidoTipo, STATUS, TIPOS, type PedidoSite, type Status, type Tipo
 import { excluirPedido, excluirProposta, mudarStatus, mudarStatusPedido, salvarProposta, useEu, useInvalidarPropostas, usePedidosSite, usePropostas, type PropostaRow } from './api';
 import { baixarPdf } from './pdf';
 import EditorProposta from './EditorProposta';
+import ContratoDialog from './ContratoDialog';
 import Precos from './Precos';
 import { Selo } from './ui';
 import { usePermissoes } from '@/lib/permissoes';
@@ -115,6 +116,7 @@ function Lista({ tipo, euId, admin, onAbrir }: { tipo: Tipo; euId?: string; admi
   const [busca, setBusca] = useState('');
   const [filtro, setFiltro] = useState<Status | 'todas'>('todas');
   const [ocupado, setOcupado] = useState<string | null>(null);
+  const [contrato, setContrato] = useState<PropostaRow | null>(null);
 
   const lista = useMemo(() => {
     const q = busca.trim().toLowerCase();
@@ -188,6 +190,7 @@ function Lista({ tipo, euId, admin, onAbrir }: { tipo: Tipo; euId?: string; admi
 
   return (
     <div className="space-y-4">
+      {contrato && <ContratoDialog proposta={contrato} onFechar={() => setContrato(null)} />}
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         {[
           { l: 'Propostas', v: String(data?.length ?? 0) },
@@ -240,6 +243,7 @@ function Lista({ tipo, euId, admin, onAbrir }: { tipo: Tipo; euId?: string; admi
                     <span className="flex flex-wrap items-center gap-2">
                       <b className="text-d7-orange-t">{p.numero}</b>
                       <Selo s={p.status}>{STATUS[p.status]}</Selo>
+                      {p.config?.contrato && <span className="rounded-full bg-emerald-500/15 px-2 py-0.5 text-[11px] font-semibold text-emerald-600 dark:text-emerald-300">contrato {p.config.contrato.numero}</span>}
                       {p.pedido_origem && <span className="text-xs text-muted-foreground">pedido {p.pedido_origem}</span>}
                     </span>
                     <span className="block font-semibold text-foreground">{p.cliente?.empresa || p.cliente?.nome || 'Sem cliente'}</span>
@@ -262,6 +266,7 @@ function Lista({ tipo, euId, admin, onAbrir }: { tipo: Tipo; euId?: string; admi
                       {(Object.keys(STATUS) as Status[]).map((s) => <option key={s} value={s}>{STATUS[s]}</option>)}
                     </select>
                     <IconeBtn titulo="Baixar PDF" onClick={() => pdf(p)} carregando={ocupado === p.id}><Download className="h-4 w-4" /></IconeBtn>
+                    {podeMexer && <IconeBtn titulo="Gerar contrato" onClick={() => setContrato(p)}><FileSignature className="h-4 w-4" /></IconeBtn>}
                     <IconeBtn titulo={podeMexer ? 'Editar' : 'Abrir'} onClick={() => onAbrir(p)}><Pencil className="h-4 w-4" /></IconeBtn>
                     {pode('propostas.criar') && <IconeBtn titulo="Duplicar" onClick={() => duplicar(p)}><Copy className="h-4 w-4" /></IconeBtn>}
                     {podeApagar && <IconeBtn titulo="Excluir" perigo onClick={() => excluir(p)}><Trash2 className="h-4 w-4" /></IconeBtn>}
