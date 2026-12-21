@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { useBloco } from '@/conteudo/ConteudoProvider';
 import { useConsentimento } from '@/lib/consentimento';
@@ -11,7 +11,6 @@ const Rastreamento = () => {
   const restrito = /^\/(admin|area-tecnica|propostas|assinar|validar)/.test(pathname);
   const consentimento = useConsentimento();
   const permitido = consentimento === 'aceito';
-  const primeira = useRef(true);
 
   useEffect(() => {
     if (restrito || !permitido) return;
@@ -21,8 +20,8 @@ const Rastreamento = () => {
 
   useEffect(() => {
     if (restrito || !permitido) return;
-    // A primeira página já foi contada ao iniciar o pixel; as seguintes (navegação interna) contam aqui.
-    if (primeira.current) { primeira.current = false; return; }
+    // Conta a página de entrada, a navegação interna e a página atual quando o consentimento é dado.
+    // O Pixel e o GA compartilham esta contagem para nenhum dos dois perder ou duplicar a primeira página.
     paginaVista(pathname);
   }, [pathname, restrito, permitido]);
 

@@ -26,7 +26,6 @@ export function iniciarPixel(id: string) {
     script('https://connect.facebook.net/en_US/fbevents.js');
   }
   window.fbq!('init', pixelId);
-  window.fbq!('track', 'PageView');
 }
 
 export function iniciarGa(id: string) {
