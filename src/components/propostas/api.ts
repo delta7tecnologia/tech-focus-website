@@ -256,3 +256,9 @@ export async function enviarPedido(p: PedidoNovo): Promise<string> {
     .catch((e) => console.warn('aviso-pedido', e));
   return numero;
 }
+
+/** Grava a "foto" do contrato dentro da proposta (config.contrato), preservando o histórico. */
+export async function salvarContratoNaProposta(id: string, config: Record<string, any>) {
+  const { error } = await db.from('propostas').update({ config }).eq('id', id);
+  if (error) throw error;
+}
